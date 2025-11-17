@@ -218,8 +218,8 @@ export default function Home() {
 
     return (
       <Link href={`/cases/${encodeURIComponent(uniqueId)}`} className="block h-full">
-        <div 
-          className="border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full flex flex-col"
+        <div
+          className="border border-gray-200 rounded-lg p-4 shadow-sm hover:shadow-md transition-shadow cursor-pointer h-full flex flex-col overflow-hidden"
         >
           <div className="flex justify-between items-start mb-3">
             <div className="flex-1 min-w-0">
@@ -244,15 +244,15 @@ export default function Home() {
               {sectionName}
             </span>
             
-            <div className="flex-1">
-              <p className="text-sm text-gray-600 mb-2 line-clamp-2">Cause of Action: {causeOfAction}</p>
+            <div className="flex-1 overflow-hidden">
+              <p className="text-sm text-gray-600 mb-2 line-clamp-2 overflow-hidden">Cause of Action: {causeOfAction}</p>
               <p className="text-sm text-gray-600 mb-3">
                 Claim: {currency} {monetaryClaim.toLocaleString()}
               </p>
             </div>
             
-            <div className="flex justify-between items-center text-sm pt-3 border-t border-gray-100">
-              <span className="text-gray-600 truncate max-w-[50%]">Court: {court}</span>
+            <div className="flex justify-between items-center text-sm pt-3 border-t border-gray-100 overflow-hidden">
+              <span className="text-gray-600 truncate max-w-[50%] overflow-hidden">Court: {court}</span>
               <span className={`font-medium whitespace-nowrap ml-2 ${
                 status === 'Active' || status === 'Pending' ? 'text-blue-600' :
                 status === 'Concluded' ? 'text-green-600' :
@@ -397,7 +397,7 @@ export default function Home() {
                     console.log('Risk level changed:', e.target.value);
                     setSelectedRisk(e.target.value);
                   }}
-                  className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                  className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                 >
                   {riskLevels.map((risk) => (
                     <option key={risk} value={risk}>
@@ -418,7 +418,7 @@ export default function Home() {
                     console.log('Order by changed:', e.target.value);
                     setOrderBy(e.target.value);
                   }}
-                  className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                  className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                 >
                   <option value="default">Default</option>
                   <option value="highest">Highest Claims</option>
@@ -440,7 +440,7 @@ export default function Home() {
                   console.log('Monetary range changed:', e.target.value);
                   setMonetaryRange(e.target.value);
                 }}
-                className="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
               >
                 <option value="all">All Claims</option>
                 <option value="none">No Monetary Claim</option>
