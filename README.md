@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Law Firm Name Standardization
+
+This project includes a law firm name standardization feature to ensure consistency across reports and documentation. The system maps variations of law firm names to a standardized name using the mappings in `data/lawFirmMappings.json`. For more information, see `data/lawFirmMappings.README.md`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
