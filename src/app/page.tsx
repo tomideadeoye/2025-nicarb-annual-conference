@@ -4,9 +4,9 @@ import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 
 // Import data
-import mattersAgainstTheBankData from '../../data/mattersAgainstTheBank.json';
-import casesInstitutedByTheBankData from '../../data/casesInstitutedByTheBank.json';
-import appealsData from '../../data/appeals.json';
+import { mattersAgainstBank } from '../data/matters-against-bank';
+import { casesByEcobank } from '../data/cases-instituted-by-ecobank';
+import { appeals } from '../data/appeals';
 
 // Define types for our case data
 interface CaseData {
@@ -29,6 +29,7 @@ interface CaseData {
   riskAssessment?: string;
   RiskAssessment?: string;
   ReportSection?: string;
+  category?: string;
   // Add other potential fields as needed
   [key: string]: string | number | undefined;
 }
@@ -42,12 +43,13 @@ export default function Home() {
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [monetaryRange, setMonetaryRange] = useState<string>('all');
   const [orderBy, setOrderBy] = useState<string>('default');
+  const [categoryFilter, setCategoryFilter] = useState<string>('all');
 
-  console.log('Filter states:', { selectedRisk, activeSection, searchQuery });
+  console.log('Filter states:', { selectedRisk, activeSection, searchQuery, categoryFilter });
 
   // Type assertion for imported data
   const mattersAgainstTheBank = mattersAgainstTheBankData as CaseData[];
-  const casesInstitutedByTheBank = casesInstitutedByTheBankData as CaseData[];
+  const casesInstitutedByTheBank = casesByEcobank as CaseData[];
   const appeals = appealsData as CaseData[];
 
   console.log('Data loaded:', {
@@ -64,15 +66,15 @@ export default function Home() {
         section: 'matters-against', 
         uniqueId: `matters-against-${item.CaseID || item.id}` 
       })),
-      ...casesInstitutedByTheBank.map(item => ({ 
-        ...item, 
-        section: 'cases-by-bank', 
-        uniqueId: `cases-by-bank-${item.CaseID || item.id}` 
-      })),
       ...appeals.map(item => ({ 
         ...item, 
         section: 'appeals', 
         uniqueId: `appeals-${item.CaseID || item.id}` 
+      })),
+      ...casesInstitutedByTheBank.map(item => ({ 
+        ...item, 
+        section: 'cases-by-bank', 
+        uniqueId: `cases-by-bank-${item.CaseID || item.id}` 
       }))
     ];
     console.log('Combined cases count:', combined.length);
@@ -81,7 +83,7 @@ export default function Home() {
 
   // Filter cases based on selected filters
   const filteredCases = useMemo(() => {
-    console.log('Filtering cases with:', { selectedRisk, activeSection, searchQuery, monetaryRange, orderBy });
+    console.log('Filtering cases with:', { selectedRisk, activeSection, searchQuery, monetaryRange, orderBy, categoryFilter });
     let result = allCases.filter(caseItem => {
       // Filter by risk level
       const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
@@ -95,6 +97,11 @@ export default function Home() {
       console.log('Checking section filter:', { caseSection: caseItem.section, activeSection });
       if (activeSection !== 'all' && caseItem.section !== activeSection) {
         console.log('Section filter excluding case');
+        return false;
+      }
+      
+      // Filter by category
+      if (categoryFilter !== 'all' && caseItem.category !== categoryFilter) {
         return false;
       }
       
@@ -142,7 +149,7 @@ export default function Home() {
     
     console.log('Filtered cases result count:', result.length);
     return result;
-  }, [allCases, selectedRisk, activeSection, searchQuery, monetaryRange, orderBy]);
+  }, [allCases, selectedRisk, activeSection, searchQuery, monetaryRange, orderBy, categoryFilter]);
 
   // Get unique risk levels for filter dropdown
   const riskLevels = useMemo(() => {
@@ -155,6 +162,16 @@ export default function Home() {
     console.log('Risk levels:', riskArray);
     return riskArray;
   }, [allCases]);
+
+  // Define the categories
+  const categories = [
+    'all',
+    'Debt Recovery',
+    'Pre-emptory actions against Debt Recovery',
+    'Labour or Property Disputes',
+    'Fundamental Right Actions, Defamation, Action by/against Regulators',
+    'Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes'
+  ];
 
   // Calculate section counts for badges
   const sectionCounts = useMemo(() => {
@@ -175,6 +192,7 @@ export default function Home() {
     // Extract common fields with fallbacks for different data structures
     const caseId = caseItem.CaseID || caseItem.id || 'N/A';
     const suitNo = caseItem.SuitNo || caseItem.suitNo || 'N/A';
+    const appealNo = caseItem.AppealNo || 'N/A';
     const parties = caseItem.Parties || caseItem.parties || 'N/A';
     const causeOfAction = caseItem.CauseOfAction || caseItem.causeOfAction || 'N/A';
     const monetaryClaim = caseItem.ClaimantMonetaryClaim || caseItem.claimsMonetary || 0;
@@ -184,7 +202,7 @@ export default function Home() {
     const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
     
     console.log('Extracted case fields:', {
-      caseId, suitNo, parties, causeOfAction, monetaryClaim, currency, court, status, risk
+      caseId, suitNo, appealNo, parties, causeOfAction, monetaryClaim, currency, court, status, risk
     });
     
     // Determine section name for display
@@ -223,26 +241,37 @@ export default function Home() {
         >
           <div className="flex justify-between items-start mb-3">
             <div className="flex-1 min-w-0">
-              <h3 className="font-semibold text-lg text-gray-900 truncate">Case ID: {caseId}</h3>
-              {suitNo !== 'N/A' && (
-                <p className="text-sm text-gray-600 mt-1 truncate">Suit No: {suitNo}</p>
+              {caseItem.section === 'appeals' && appealNo !== 'N/A' ? (
+                <h3 className="font-semibold text-lg text-gray-900 truncate">Appeal No: {appealNo}</h3>
+              ) : suitNo !== 'N/A' ? (
+                <h3 className="font-semibold text-lg text-gray-900 truncate">Suit No: {suitNo}</h3>
+              ) : (
+                <h3 className="font-semibold text-lg text-gray-900 truncate">Case ID: {caseId}</h3>
               )}
+              <p className="text-sm text-gray-600 mt-1 truncate">Case ID: {caseId}</p>
               <p className="text-sm text-gray-600 mt-1 truncate">Parties: {parties}</p>
             </div>
-            <span className={`ml-2 px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${
-              risk === 'Low' ? 'bg-green-100 text-green-800' :
-              risk === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
-              risk === 'High' ? 'bg-red-100 text-red-800' :
-              'bg-gray-100 text-gray-800'
-            }`}>
-              {risk} Risk
-            </span>
+            <div className="flex flex-col items-end space-y-1">
+              <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${
+                sectionName === 'Matters Against Bank' ? 'bg-red-100 text-red-800' :
+                sectionName === 'Appeals' ? 'bg-yellow-100 text-yellow-800' :
+                sectionName === 'Cases By Bank' ? 'bg-green-100 text-green-800' :
+                'bg-blue-100 text-blue-800'
+              }`}>
+                {sectionName}
+              </span>
+              <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium whitespace-nowrap ${
+                risk === 'Low' ? 'bg-green-100 text-green-800' :
+                risk === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
+                risk === 'High' ? 'bg-red-100 text-red-800' :
+                'bg-gray-100 text-gray-800'
+              }`}>
+                {risk} Risk
+              </span>
+            </div>
           </div>
           
           <div className="flex-1 flex flex-col">
-            <span className={`inline-block bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded mb-3`}>
-              {sectionName}
-            </span>
             
             <div className="flex-1 overflow-hidden">
               <p className="text-sm text-gray-600 mb-2 line-clamp-2 overflow-hidden">Cause of Action: {causeOfAction}</p>
@@ -345,26 +374,6 @@ export default function Home() {
 
               <button
                 onClick={() => {
-                  console.log('Cases By Bank filter clicked');
-                  setActiveSection('cases-by-bank');
-                }}
-                className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
-                  activeSection === 'cases-by-bank'
-                    ? 'bg-blue-600 text-white'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                }`}
-              >
-                Cases By Bank
-                <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
-                  activeSection === 'cases-by-bank'
-                    ? 'bg-blue-500 text-white'
-                    : 'bg-gray-300 text-gray-700'
-                }`}>
-                  {sectionCounts['cases-by-bank']}
-                </span>
-              </button>
-              <button
-                onClick={() => {
                   console.log('Appeals filter clicked');
                   setActiveSection('appeals');
                 }}
@@ -383,47 +392,90 @@ export default function Home() {
                   {sectionCounts.appeals}
                 </span>
               </button>
+              <button
+                onClick={() => {
+                  console.log('Cases By Bank filter clicked');
+                  setActiveSection('cases-by-bank');
+                }}
+                className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
+                  activeSection === 'cases-by-bank'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                Cases By Bank
+                <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                  activeSection === 'cases-by-bank'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-300 text-gray-700'
+                }`}>
+                  {sectionCounts['cases-by-bank']}
+                </span>
+              </button>
             </div>
             
-            <div className="flex items-center space-x-4">
+            <div className="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-4">
               <div className="flex items-center">
-                <label htmlFor="risk-filter" className="mr-2 text-sm font-medium text-gray-700">
-                  Risk Level:
+                <label htmlFor="category-filter" className="mr-2 text-sm font-medium text-gray-700">
+                  Category:
                 </label>
                 <select
-                  id="risk-filter"
-                  value={selectedRisk}
+                  id="category-filter"
+                  value={categoryFilter}
                   onChange={(e) => {
-                    console.log('Risk level changed:', e.target.value);
-                    setSelectedRisk(e.target.value);
+                    console.log('Category filter changed:', e.target.value);
+                    setCategoryFilter(e.target.value);
                   }}
                   className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                 >
-                  {riskLevels.map((risk) => (
-                    <option key={risk} value={risk}>
-                      {risk}
+                  {categories.map((category) => (
+                    <option key={category} value={category}>
+                      {category === 'all' ? 'All Categories' : category}
                     </option>
                   ))}
                 </select>
               </div>
               
-              <div className="flex items-center">
-                <label htmlFor="order-filter" className="mr-2 text-sm font-medium text-gray-700">
-                  Order By:
-                </label>
-                <select
-                  id="order-filter"
-                  value={orderBy}
-                  onChange={(e) => {
-                    console.log('Order by changed:', e.target.value);
-                    setOrderBy(e.target.value);
-                  }}
-                  className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
-                >
-                  <option value="default">Default</option>
-                  <option value="highest">Highest Claims</option>
-                  <option value="lowest">Lowest Claims</option>
-                </select>
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center">
+                  <label htmlFor="risk-filter" className="mr-2 text-sm font-medium text-gray-700">
+                    Risk Level:
+                  </label>
+                  <select
+                    id="risk-filter"
+                    value={selectedRisk}
+                    onChange={(e) => {
+                      console.log('Risk level changed:', e.target.value);
+                      setSelectedRisk(e.target.value);
+                    }}
+                    className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                  >
+                    {riskLevels.map((risk) => (
+                      <option key={risk} value={risk}>
+                        {risk}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                
+                <div className="flex items-center">
+                  <label htmlFor="order-filter" className="mr-2 text-sm font-medium text-gray-700">
+                    Order By:
+                  </label>
+                  <select
+                    id="order-filter"
+                    value={orderBy}
+                    onChange={(e) => {
+                      console.log('Order by changed:', e.target.value);
+                      setOrderBy(e.target.value);
+                    }}
+                    className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                  >
+                    <option value="default">Default</option>
+                    <option value="highest">Highest Claims</option>
+                    <option value="lowest">Lowest Claims</option>
+                  </select>
+                </div>
               </div>
             </div>
           </div>

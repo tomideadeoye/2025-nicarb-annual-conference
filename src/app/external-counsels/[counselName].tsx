@@ -5,10 +5,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 // Import data
-import mattersAgainstTheBankData from '../../../data/mattersAgainstTheBank.json'
-import casesInstitutedByTheBankData from '../../../data/casesInstitutedByTheBank.json'
-import appealsData from '../../../data/appeals.json'
-import lawFirmMappingsData from '../../../data/lawFirmMappings.json'
+import mattersAgainstTheBankData from '../../data/mattersAgainstTheBank.json'
+import casesInstitutedByTheBankData from '../../data/casesInstitutedByTheBank.json'
+import appealsData from '../../data/appeals.json'
+import lawFirmMappingsData from '../../data/lawFirmMappings.json'
 
 // Import utility functions
 import { standardizeLawFirmName, handleMultipleLawFirms } from '../../lib/utils'

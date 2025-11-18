@@ -1,5 +1,5 @@
 import { standardizeLawFirmName, handleMultipleLawFirms } from './utils';
-import lawFirmMappingsData from '../../data/lawFirmMappings.json';
+import lawFirmMappingsData from '../data/lawFirmMappings.json';
 
 // Type for law firm mappings
 interface LawFirmMappings {

@@ -5,9 +5,9 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 // Import data
-import mattersAgainstTheBankData from '../../../../data/mattersAgainstTheBank.json';
-import casesInstitutedByTheBankData from '../../../../data/casesInstitutedByTheBank.json';
-import appealsData from '../../../../data/appeals.json';
+import mattersAgainstTheBankData from '../../../data/mattersAgainstTheBank.json';
+import casesInstitutedByTheBankData from '../../../data/casesInstitutedByTheBank.json';
+import appealsData from '../../../data/appeals.json';
 
 // Define types for our case data
 interface CaseData {
@@ -158,8 +158,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
           <div className="px-6 py-5 border-b border-gray-200">
             <div className="flex justify-between items-start">
               <div>
-                <h1 className="text-2xl font-bold text-gray-900">Case Details</h1>
-                <p className="text-gray-600 mt-1">Case ID: {caseId}</p>
+                <h1 className="text-2xl font-bold text-gray-900">Case {caseId}</h1>
                 {suitNo !== 'N/A' && (
                   <p className="text-gray-600 mt-1">Suit No: {suitNo}</p>
                 )}
@@ -259,6 +258,24 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
                 </div>
               </div>
             )}
+            
+            {/* Logos Section */}
+            <div className="flex justify-between items-center mt-8 pt-6 border-t border-gray-200">
+              <div className="w-24 h-auto">
+                <img 
+                  src="/law-firm-logo/jackson etti and edu logo.png" 
+                  alt="Jackson Etti & Edu Logo" 
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+              <div className="w-24 h-auto">
+                <img 
+                  src="/client-logo/Ecobank_Logo.svg.png" 
+                  alt="Ecobank Logo" 
+                  className="max-w-full h-auto object-contain"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </div>
