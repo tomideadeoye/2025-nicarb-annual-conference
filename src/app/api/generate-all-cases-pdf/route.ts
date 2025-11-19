@@ -47,7 +47,7 @@ async function generateSingleCasePDF(caseItem: CaseData): Promise<NextResponse> 
     console.log('[API Route] Single case PDF generated successfully, size:', pdfBuffer.length, 'bytes');
 
     const caseId = caseItem.CaseID || caseItem.id || 'unknown';
-    return new NextResponse(pdfBuffer, {
+    return new NextResponse(pdfBuffer as Uint8Array, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': `attachment; filename="Case-${caseId}.pdf"`
@@ -130,7 +130,7 @@ export async function GET(request: Request) {
       console.log('[API Route] PDF generation completed, size:', pdfBuffer.length, 'bytes');
 
       // Return the PDF as a response
-      return new NextResponse(pdfBuffer, {
+      return new NextResponse(pdfBuffer as Uint8Array, {
         headers: {
           'Content-Type': 'application/pdf',
           'Content-Disposition': 'attachment; filename="JEE Ecobank Litigation Cases Report.pdf"'
