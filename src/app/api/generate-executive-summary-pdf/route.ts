@@ -1,45 +1,30 @@
 import { NextResponse } from 'next/server';
-import puppeteer from 'puppeteer';
+import fs from 'fs';
+import path from 'path';
 
 export async function GET() {
-  console.log('[Executive Summary API] Starting executive summary PDF generation');
-  let browser;
+  console.log('[Executive Summary API] Serving pre-generated executive summary PDF');
 
   try {
-    // Launch puppeteer browser
-    console.log('[Executive Summary API] Launching puppeteer browser');
-    browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
-    });
+    // Path to the pre-generated PDF file
+    const pdfPath = path.join(process.cwd(), 'public', 'downloads', 'Executive-Summary-Ecobank (4).pdf');
 
-    const page = await browser.newPage();
+    // Check if file exists
+    if (!fs.existsSync(pdfPath)) {
+      console.error('[Executive Summary API] PDF file not found:', pdfPath);
+      return NextResponse.json({
+        success: false,
+        error: 'PDF file not found'
+      }, { status: 404 });
+    }
 
-    // Generate HTML content for executive summary
-    console.log('[Executive Summary API] Generating HTML content for executive summary PDF');
-    const htmlContent = generateExecutiveSummaryHTML();
+    // Read the PDF file
+    const pdfBuffer = fs.readFileSync(pdfPath);
 
-    // Set the HTML content
-    await page.setContent(htmlContent, { timeout: 60000 });
-
-    // Generate PDF
-    console.log('[Executive Summary API] Generating PDF from HTML content');
-    const pdfBuffer = await page.pdf({
-      format: 'A4',
-      printBackground: true,
-      margin: {
-        top: '15px',
-        right: '15px',
-        bottom: '15px',
-        left: '15px'
-      },
-      timeout: 60000
-    });
-
-    console.log('[Executive Summary API] PDF generation completed, size:', pdfBuffer.length, 'bytes');
+    console.log('[Executive Summary API] Successfully serving PDF, size:', pdfBuffer.length, 'bytes');
 
     // Return the PDF as a response
-    return new NextResponse(pdfBuffer as any, {
+    return new NextResponse(pdfBuffer, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="Executive-Summary-Ecobank.pdf"'
@@ -47,17 +32,11 @@ export async function GET() {
     });
 
   } catch (error) {
-    console.error('[Executive Summary API] Error generating executive summary PDF:', error);
-
+    console.error('[Executive Summary API] Error serving executive summary PDF:', error);
     return NextResponse.json({
       success: false,
-      error: 'Failed to generate PDF: ' + (error as Error).message
+      error: 'Failed to serve PDF: ' + (error as Error).message
     }, { status: 500 });
-  } finally {
-    // Close browser if it was opened
-    if (browser) {
-      await browser.close();
-    }
   }
 }
 

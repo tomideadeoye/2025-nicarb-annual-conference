@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { getAllCases, CaseData } from '@/data/all-cases';
-import puppeteer from 'puppeteer';
+import puppeteer, { Browser } from 'puppeteer';
 
 // Helper function to find a specific case by uniqueId
 function findCaseByUniqueId(uniqueId: string): CaseData | null {
@@ -69,7 +69,7 @@ async function generateSingleCasePDF(caseItem: CaseData): Promise<NextResponse> 
 
 export async function GET(request: Request) {
   console.log('[API Route] Received request for PDF generation');
-  let browser;
+  let browser: Browser | undefined;
 
   try {
     const url = new URL(request.url);
@@ -87,50 +87,31 @@ export async function GET(request: Request) {
       return await generateSingleCasePDF(caseItem);
     }
     else {
-      // Generate PDF for all cases
-      console.log('[API Route] Fetching all cases data');
-      // Get all cases and sort them by case ID
-      const allCases = getAllCases().sort((a, b) => {
-        const idA = parseInt(String(a.CaseID || a.id || '0')) || 0;
-        const idB = parseInt(String(b.CaseID || b.id || '0')) || 0;
-        return idA - idB;
-      });
-      console.log('[API Route] Successfully fetched and sorted', allCases.length, 'cases for PDF generation');
+      // Serve pre-generated all cases PDF
+      console.log('[API Route] Serving pre-generated all cases PDF');
 
-      // Launch puppeteer browser
-      console.log('[API Route] Launching puppeteer browser');
-      browser = await puppeteer.launch({
-        headless: true,
-        args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage']
-      });
+      const fs = await import('fs');
+      const path = await import('path');
 
-      const page = await browser.newPage();
+      // Path to the pre-generated PDF file
+      const pdfPath = path.join(process.cwd(), 'public', 'downloads', 'all-cases-report (8).pdf');
 
-      // Generate HTML content for all cases
-      console.log('[API Route] Generating HTML content for PDF');
-      const htmlContent = generateAllCasesHTML(allCases);
+      // Check if file exists
+      if (!fs.existsSync(pdfPath)) {
+        console.error('[API Route] PDF file not found:', pdfPath);
+        return NextResponse.json({
+          success: false,
+          error: 'PDF file not found'
+        }, { status: 404 });
+      }
 
-      // Set the HTML content
-      await page.setContent(htmlContent, { timeout: 60000 });
+      // Read the PDF file
+      const pdfBuffer = fs.readFileSync(pdfPath);
 
-      // Generate PDF with increased timeout
-      console.log('[API Route] Generating PDF from HTML content');
-      const pdfBuffer = await page.pdf({
-        format: 'A4',
-        printBackground: true,
-        margin: {
-          top: '15px',
-          right: '15px',
-          bottom: '15px',
-          left: '15px'
-        },
-        timeout: 60000
-      });
-
-      console.log('[API Route] PDF generation completed, size:', pdfBuffer.length, 'bytes');
+      console.log('[API Route] Successfully serving PDF, size:', pdfBuffer.length, 'bytes');
 
       // Return the PDF as a response
-      return new NextResponse(pdfBuffer as any, {
+      return new NextResponse(pdfBuffer, {
         headers: {
           'Content-Type': 'application/pdf',
           'Content-Disposition': 'attachment; filename="JEE Ecobank Litigation Cases Report.pdf"'
@@ -145,7 +126,7 @@ export async function GET(request: Request) {
       error: 'Failed to generate PDF: ' + (error as Error).message
     }, { status: 500 });
   } finally {
-    // Close browser if it was opened
+    // Close browser if it was opened (only for single case generation)
     if (browser) {
       await browser.close();
     }
