@@ -1,7 +1,7 @@
 
 type Category = "Debt Recovery" | "Pre-emptory actions against Debt Recovery" | "Labour or Property Disputes" | "Fundamental Right Actions, Defamation, Action by/against Regulators" | "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes" | "Uncategorized"
 
-type RiskAssessment = "Very Low" | "Low" | "Medium" | "High"
+type RiskAssessment = string | null
 export interface AppealsItem {
 	CaseID: number;
 	ReportSection: string;
