@@ -1,6 +1,6 @@
 import { CasesByEcobank } from "./types";
 
-const casesByEcobank: CasesByEcobank = [
+ export const casesByEcobank: CasesByEcobank = [
 	{
 		id: 314,
 		suitNo: "LD/2259CMW/2016",
@@ -455,7 +455,7 @@ const casesByEcobank: CasesByEcobank = [
 		court: "Unascertained",
 		status: "Unascertained",
 		riskAssessment: "Unascertained",
-		externalCounsel: "Akanbi & Wigwe LP",
+		externalCounsel: "Akanbi & Wigwe/Wigwe & Partners",
 		backgroundFacts:
 			"This is a debt recovery suit against Dr Ala Ibanibo, the guarantor of the facility granted to GEO FLUIDS PLC, for settlement of the outstanding indebtedness of the company to the Bank",
 		reliefsSoughtClaim: "Unascertained",
@@ -631,6 +631,3 @@ const casesByEcobank: CasesByEcobank = [
 		category: "Pre-emptory actions against Debt Recovery",
 	},
 ];
-
-
-export casesByEcobank

@@ -4,10 +4,10 @@ import React, { useMemo, useState } from 'react'
 import Link from 'next/link'
 
 // Import data
-import mattersAgainstTheBankData from '../../data/mattersAgainstTheBank.json'
-import casesInstitutedByTheBankData from '../../data/casesInstitutedByTheBank.json'
-import appealsData from '../../data/appeals.json'
-import lawFirmMappingsData from '../../data/lawFirmMappings.json'
+import { mattersAgainstBank } from '../../data/matters-against-bank'
+import { casesByEcobank } from '../../data/cases-instituted-by-ecobank'
+import { appeals } from '../../data/appeals'
+import { lawFirmMappings } from '../../data/lawFirmMappings'
 
 // Import utility functions
 import { standardizeLawFirmName, handleMultipleLawFirms } from '../../lib/utils'
@@ -65,10 +65,10 @@ export default function ExternalCounselsPage() {
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   
   // Type assertion for imported data
-  const mattersAgainstTheBank = mattersAgainstTheBankData as CaseData[]
-  const casesInstitutedByTheBank = casesInstitutedByTheBankData as CaseData[]
-  const allAppeals = appealsData as CaseData[]
-  const lawFirmMappings = lawFirmMappingsData as LawFirmMappings
+  const mattersAgainstTheBank = mattersAgainstBank as unknown as CaseData[]
+  const casesInstitutedByTheBank = casesByEcobank as unknown as CaseData[]
+  const allAppeals = appeals as unknown as CaseData[]
+  const lawFirmMappingsData = lawFirmMappings as LawFirmMappings
 
   // Combine all cases
   const allCases = useMemo(() => {
@@ -200,7 +200,7 @@ export default function ExternalCounselsPage() {
         </div>
         
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">External Counsels</h1>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Schedule of External Counsel</h1>
           <p className="text-gray-600">List of all external counsels and their case involvement</p>
         </div>
         
@@ -232,7 +232,7 @@ export default function ExternalCounselsPage() {
         
         <div className="bg-white rounded-lg shadow overflow-hidden">
           <div className="px-6 py-4 border-b border-gray-200">
-            <h2 className="text-xl font-semibold text-gray-800">External Counsels Overview</h2>
+            <h2 className="text-xl font-semibold text-gray-800">Schedule of External Counsel Overview</h2>
             <p className="text-gray-600 mt-1">Total counsels: {externalCounsels.length}</p>
           </div>
           
@@ -240,13 +240,13 @@ export default function ExternalCounselsPage() {
             <table className="min-w-full divide-y divide-gray-200">
               <thead className="bg-gray-50">
                 <tr>
-                  <th 
-                    scope="col" 
+                  <th
+                    scope="col"
                     className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                     onClick={() => handleSort('name')}
                   >
                     <div className="flex items-center">
-                      Counsel Name
+                      Counsel/Firm Name
                       {sortConfig && sortConfig.key === 'name' && (
                         <span className="ml-1">
                           {sortConfig.direction === 'asc' ? '↑' : '↓'}
@@ -330,7 +330,7 @@ export default function ExternalCounselsPage() {
                 {externalCounsels.map((counsel, index) => (
                   <tr key={index} className="hover:bg-gray-50">
                     <td className="px-6 py-4 whitespace-nowrap">
-                      <Link href={`/external-counsels/${encodeURIComponent(counsel.name)}`} className="text-sm font-medium text-blue-600 hover:text-blue-800">
+                      <Link href={`/external-counsel/${encodeURIComponent(counsel.name)}`} className="text-sm font-medium text-blue-600 hover:text-blue-800">
                         {counsel.name}
                       </Link>
                     </td>

@@ -1,6 +1,6 @@
 import { Appeals } from "./types";
 
-const appeals: Appeals = [
+export const appeals: Appeals = [
 	{
 		"CaseID": 190,
 		"ReportSection": "Appeals",
@@ -58,7 +58,7 @@ const appeals: Appeals = [
 		category:  "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 195,
+		"CaseID": 193,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/725M/2010",
 		"OriginalSuitNo": "FHC/L/CS/1176/09",
@@ -77,7 +77,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",	},
 	{
-		"CaseID": 196,
+		"CaseID": 194,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/426/2013",
 		"OriginalSuitNo": "lD/178/2010",
@@ -96,7 +96,7 @@ const appeals: Appeals = [
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
-		"CaseID": 197,
+		"CaseID": 195,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/l/558M/11",
 		"OriginalSuitNo": "iD/176/2010",
@@ -111,10 +111,11 @@ const appeals: Appeals = [
 		"ReliefsSought": "An order nullifying Garnishee order absolute entered in error",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Not specified.",
-		"RemarksRecommendation": "Not specified."
+		"RemarksRecommendation": "Not specified.",
+		category: "Uncategorized"
 	},
 	{
-		"CaseID": 198,
+		"CaseID": 196,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/770/143",
 		"OriginalSuitNo": "iD/1636/2009",
@@ -133,7 +134,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 199,
+		"CaseID": 197,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/l/834M/14",
 		"OriginalSuitNo": null,
@@ -151,7 +152,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The law firm did not submit itself to the audit, so supporting litigation management files were not available for review. It is recommended that litigation files be provided to the Bank for proper review and continued monitoring of the appeal."
 	, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
 	{
-		"CaseID": 200,
+		"CaseID": 198,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/A/87/2017",
 		"OriginalSuitNo": "lD/3111MJR/2015",
@@ -169,7 +170,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The matter should be vigorously prosecuted on appeal to mitigate exposure and protect the Bank’s interest."
 		, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
 	{
-		"CaseID": 201,
+		"CaseID": 199,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/880/14",
 		"OriginalSuitNo": "FHC/CS/273/2013",
@@ -188,7 +189,7 @@ const appeals: Appeals = [
 		category: "Pre-emptory actions against Debt Recovery"
 	},
 	{
-		"CaseID": 203,
+		"CaseID": 200,
 		"ReportSection": "Appeals",
 		"AppealNo": "LD/924/2010",
 		"OriginalSuitNo": "LD/924/2010",
@@ -206,7 +207,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Medium exposure; challenge wrongful execution vigorously and pursue Appeal to set aside judgment for lack of fair hearing.",
 		category: "Pre-emptory actions against Debt Recovery"},
 	{
-		"CaseID": 205,
+		"CaseID": 201,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/57/2013",
 		"OriginalSuitNo": null,
@@ -225,7 +226,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 206,
+		"CaseID": 202,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1025M/2015",
 		"OriginalSuitNo": null,
@@ -243,7 +244,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "We recommend that a motion seeking an order dismissing the Appeal for want of dilligent prosecution should be filed as the Appellants seem to have abandoned this Appeal."
 		, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
 	{
-		"CaseID": 207,
+		"CaseID": 203,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/812/2016, sc/cv/362/2021",
 		"OriginalSuitNo": "ld/237/2010",
@@ -261,7 +262,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Medium. Counsel is advised to ensure hearing notices are issued prior to the date for hearing.",
 		category: "Pre-emptory actions against Debt Recovery"},
 	{
-		"CaseID": 208,
+		"CaseID": 204,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/127M/16 & CA/L/403/16",
 		"OriginalSuitNo": "NICN/LA/301/2012",
@@ -280,7 +281,7 @@ const appeals: Appeals = [
 		"Fundamental Right Actions, Defamation, Action by/against Regulators", "RemarksRecommendation": "Low – Confirm settlement payment by debtor."
 	},
 	{
-		"CaseID": 209,
+		"CaseID": 205,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/264/16",
 		"OriginalSuitNo": "nicn/la/134/2011",
@@ -298,7 +299,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low – Judgment largely favours Bank. Counsel should pursue hearing date promptly.", 		category:  "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 210,
+		"CaseID": 206,
 		"ReportSection": "Appeals",
 		"AppealNo": "LD/6A/2018",
 		"OriginalSuitNo": "MCL/1224/2013",
@@ -316,7 +317,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Medium – Delay in judgment delivery was unusually long (8 years).", 
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes" },
 	{
-		"CaseID": 211,
+		"CaseID": 207,
 		"ReportSection": "Appeals",
 		"AppealNo": "Not stated",
 		"OriginalSuitNo": "id/868/09",
@@ -335,7 +336,7 @@ const appeals: Appeals = [
 		category: "Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
-		"CaseID": 212,
+		"CaseID": 208,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/64/2017",
 		"OriginalSuitNo": "NICN/LA/369/2012",
@@ -353,7 +354,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "medium – Appeal has strong prospects; Bank should press for hearing date.", 		category:  "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 213,
+		"CaseID": 209,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/980m/2016",
 		"OriginalSuitNo": "id/86m/2011",
@@ -371,7 +372,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "We recommend prioritization of settlement." , category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 214,
+		"CaseID": 210,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1231/2016",
 		"OriginalSuitNo": "Nicn/la/449/2012",
@@ -389,7 +390,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low – Bank should follow up with Court of Appeal registry to fix date."
 	, 		category:  "Labour or Property Disputes"},
 	{
-		"CaseID": 215,
+		"CaseID": 211,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/ROA/CV/673RM/2021",
 		"OriginalSuitNo": "LD/751/2013",
@@ -408,7 +409,7 @@ const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 216,
+		"CaseID": 212,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/NOT STATED",
 		"OriginalSuitNo": "NICN/LA/213/2011",
@@ -426,7 +427,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": null, 		category:  "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 217,
+		"CaseID": 213,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/575/2018",
 		"OriginalSuitNo": "/LD/313CMW/15",
@@ -444,7 +445,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Medium – Obtain CTC promptly and file appeal at Supreme Court.", 		category:  "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 218,
+		"CaseID": 214,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752/2018",
 		"OriginalSuitNo": "ID/ADR/493/2013",
@@ -463,7 +464,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 219,
+		"CaseID": 215,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/7379/18",
 		"OriginalSuitNo": "NICN/LA/647/2013",
@@ -481,7 +482,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low risk. No new date yet and the matter is stalled. We advise counsel to put in a Motion to strike out the appeal for lack of diligent prosecution."
 , 		category:  "Labour or Property Disputes"	},
 	{
-		"CaseID": 220,
+		"CaseID": 216,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1066/2018",
 		"OriginalSuitNo": "NICN/LA/297/2016",
@@ -499,7 +500,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Medium risk. We recommend that Counsel follow up on a new hearing date."
 , 		category:  "Labour or Property Disputes"	},
 	{
-		"CaseID": 221,
+		"CaseID": 217,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752/1566/18",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -516,7 +517,7 @@ const appeals: Appeals = [
 		"StatusDetails": "Case is dormant.",
 		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the appeal for lack of diligent prosecution."
 	, 		category:  "Labour or Property Disputes"},{
-		"CaseID": 222,
+		"CaseID": 218,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/NONE (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -534,7 +535,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Monitor appeal progress."
 	},
 	{
-		"CaseID": 224,
+		"CaseID": 219,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752/1566/18 (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -552,7 +553,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the Appeal for lack of diligent prosecution."
 	},
 	{
-		"CaseID": 225,
+		"CaseID": 220,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/NONE (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -570,7 +571,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Monitor Appeal progress."
 	},
 	{
-		"CaseID": 226,
+		"CaseID": 221,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752/1566/18 (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -588,7 +589,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the Appeal for lack of diligent prosecution."
 	},
 	{
-		"CaseID": 227,
+		"CaseID": 222,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752/1566/18 (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -606,7 +607,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the Appeal for lack of diligent prosecution."
 	},
 	{
-		"CaseID": 228,
+		"CaseID": 223,
 		"ReportSection": "Appeals",
 		"AppealNo": "FHC/L/CS/5521/2008",
 		"OriginalSuitNo": "FHC/L/CS/5521/2008",
@@ -624,7 +625,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": null
 	},
 	{
-		"CaseID": 229,
+		"CaseID": 224,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/31/2019",
 		"OriginalSuitNo": "NICN/LA/360/2016",
@@ -643,7 +644,7 @@ const appeals: Appeals = [
 		category: "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 230,
+		"CaseID": 225,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1239/17",
 		"OriginalSuitNo": "NICN/LA/91/2012",
@@ -662,7 +663,7 @@ const appeals: Appeals = [
 		category: "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 231,
+		"CaseID": 226,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/386/19",
 		"OriginalSuitNo": "LD/1784GCM/2017",
@@ -681,7 +682,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 232,
+		"CaseID": 227,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/435/2019",
 		"OriginalSuitNo": "LD/3320CMW/77",
@@ -700,7 +701,7 @@ const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 233,
+		"CaseID": 228,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/NONE",
 		"OriginalSuitNo": "LD/1335LM/2017",
@@ -718,7 +719,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "High Risk-It is our recommendation that the Appeal be pursued earnestly due to the Lower Court’s judgment finding of forgery."
 		,category: "Pre-emptory actions against Debt Recovery"},
 	{
-		"CaseID": 234,
+		"CaseID": 229,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/1131MI/2019",
 		"OriginalSuitNo": "NICN/NOT STATED",
@@ -737,7 +738,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 235,
+		"CaseID": 230,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/226/2016",
 		"OriginalSuitNo": null,
@@ -756,7 +757,7 @@ const appeals: Appeals = [
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
-		"CaseID": 236,
+		"CaseID": 231,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1178/2016 CA.L.944/2017",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -775,7 +776,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 237,
+		"CaseID": 232,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/354/16",
 		"OriginalSuitNo": null,
@@ -793,7 +794,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": null,category: "Pre-emptory actions against Debt Recovery"
 	},
 	{
-		"CaseID": 238,
+		"CaseID": 233,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/NONE",
 		"OriginalSuitNo": "LD/740/2011",
@@ -812,7 +813,7 @@ const appeals: Appeals = [
 		category: "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 239,
+		"CaseID": 234,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/911/2018",
 		"OriginalSuitNo": null,
@@ -831,7 +832,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 240,
+		"CaseID": 235,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/ADR/2081/2018",
@@ -850,7 +851,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 241,
+		"CaseID": 236,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/3108GCM/2019",
@@ -869,7 +870,7 @@ const appeals: Appeals = [
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
-		"CaseID": 242,
+		"CaseID": 237,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/185MI/2020",
 		"OriginalSuitNo": "LD/1428CMW/15",
@@ -888,7 +889,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 243,
+		"CaseID": 238,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "NICN/LA/441/2018",
@@ -907,7 +908,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 244,
+		"CaseID": 239,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1018/2017/1566/18",
 		"OriginalSuitNo": "LD/137/2011",
@@ -925,7 +926,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low risk. Appeal has good prospects. We recommend that Counsel should push for hearing dates.",category: "Debt Recovery"
 	},
 	{
-		"CaseID": 245,
+		"CaseID": 240,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1475/2018",
 		"OriginalSuitNo": "FHC/L/CS/1494/17",
@@ -943,7 +944,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low. The Bank has a good chance of successfully defending the appeal."
 	},
 	{
-		"CaseID": 246,
+		"CaseID": 241,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/22A/2018",
@@ -962,7 +963,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 247,
+		"CaseID": 242,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/8631MFHR/2019",
@@ -981,7 +982,7 @@ const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 248,
+		"CaseID": 243,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1245/19",
 		"OriginalSuitNo": "LD/1425NICN/LA/477/2013",
@@ -1000,7 +1001,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 249,
+		"CaseID": 244,
 		"ReportSection": "Appeals",
 		"AppealNo": "None",
 		"OriginalSuitNo": "LD/1026/2010",
@@ -1019,7 +1020,7 @@ const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 250,
+		"CaseID": 245,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1000M/2011",
 		"OriginalSuitNo": "LD/1425NICN/LA/477/2013",
@@ -1038,7 +1039,7 @@ const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 251,
+		"CaseID": 246,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/526/2016",
 		"OriginalSuitNo": null,
@@ -1057,7 +1058,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 252,
+		"CaseID": 247,
 		"ReportSection": "Appeals",
 		"AppealNo": "Not stated",
 		"OriginalSuitNo": null,
@@ -1075,7 +1076,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "-Low-Counsel should follow up for a hearing date. Appeal chances are low given Bank’s favorable judgment at the lower court."
 	},
 	{
-		"CaseID": 253,
+		"CaseID": 248,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/118/17",
 		"OriginalSuitNo": null,
@@ -1094,7 +1095,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 254,
+		"CaseID": 249,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/2018",
 		"OriginalSuitNo": null,
@@ -1112,7 +1113,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low-Counsel should follow up for a hearing date. Appeal chances are low given Bank’s favorable judgment at the lower court or in the alternative file a motion for dismissal for want of diligent prosecution."
 	},
 	{
-		"CaseID": 255,
+		"CaseID": 250,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/CV/571/-",
 		"OriginalSuitNo": null,
@@ -1131,7 +1132,7 @@ const appeals: Appeals = [
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
-		"CaseID": 256,
+		"CaseID": 251,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/118/17",
 		"OriginalSuitNo": null,
@@ -1149,7 +1150,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Matter concluded. No further action."
 	},
 	{
-		"CaseID": 257,
+		"CaseID": 252,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/1755/2011",
@@ -1168,7 +1169,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 258,
+		"CaseID": 253,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/710M/2017",
 		"OriginalSuitNo": null,
@@ -1186,7 +1187,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Matter settled; awaiting formal adoption before court."
 	},
 	{
-		"CaseID": 259,
+		"CaseID": 254,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/563/2016", category: "Debt Recovery",
 		"OriginalSuitNo": null,
@@ -1204,7 +1205,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low- The matter has been concluded."
 	},
 	{
-		"CaseID": 260,
+		"CaseID": 255,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1021/2016",
 		"OriginalSuitNo": null, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
@@ -1222,7 +1223,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low-case has been concluded. However, Counsel should monitor any further steps. In case they appeal to Supreme Court."
 	},
 	{
-		"CaseID": 261,
+		"CaseID": 256,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/118/17",
 		"OriginalSuitNo": null,
@@ -1240,7 +1241,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Bank Counsel should apply for hearing date; no monetary exposure to Bank.",category: "Pre-emptory actions against Debt Recovery"
 	},
 	{
-		"CaseID": 262,
+		"CaseID": 257,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1385/2016",
 		"OriginalSuitNo": null, category: "Labour or Property Disputes",
@@ -1258,7 +1259,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "-Low risk-Counsel should follow up to get a date and conclude matter."
 	},
 	{
-		"CaseID": 263,
+		"CaseID": 258,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1200/2018",
 		"OriginalSuitNo": null,
@@ -1277,7 +1278,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 264,
+		"CaseID": 259,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/212/2020",
 		"OriginalSuitNo": null,category: "Debt Recovery",
@@ -1295,7 +1296,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Low-Counsel should follow up on a hearing date. Appeal chances are low given Bank’s favourable judgment at the lower court."
 	},
 	{
-		"CaseID": 265,
+		"CaseID": 260,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/805MI/2019",
 		"OriginalSuitNo": null,
@@ -1313,7 +1314,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Medium-Counsel should follow up on pending applications."
 	},
 	{
-		"CaseID": 266,
+		"CaseID": 261,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L//16",
 		"OriginalSuitNo": "FHC/L/CS/273/2013",
@@ -1331,7 +1332,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "File motion to dismiss for lack of diligent prosecution."
 	},
 	{
-		"CaseID": 267,
+		"CaseID": 262,
 		"ReportSection": "Appeals", category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/525MI/2020",
 		"OriginalSuitNo": null,
@@ -1349,7 +1350,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Await new hearing date for pending applications."
 	},
 	{
-		"CaseID": 268,
+		"CaseID": 263,
 		"ReportSection": "Appeals", category: "Debt Recovery",
 		"AppealNo": "none",
 		"OriginalSuitNo": "ID/54/2011",
@@ -1367,7 +1368,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Appellant should urgently file a motion to regularise the late Brief of Argument and follow up at the Court of Appeal registry to obtain a date for hearing of the Appeal. Failure to cure the procedural defect may render the Appeal incompetent."
 	},
 	{
-		"CaseID": 269,
+		"CaseID": 264,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/2625CMW/2016",
@@ -1385,7 +1386,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Appeal should be closely monitored given the subsisting judgment which may adversely affect the Bank’s interests. It is also important to investigate the long gap between the filing of the notice of Appeal and the current position, as this could affect the effectiveness of the appellate process."
 	},
 	{
-		"CaseID": 270,
+		"CaseID": 265,
 		"ReportSection": "Appeals", category: "Debt Recovery",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "FHC/L/CS/1115/2006",
@@ -1403,7 +1404,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "To diligently prosecute the appeal at the Court of appeal."
 	},
 	{
-		"CaseID": 271,
+		"CaseID": 266,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/77M1/2021",
 		"OriginalSuitNo": "FHC/L/CS/763/2017",
@@ -1421,7 +1422,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The bank should earnestly pursue a date in the case. Where possible, the bank and AMCON could explore amicable settlement."
 	},
 	{
-		"CaseID": 272,
+		"CaseID": 267,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CCV/224/2020",
 		"OriginalSuitNo": "LD/237/2010",
@@ -1439,7 +1440,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "To diligently prosecute the appeal. To follow up with the Court of Appeal and obtain a hearing date."
 	},
 	{
-		"CaseID": 273,
+		"CaseID": 268,
 		"ReportSection": "Appeals",
 		"AppealNo": "I/2051GCM/2017",
 		"OriginalSuitNo": null,
@@ -1457,7 +1458,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Follow up with the Court of Appeal to secure a hearing date for the application to dismiss the Appeal."
 	},
 	{
-		"CaseID": 274,
+		"CaseID": 269,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/352M/2021",
 		"OriginalSuitNo": null,
@@ -1475,7 +1476,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "No recommended action at this time."
 	},
 	{
-		"CaseID": 275,
+		"CaseID": 270,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/814M1/2021",
 		"OriginalSuitNo": "NICN/LA/143/2018",
@@ -1493,7 +1494,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank’s counsel should follow up on securing a date for the hearing of the Appeal."
 	},
 	{
-		"CaseID": 276,
+		"CaseID": 271,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/741M/2018",
 		"OriginalSuitNo": null,
@@ -1511,7 +1512,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank’s counsel to follow up with the registry of the Court for a date to hear the appeal."
 	},
 	{
-		"CaseID": 277,
+		"CaseID": 272,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "NICN/LA/501/2015",
@@ -1527,10 +1528,10 @@ const appeals: Appeals = [
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Pending",
 		"RemarksRecommendation": "To diligently prosecute the appeal.", 
-		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes";
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 278,
+		"CaseID": 273,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1085/2022",
 		"OriginalSuitNo": "FHC/L/CS/1326/2017",
@@ -1549,7 +1550,7 @@ const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 279,
+		"CaseID": 274,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1085/2022",
 		"OriginalSuitNo": "FHC/L/CS/1326/2017",
@@ -1568,7 +1569,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 280,
+		"CaseID": 275, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "ID/5268GCMW/2018",
@@ -1586,7 +1587,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The matter carries low risk exposure. The Bank’s reliance on compliance with CBN directives gives it a strong defence, but the Appeal should continue to be closely monitored."
 	},
 	{
-		"CaseID": 281,
+		"CaseID": 276, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "FHC/L/CS/864/2020",
@@ -1604,7 +1605,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The bank has a good chance of successfully defending the appeal."
 	},
 	{
-		"CaseID": 282,
+		"CaseID": 277,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "FHC/L/CS/949/2019",
@@ -1622,7 +1623,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank’s risk exposure is low. Considering the cost of prosecuting the appeal, we advise that the Bank pay the judgement sum and withdraw its appeal."
 	},
 	{
-		"CaseID": 283,
+		"CaseID": 278,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/1029/08",
@@ -1640,7 +1641,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The case carries a low level of risk. It is recommended that the Bank follow up actively to secure an early hearing of its dismissal motion."
 	},
 	{
-		"CaseID": 284,
+		"CaseID": 279,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/976/2019",
 		"OriginalSuitNo": null,
@@ -1658,7 +1659,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank enjoys a favourable judgment. Diligent follow-up is necessary at the Court of Appeal to preserve the Bank’s position."
 	},
 	{
-		"CaseID": 285,
+		"CaseID": 280,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/855/2018",
 		"OriginalSuitNo": "IST/LA/OA/02/18",
@@ -1676,7 +1677,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Risk is low. The Bank secured a favourable ruling. It is recommended to monitor proceedings at the appellate court."
 	},
 	{
-		"CaseID": 286,
+		"CaseID": 281,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "FHC/L/342C/2011",
@@ -1694,7 +1695,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Active follow-up is recommended to ensure that the Bank’s instructions to Appeal are timely and properly pursued."
 	},
 	{
-		"CaseID": 287,
+		"CaseID": 282,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/3173CMW/2017",
@@ -1712,7 +1713,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "High Risk-The Bank’s case is significantly weakened by damaging admissions from its own witnesses. The Claimants’ position remains substantially stronger on Appeal."
 	},
 	{
-		"CaseID": 288,
+		"CaseID": 283,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": null,
@@ -1730,7 +1731,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": null
 	},
 	{
-		"CaseID": 289,
+		"CaseID": 284,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "FHC/L/CS/2197/19",
@@ -1748,7 +1749,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Ecobank is only a nominal party. It is recommended that the Bank closely monitor the Appeal to ensure its interests remain protected."
 	},
 	{
-		"CaseID": 290,
+		"CaseID": 285,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/2020",
 		"OriginalSuitNo": "LD/2793/CMW/2017",
@@ -1766,7 +1767,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Appeal appears frivolous. Counsel should monitor the appellate proceedings, but the risk exposure remains minimal."
 	},
 	{
-		"CaseID": 291,
+		"CaseID": 286,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/707/2021",
 		"OriginalSuitNo": "NICN/LA/655/2012",
@@ -1784,7 +1785,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Appeal appears frivolous. Counsel should push for an early hearing date and seek punitive costs against the Appellant."
 	},
 	{
-		"CaseID": 292,
+		"CaseID": 287,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/CV/586/2022",
 		"OriginalSuitNo": "FHC/L/CS/2122/2019",
@@ -1802,7 +1803,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Ecobank has lost at both lower courts. The Bank should closely monitor the proceedings and prepare for possible adverse outcomes."
 	},
 	{
-		"CaseID": 293,
+		"CaseID": 288,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/129/2019",
 		"OriginalSuitNo": null,
@@ -1820,7 +1821,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Judgment secured. Monitoring is only required in case of a further Appeal by the Respondent."
 	},
 	{
-		"CaseID": 294,
+		"CaseID": 289,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/354/2016",
 		"OriginalSuitNo": "FHC/L/CS/1571/2015",
@@ -1838,7 +1839,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The Counsel is to follow up with the registry of the Court to ensure a date is fixed for the appeal."
 	},
 	{
-		"CaseID": 295,
+		"CaseID": 290,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1245/19",
 		"OriginalSuitNo": "LD/1425/2009",
@@ -1856,7 +1857,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal appears to have been abandoned. It is recommended that Ecobank pursue the pending application to strike out the appeal."
 	},
 	{
-		"CaseID": 296,
+		"CaseID": 291,
 		"ReportSection": "Appeals",
 		"AppealNo": "CAC/LAG/PRE/ROA/CV/895MI/2021",
 		"OriginalSuitNo": "LD/945CMW/15",
@@ -1874,7 +1875,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "There is a need to urgently ascertain the progress of the appeal and expedite the appellate process to mitigate exposure."
 	},
 	{
-		"CaseID": 297,
+		"CaseID": 292,
 		"ReportSection": "Appeals",
 		"AppealNo": "FHC/L/CS/787/2022",
 		"OriginalSuitNo": "FHC/L/CS/995/2006",
@@ -1892,7 +1893,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should proactively pursue the assignment of a hearing date to ensure timely resolution, particularly as the appeal appears unmeritorious."
 	},
 	{
-		"CaseID": 298,
+		"CaseID": 293,
 		"ReportSection": "Appeals",
 		"AppealNo": "FHC/L/CS/854/2019",
 		"OriginalSuitNo": null,
@@ -1910,7 +1911,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Proactive steps should be taken to ensure a hearing date is promptly fixed. The appeal should emphasize the Plaintiff’s admissions under cross-examination and the provisions of the Joint Memorandum of Understanding."
 	},
 	{
-		"CaseID": 299,
+		"CaseID": 294,
 		"ReportSection": "Appeals",
 		"AppealNo": "LD/6114/2014",
 		"OriginalSuitNo": null,
@@ -1929,7 +1930,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 300,
+		"CaseID": 295,
 		"ReportSection": "Appeals",
 		"AppealNo": "LD/599/2011",
 		"OriginalSuitNo": null,
@@ -1947,7 +1948,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The identity of the law firm handling this matter is not provided. Efforts are ongoing to confirm same as well as the status of the appeal."
 	},
 	{
-		"CaseID": 301,
+		"CaseID": 296,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/438/2025",
 		"OriginalSuitNo": "LD/ADR/2419/2019",
@@ -1965,7 +1966,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should promptly file and serve the Appellant’s Brief of Argument to ensure the appeal progresses without further delay."
 	},
 	{
-		"CaseID": 302,
+		"CaseID": 297,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1363M/2017",
 		"OriginalSuitNo": null,
@@ -1983,7 +1984,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal should be closely monitored. Given the prolonged inactivity, the bank should file a motion to dismiss the appeal."
 	},
 	{
-		"CaseID": 303,
+		"CaseID": 298,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/2259CMW/2016",
@@ -2002,7 +2003,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 304,
+		"CaseID": 299,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/4734LMW/2017",
@@ -2011,7 +2012,7 @@ const appeals: Appeals = [
 		"NatureOfAppeal": "Interlocutory Appeal",
 		"Court": "Court of Appeal, Lagos",
 		"CaseStatus": "Dormant",
-		"RiskAssessment": "Low",
+		"RiskAssessment": "Low", category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ExternalCounsel": "Punuka Attorneys",
 		"BackgroundFacts": "This appeal arose from the dismissal of the Bank’s Preliminary Objection contesting the jurisdiction of the High Court. The trial Court also awarded costs against Ecobank.",
 		"ReliefsSought": "The appeal challenges the dismissal of the Bank’s preliminary objection + award of cost.",
@@ -2020,7 +2021,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "It is recommended that the Bank’s counsel file the Brief of Argument and apply for a Hearing Notice to ensure the appeal progresses."
 	},
 	{
-		"CaseID": 305,
+		"CaseID": 300,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/CV/...",
 		"OriginalSuitNo": "CA/L/132/2019",
@@ -2039,7 +2040,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",	},
 	{
-		"CaseID": 306,
+		"CaseID": 301,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/...",
 		"OriginalSuitNo": "CA/L/630/2018",
@@ -2058,7 +2059,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 307,
+		"CaseID": 302, category: "Labour or Property Disputes",
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "NICN/LA/407/2016",
@@ -2076,7 +2077,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal has remained inactive since 2022 and should be closely monitored. Ecobank’s defence remains strong."
 	},
 	{
-		"CaseID": 308,
+		"CaseID": 303,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/9544MFHR/2020",
@@ -2095,7 +2096,7 @@ const appeals: Appeals = [
 		,category:
 		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
 	{
-		"CaseID": 309,
+		"CaseID": 304,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/356/2024",
 		"OriginalSuitNo": "FHC/L/CS/352/2023",
@@ -2113,7 +2114,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should continue to monitor the appeal closely and take proactive steps to secure an early hearing date."
 	},
 	{
-		"CaseID": 310,
+		"CaseID": 305,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1143/2020",
 		"OriginalSuitNo": "LD/2255/2011",
@@ -2131,7 +2132,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Ecobank is only a nominal party. Counsel should maintain diligent monitoring to ensure the interlocutory appeal is resolved promptly."
 	},
 	{
-		"CaseID": 311,
+		"CaseID": 306,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/136M/2011",
 		"OriginalSuitNo": null,
@@ -2149,7 +2150,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal appears comatose. It is recommended that counsel continue to monitor the proceedings."
 	},
 	{
-		"CaseID": 312,
+		"CaseID": 307,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "NICN/CA/366/2016",
@@ -2167,7 +2168,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal should be closely monitored for service of the Appellant’s Brief to enable timely filing of the Respondent’s Brief."
 	},
 	{
-		"CaseID": 313,
+		"CaseID": 308,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752M/2014",
 		"OriginalSuitNo": null,
@@ -2185,7 +2186,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should take prompt steps to revive the appeal by securing a hearing date."
 	},
 	{
-		"CaseID": 314,
+		"CaseID": 309,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/345M /2011",
 		"OriginalSuitNo": "LD/32/2009",
@@ -2203,7 +2204,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should maintain close monitoring of the appeal. The appeal poses minimal substantive risk to Ecobank."
 	},
 	{
-		"CaseID": 315,
+		"CaseID": 310,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/742/2024",
 		"OriginalSuitNo": "NICN/LA/13M/2024",
@@ -2221,7 +2222,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should urgently file its brief of argument and apply for a hearing of the appeal."
 	},
 	{
-		"CaseID": 316,
+		"CaseID": 311,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/42/2018",
 		"OriginalSuitNo": "CA/IB/M485/2017",
@@ -2239,7 +2240,7 @@ const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should maintain close monitoring and proactively follow up for a hearing date. An amicable resolution may be considered."
 	},
 	{
-		"CaseID": 223,
+		"CaseID": 312,
 		"ReportSection": "Appeals",
 		"AppealNo": "NICN/LA/477/2013",
 		"OriginalSuitNo": null,

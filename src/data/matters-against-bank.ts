@@ -2049,6 +2049,34 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"BROAD COMMUNICATIONS LTD & 1 OR VS. ECOBANK NIGERIA LIMITED AS 9TH DEFENDANT & 9 ORS",
 		CauseOfAction: "Contractual Claim",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		ClaimantMonetaryClaim: 22500000000.0,
+		BankCounterclaim: null,
+		Currency: "NGN",
+		Court: "Supreme Court of Nigeria",
+		CaseStatus: "Inconclusive",
+		RiskAssessment: "High",
+		ExternalCounsel: "Punuka Attorneys and Solicitors",
+		BackgroundFacts:
+			"Claimant challenges the sale of 9,906,250 Airtel shares by O & O Networks to a third party, asserting it should have followed a pre-existing agreement. Ecobank Nigeria and ETI are joined as defendants. The court ordered N22.5 billion, the purchase amount, to be held in an interest-bearing account with the Chief Registrar. The order is under Appeal at the Supreme Court, and the main trial is on hold pending the Appeal’s outcome.",
+		ReliefsSought:
+			"The Claimant seeks declarations invalidating the sale, return or transfer of the shares, and payment of damages for alleged wrongful disposition of shareholding interest.",
+		DefenceCounterclaimText:
+			"Ecobank denies involvement in any wrongful sale and contends that it acted strictly in accordance with lawful instructions and existing shareholder/financing arrangements. The Bank also challenges the preservation order on appeal.",
+		StatusDetails: "On further appeal to the Supreme Court.",
+		RemarksRecommendation:
+			"Given the magnitude of sums held in the preservation account and potential liability, we recommend close monitoring of the Supreme Court appeal and consistent engagement with Counsel to ensure expeditious hearing.",
+	},
+	{
+		CaseID: 80,
+		ReportSection: "Matters Instituted Against the Bank",
+		SuitNo: "FHC/L/CS/1115/2006",
+		Parties:
+			"BROAD COMMUNICATIONS LTD & 1 OR VS. ECOBANK NIGERIA LIMITED AS 9TH DEFENDANT & 9 ORS",
+		CauseOfAction: "Contractual Claim",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 22500000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2073,6 +2101,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Economic and Financial Crimes Commission (EFCC) v. Shittu Bamidele Nafiu & Adewale Adelaja",
 		CauseOfAction: "EFCC/Regulatory Action",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2081,13 +2111,11 @@ const mattersAgainstBank: MattersAgainstBank = [
 		RiskAssessment: "Low",
 		ExternalCounsel: "Punuka Attorneys and Solicitors",
 		BackgroundFacts:
-			"The EFCC obtained an ex-parte court order directing the Bank to take over Adewale Adelaja’s account, which allegedly contained N13,000,000 as proceeds of unlawful activity. By the time the Bank was notified in 2019, the account balance had reduced to N40,861.28. The Bank challenges the order, arguing it cannot be held liable for funds withdrawn before the order was served.",
+			"The EFCC obtained an ex-parte court order directing the Bank to take over Adewale Adelaja's account, which allegedly contained N13,000,000 as proceeds of unlawful activity. By the time the Bank was notified in 2019, the account balance had reduced to N40,861.28. The Bank challenges the order, arguing it cannot be held liable for funds withdrawn before the order was served.",
 		ReliefsSought: "Not specified in file",
 		DefenceCounterclaimText: "Not specified in file",
 		StatusDetails: "Not specified in file",
 		RemarksRecommendation: "Not specified in file",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 82,
@@ -2095,6 +2123,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "TEMP/44749/2019",
 		Parties: "SUPERFLUX INTERNATIONAL LIMITED V ECOBANK NIGERIA",
 		CauseOfAction: "Contractual Dispute/Debt Recovery",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 42605000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2117,6 +2147,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"VEWAT SHIPPING LIMITED & MR. STEPHEN MAYOWA FATOMILOLA V. ECOBANK NIG. LTD.",
 		CauseOfAction: "Negligence/Fraudulent Withdrawal",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 66353424.66,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2138,6 +2170,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/ADR/554/14",
 		Parties: "Eco Investment & Trust Co. Ltd. V. Ecobank Nigeria",
 		CauseOfAction: "Account Restriction / Fraudulent Transactions",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 4500000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2159,6 +2193,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/ADR/142/2014",
 		Parties: "Mrs. Lola Adeoye V. Ecobank Nigeria Limited",
 		CauseOfAction: "Unlawful Withholding of Funds/Debt Recovery",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 200000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2180,6 +2216,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/1004/13",
 		Parties: "Wize Bureau De Change v. Fidelity Bank Plc.",
 		CauseOfAction: "Fraud/Unlawful Debit",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 502500000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2201,6 +2239,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/728/2009",
 		Parties: "A.G., Ondo State v Kasmal Properties Ltd.",
 		CauseOfAction: "Rescission of Property Sale",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2222,6 +2261,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/771/2007",
 		Parties: "Jomads Ventures Limited & 2 Ors v Skye Bank Plc & 2 Ors",
 		CauseOfAction: "Loan Dispute/Property Sale",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 80000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2243,6 +2283,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "FHC/L/CS/373/2020",
 		Parties: "HEN-NARO AND ASSOCIATES NIG LTD V ECOBANK NIGERIA LTD",
 		CauseOfAction: "Defamation/Debt Recovery",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2258,8 +2300,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The Bank asserts the debt arose from a ₦2,000,000 loan in 2006 and subsequent reversal entries in 2013, though data confirming the entries was lost in a system failure.",
 		StatusDetails: "Not specified in file",
 		RemarksRecommendation: "Not specified in file",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 90,
@@ -2268,6 +2308,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Mr. Austin Usiebemhen V. The Deputy Sherriff Federal High Court, Lagos & Ecobank Nig. Ltd.",
 		CauseOfAction: "Trespass/Wrongful Execution",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 100500000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2292,6 +2333,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"TYONEX NIGERIA LIMITED V ECOBANK NIGERIA LIMITED ETI SPECIALIZED RESOLUTION COMPANY LIMITED",
 		CauseOfAction: "Preemptive Action/Banker-Customer Relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 10000000.0,
 		BankCounterclaim: 124039272.14,
 		Currency: "NGN",
@@ -2317,6 +2360,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"MR. OLUWAFEMI OLADELE AKANDE VS LINGTON & BERNIE CONSULTING LIMITED & ECOBANK NIGERIA LIMITED",
 		CauseOfAction: "Employment/Suspension Dispute",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2339,6 +2383,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Societe Euro Afric Ltd. V. Grimaldi Agency Nig Ltd & Ecobank Nigeria Ltd.",
 		CauseOfAction:
 			"Breach of Contract; Debt Recovery; Enforcement of Loan Obligation.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 105000.0,
 		BankCounterclaim: 69356043.03,
 		Currency: "USD",
@@ -2367,6 +2413,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Chicago Merchandising Company Ltd. & Anor v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Negligence; Breach of Duty of Care; Vicarious Liability for Fraudulent Withdrawal of Customer Funds.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 129800.0,
 		BankCounterclaim: null,
 		Currency: "USD",
@@ -2393,6 +2441,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Oluwafemi Oladele Akande v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Defamation; Malicious Prosecution; Unlawful Arrest and Detention; Breach of Contract of Employment.",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 11820000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2418,6 +2467,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Professor Wilson Oyekigho Erhun v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Breach of Contract (banker–customer relationship); Negligence.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 75648000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2444,6 +2495,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Japaul Energy Limited & Anor. v. Sterling Bank Plc & Ors. (Ecobank Nigeria as 3rd Cited Party)",
 		CauseOfAction:
 			"Banking/Financial Services – Interlocutory and Mareva Injunctions over Promissory Notes",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 517019812.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2468,6 +2521,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Susan Nkechi Ibe v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Breach of Contract of Employment; Wrongful Termination; Claim for Severance Benefits.",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 1022125000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2493,6 +2547,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Ignatius Eghobamien v. Ecobank Nigeria & 3 Ors.",
 		CauseOfAction:
 			"Breach of Banker–Customer Relationship; Unlawful Restriction of Account; Violation of Right to Property.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 80000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2517,6 +2573,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "SCC/IKJ/120/2021",
 		Parties: "Akron Nigeria Limited v. Ecobank Nigeria Limited",
 		CauseOfAction: "Negligence; Breach of Duty in Tax Remittance.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 2276500.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2543,6 +2601,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Mrs. Vivi Oduvesiri Ibru-Stankov v. ETI Specialised Resolution Company Ltd. (ESRC) & Ecobank Nigeria Ltd.",
 		CauseOfAction:
 			"Breach of Contract (banking and investment relationship); Recovery of Funds; Unlawful Restriction of Accounts.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 1442492643.79,
 		BankCounterclaim: 81620654.15,
 		Currency: "NGN",
@@ -2560,8 +2620,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"A defence to the counterclaim has been filed. The matter is adjourned to 4th, 6th, and 11th November 2025 for trial after parties failed to reach settlement at the case management conference.",
 		RemarksRecommendation:
 			"The counterclaim seems vulnerable given that the funds in question were expressly covered under a plea bargain and final forfeiture judgment that has not been set aside. The Bank’s position appears strengthened by the statute-barred nature of the counterclaim, which was brought more than 10 years after the events. However, the counterclaimant may attempt to argue that she was not personally bound by the plea bargain or to challenge its scope, which could complicate the proceedings. Counsel should ensure that certified copies of the plea bargain, the forfeiture judgment, and the counterclaimant’s links to the Ibru Group are produced at trial. The statute of limitation defence should also be pursued vigorously. While the Bank’s prospects appear strong, careful trial management is required given the large sums claimed and the prominence of the Ibru family, which may influence how the court approaches the matter.",
-		category:
-			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 	},
 	{
 		CaseID: 102,
@@ -2569,6 +2627,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "HCT/565/2021",
 		Parties: "Mr. Peter Ezeike v. Ecobank Nigeria Ltd.",
 		CauseOfAction: "Breach of Banker–Customer Relationship; Negligence.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 4755000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2594,6 +2654,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Olufemi Shobanke v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Breach of Contract of Employment; Denial of Fair Hearing; Unlawful Demotion and Suspension.",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 206411570.55,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2620,6 +2681,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Chinasa Osuagwu v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Negligence / Breach of Duty in Banker–Customer Relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 6512221.5,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2645,6 +2708,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Tricontinental Oil Services Ltd. v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Quantum meruit; Reimbursement of Costs; Breach of Contract Allegation",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 500000.0,
 		BankCounterclaim: null,
 		Currency: "USD",
@@ -2671,6 +2736,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Diamond Uteno Kindness v. Federal Republic of Nigeria & 4 Ors. (Ecobank Nigeria Ltd as 3rd Respondent)",
 		CauseOfAction:
 			"Application to Lift Account Restriction / Enforcement of Right of Access to Funds",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2696,6 +2763,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Gbadamosi Kolapo Wasiu v. Ecobank Nigeria Plc",
 		CauseOfAction:
 			"Breach of Contract; Alleged Non-Remittance of Funds; Negligence",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 21010000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2721,6 +2790,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Adedapo Olusegun Olugbenga v. Ecobank Nigeria Ltd & Ors.",
 		CauseOfAction:
 			"Fundamental Rights Enforcement; Alleged Unlawful Arrest, Detention, and Account Restriction",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 10000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2738,8 +2809,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The matter came up on 2 July 2025 but did not proceed due to lack of proof of service of hearing notices on the 1st and 2nd Respondents. The case has been adjourned to 27 November 2025 for hearing.",
 		RemarksRecommendation:
 			"The allegations against Ecobank appear tenuous, as there is no privity of contract between the Claimant and the Bank on the loan in question, and the Police action is traceable to the Microfinance Bank’s petition. The Bank’s position is further strengthened by the fact that account restrictions were imposed pursuant to a valid court order. Counsel should maintain a defensive posture and be prepared to emphasise that the Bank bore no role in the alleged arrest or torture, thereby limiting its exposure to liability.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 109,
@@ -2749,6 +2818,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Federal Mortgage Bank of Nigeria v. Ecobank Nigeria Ltd & Nigeria Deposit Insurance Corporation (NDIC)",
 		CauseOfAction:
 			"Recovery of Loan Balance / Contractual Liability of Successor Bank",
+		category: "Pre-emptory actions against Debt Recovery",
 		ClaimantMonetaryClaim: 127442116.14,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2766,7 +2836,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Trial has commenced, and the matter is adjourned to 2 October 2025 for continuation.",
 		RemarksRecommendation:
 			"The Claimant’s case appears susceptible to challenge, as the Bank’s defence rests firmly on the scope of the Purchase and Assumption Agreement. Counsel should continue to emphasise that Ecobank did not assume ASTB’s liabilities beyond those expressly identified, and that any residual obligations remain with NDIC. A careful focus on contractual documents will be key to sustaining the Bank’s position.",
-		category: "Pre-emptory actions against Debt Recovery",
 	},
 	{
 		CaseID: 110,
@@ -2774,6 +2843,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/4310GCMW/21",
 		Parties: "Pro-M Limited v. Ecobank Nigeria Limited",
 		CauseOfAction: "Trespass; Detinue; Defamation",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 398007925.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2791,8 +2862,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Judgment of the trial court was unfavourable, and the Bank has Appealed. The matter is currently before the Court of Appeal, with no hearing date yet fixed.",
 		RemarksRecommendation:
 			"Given the substantial quantum of damages awarded at trial and the serious nature of the allegations (trespass, detinue, and defamation), the matter presents material risk exposure. The Appeal should be vigorously pursued, with close coordination between counsel and the receiver–manager to reinforce the Bank’s right of enforcement under the debenture. Monitoring of the Court of Appeal’s cause list is recommended to ensure prompt attendance once a hearing date is assigned.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 111,
@@ -2801,6 +2870,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Moses Chukwuka Ojukwu v. Ecobank Nigeria Plc",
 		CauseOfAction:
 			"Breach of Contract; Detention of Title Documents; Defamation / Malicious Prosecution",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 17034665.0,
 		BankCounterclaim: 2242228.0,
 		Currency: "NGN",
@@ -2818,8 +2889,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Steps are currently being taken to revive the matter before the Lagos High Court so that it may be formally determined. Settlement through the Lagos Multi-Door Courthouse is also being considered.",
 		RemarksRecommendation:
 			"The matter has lingered for an extended period and may benefit from alternative dispute resolution. Settlement could offer a pragmatic resolution by securing repayment of any undisputed debt while mitigating reputational exposure from the allegations of harassment and defamation. If revived, counsel should emphasise the counterclaim to offset potential liability and ensure the Bank’s position is preserved.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 112,
@@ -2828,6 +2897,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Olusola Ojo v. Ecobank Nigeria Plc",
 		CauseOfAction:
 			"Employment Dispute – Salary/Emoluments; Alleged Negligence and Malicious Conduct",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 53039747.85,
 		BankCounterclaim: 2317638.33,
 		Currency: "NGN",
@@ -2854,6 +2924,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Nuclear Computer Plc v. Ecobank Nigeria Plc",
 		CauseOfAction:
 			"Breach of Banking Contract; Alleged Unauthorized Debit and Account Consolidation",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 22432220.15,
 		BankCounterclaim: 8134840.8,
 		Currency: "NGN",
@@ -2881,6 +2953,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Otunba Otukayode Otufale v. AMCON & 2 Ors. (Ecobank as 3rd Defendant)",
 		CauseOfAction:
 			"Trespass / Unlawful Attachment; Damages for Alleged Wrongful Possession",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 350000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2906,6 +2979,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Philomina Lamina v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Banking Relationship – Alleged Wrongful Account Restriction",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 50000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2932,6 +3007,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Nigerian Petroleum Development Company Ltd. v. Ecobank Nigeria Ltd & Anor.",
 		CauseOfAction:
 			"Banking/Contractual Dispute – Enforcement of Escrow Agreement",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 24490063.74,
 		BankCounterclaim: null,
 		Currency: "USD",
@@ -2959,6 +3036,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Mrs. Folasade Gbadamosi v. Mr. Babatunde Gbadamosi & 2 Ors. (Ecobank Nigeria Ltd as 7th Party sought to be joined)",
 		CauseOfAction:
 			"Matrimonial / Corporate Asset Dispute – Application for Joinder of Banks",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -2985,6 +3064,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Chief Mrs. Vivienne Enwerem v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Landlord and Tenant – Recovery of Premises / Claim for Mesne Profits",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3010,6 +3090,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Samuel Uko v. Ecobank Nigeria Ltd & 10 Ors.",
 		CauseOfAction:
 			"Fundamental Rights Enforcement – Alleged Unlawful Arrest, Detention, and Account Restriction",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 500000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3027,8 +3109,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"On 23 July 2025, the matter was struck out for want of diligent prosecution, with the Court awarding costs of ₦200,000 in favour of each Respondent.",
 		RemarksRecommendation:
 			"The suit has been concluded in favour of the Bank and requires no further action. It should be closed on the litigation portfolio, subject only to monitoring for any potential relisting or re-filing by the Claimant.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 120,
@@ -3037,6 +3117,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Ayodele Adeniyi v. Ecobank Nigeria Ltd & Olajide Yussuf Alabi",
 		CauseOfAction:
 			"Recovery of Money Had and Received; Alleged Negligence in Banker–Customer Relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 26500000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3063,6 +3145,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Olujimi Jubril Ariyibi v. Mr. Adebisi Abu Ibidayo Dolapo & 5 Ors. (Ecobank as one of the 2nd–6th Defendants)",
 		CauseOfAction:
 			"Breach of Contract; Application for Interlocutory Injunction; Banking Relationship – Account Restriction",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 5250000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3088,6 +3172,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Ecobank Nigeria Ltd v. Phinbert Oil & Gas Ltd & Ors.",
 		CauseOfAction:
 			"Interpleader Proceedings – Dispute Over Title to Attached Property",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3114,6 +3199,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Michael Nwadei v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Alleged Non-Return of Title Documents / Mortgage Security Dispute",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 31050000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3139,6 +3225,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Dena Rose Ajayi v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Employment-Related Loan Default / Mortgage Facility Dispute",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 100000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3164,6 +3251,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "MCL/577/2022",
 		Parties: "Olurotimi Sodehinde v. Ecobank Nigeria Ltd & Anor.",
 		CauseOfAction: "Alleged wrongful encumbrance / caveat on property",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 10000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3188,6 +3276,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/ADR/4399/2022",
 		Parties: "Otunba Leke Kilo v. Ecobank Nigeria Ltd",
 		CauseOfAction: "Alleged conversion of fixed deposit investments",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 26233013.7,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3213,6 +3302,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"The Incorporated Trustees of Gospel Apostolic Church v Pastor Guruba Gabriel Osah Obabueki & 17 Ors (Ecobank as 3rd Defendant)",
 		CauseOfAction: "Challenge to execution/enforcement of judgment debt",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3238,6 +3328,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Multitan Limited v Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Banking/Loan Facility – Excess charges and declaratory reliefs",
+		category: "Pre-emptory actions against Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: 1034015877.66,
 		Currency: "NGN",
@@ -3255,7 +3346,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Defence and counterclaim have been filed. The matter is adjourned to 2 October 2025 for hearing of pending applications.",
 		RemarksRecommendation:
 			"The Claimant’s action appears to be a pre-emptive suit aimed at avoiding and/or delaying liability, and it relies only on declaratory reliefs, which are generally insufficient on their own. Given that its own audit supports the Bank’s compliance with CBN guidelines, the Claimant’s position is weak. The Bank’s counterclaim is strong and has a high chance of success.",
-		category: "Pre-emptory actions against Debt Recovery",
 	},
 	{
 		CaseID: 129,
@@ -3264,6 +3354,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Bola Comfort Omosehin & 3 Ors v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Banking/Loan Recovery – Collateral enforcement despite prior consent judgment",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3289,6 +3380,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Omondiagbe Sylvester & 91 Ors v. Ecobank Nigeria Limited & 2 Ors",
 		CauseOfAction:
 			"Employment Benefits/Receiver Appointment – Claims for outstanding entitlements allegedly affected by Bank’s recovery actions",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3314,6 +3406,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Ogbe-Ahiara Microfinance Bank Ltd v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Breach of Contract; Alleged Breach of Fiduciary Duty; Defamation",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 760000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3339,6 +3433,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Hon. James Umeji & 2 Ors v. Mr. Sunny Igboanuzue & 10 Ors",
 		CauseOfAction:
 			"Alleged Interference in Customer’s Business Affairs; Request for Forensic Audit of Loan Accounts",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3365,6 +3461,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Osinowo Temitope & 2 Ors v. The Commissioner of Police, Police Special Fraud Unit (PSFU) Lagos & 2 Ors",
 		CauseOfAction:
 			"Alleged Intimidation and Harassment in Relation to Loan/LPO Transaction",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3390,6 +3488,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Jennifer Chiamaka Chidiebere & Anor v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Breach of Banker–Customer Relationship / Alleged Wrongful Restriction of Account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 15079878.18,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3407,8 +3507,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The matter came up on 30 June 2025 for commencement of trial. Trial did not proceed due to the absence of the Claimants’ witness. The Bank applied for the suit to be struck out for want of diligent prosecution. The Court granted one final adjournment, awarded costs of ₦250,000 (to be paid into the court’s registry within 7 days), and adjourned the matter to 20 October and 3 November 2025 for trial.",
 		RemarksRecommendation:
 			"The Court’s imposition of costs for delay highlights the Claimants’ lack of diligence in prosecuting the matter. If non-compliance with the cost order persists, the Bank should insist on striking out the matter at the next hearing. The Bank’s defence appears grounded on regulatory compliance, which strengthens its position. External counsel should continue to press for dismissal if the Claimants remain unable to substantiate their claims.",
-		category:
-			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 	},
 	{
 		CaseID: 135,
@@ -3418,12 +3516,13 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Mrs. Monisola Aroloye v. Ecobank Nigeria Limited & ETI Specialised Resolution Company (ESRC)",
 		CauseOfAction:
 			"Loan Facility Repayment Dispute; Declaratory Reliefs on Indebtedness",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: 89912.6,
 		BankCounterclaim: 94498231.56,
 		Currency: "NGN",
 		Court: "High Court of Lagos State – Hon. Justice Alakija",
 		CaseStatus: "Active – awaiting reassignment to trial Judge",
-		RiskAssessment: "Moderate",
+		RiskAssessment: "Medium",
 		ExternalCounsel: "F.O Akinrele & Co.",
 		BackgroundFacts:
 			"The Claimant, a former staff member of Ecobank, instituted this suit against the Bank and ESRC (which had acquired her indebtedness). She contends that she has fully liquidated her mortgage loan facility with the Bank, having repaid ₦20,032,670.60 as principal and interest, and denies owing any further sums. She also alleges that she made an excess repayment of ₦89,912.60 and seeks a refund.",
@@ -3443,6 +3542,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Otunba Otukayode Otufale v. Asset Management Corporation of Nigeria (AMCON) & Ors.",
 		CauseOfAction: "Challenge to Loan Sale; Declaratory and Injunctive Reliefs",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3469,6 +3569,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Osade Investment Limited & Anor v. Ecobank Nigeria Limited & Anor",
 		CauseOfAction:
 			"Loan Recovery Dispute; Declaratory Reliefs; Validity of Loan Assignment",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: 771318863.81,
 		BankCounterclaim: 771318863.81,
 		Currency: "NGN",
@@ -3494,6 +3595,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Moji Orekoya v. Economic and Financial Crimes Commission & 2 Ors",
 		CauseOfAction:
 			"Fundamental Rights Enforcement – Alleged Unlawful Harassment/Violation of Rights as Guarantor",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3512,8 +3615,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The matter is still at a preliminary stage, with no clear record of substantive hearing or rulings. Counsel is monitoring developments.",
 		RemarksRecommendation:
 			"The exposure risk for the Bank appears limited, as the allegations centre on fundamental rights enforcement against the EFCC. The Bank should file a robust defence distancing itself from any purported harassment, emphasizing that its role was limited to lawful debt recovery processes. Counsel should follow up on the suit’s status to confirm if the Applicant is pursuing the claim actively or whether the matter may lapse due to lack of diligent prosecution.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 139,
@@ -3522,6 +3623,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Stanley Egware Esq v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Breach of Contract – Banker/Customer Relationship; Negligence in Account Management",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 10400000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3547,6 +3650,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Anchorage Leisures Ltd & 2 Ors. v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Debt Recovery; Declaratory Reliefs; Abuse of Court Process (Res Judicata)",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3572,6 +3676,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Kolawole Gbenga Olayinka v. Ecobank Nigeria Limited & Anor",
 		CauseOfAction:
 			"Alleged Breach of Contract; Alleged Violation of Fundamental Rights",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 123000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3596,6 +3702,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Akuchie Francis Nnanyere v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Alleged Unauthorized Withdrawal; Breach of Banker–Customer Relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 16007079.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3621,6 +3729,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Energy Shield Petrochemical Ltd v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Recovery of Debt; Breach of Contract (LC/Import Facility Transactions)",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: 53231553118.04,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3646,6 +3755,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/ADR/5447/2024",
 		Parties: "Otunba Olawanle Akinboboye v. Ecobank Nigeria Ltd & Anor",
 		CauseOfAction: "Defamation (Libel)",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 500000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3663,8 +3774,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The matter has advanced to the final stage. Following the exchange of written addresses, it is now adjourned to 23 October 2025 for adoption of final written addresses by counsel.",
 		RemarksRecommendation:
 			"Given the stage of proceedings, close monitoring of the adoption and eventual judgment is crucial. Counsel should ensure that the Bank’s submissions strongly emphasise the settled nature of the Claimant’s indebtedness and the public interest basis for the publications, as permitted under qualified privilege. Since the financial exposure is significant (₦500 million), the Bank should prepare for the possibility of an adverse judgment and be ready to file an immediate Appeal if necessary.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 145,
@@ -3672,6 +3781,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "MCIK/3017/CIV/2024",
 		Parties: "Mr. Oluwatosin Osho v. Ecobank Nigeria Ltd",
 		CauseOfAction: "Alleged Unauthorized Withdrawal / Negligence",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 5303000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3696,6 +3807,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "EPD/ADR/061/2024",
 		Parties: "Joseph Ohakpo v. Ecobank Nigeria Ltd",
 		CauseOfAction: "Negligence / Breach of Fiduciary Duty / Defamation",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 92800000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3713,8 +3826,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The case is ongoing before Olaitan J. The Court has indicated a preference for settlement, given the Bank’s admission of a technical error. Counsel has already proposed ₦1,000,000 as compensation to the Claimant.",
 		RemarksRecommendation:
 			"Considering the Bank’s admission of a system error and the judge’s inclination towards amicable settlement, it is recommended that the Bank finalises resolution by offering monetary compensation. The current offer of ₦1,000,000 is reasonable; however, if the Claimant resists, a settlement figure at ₦2,000,000 may be considered to bring the matter to a close without prolonging litigation or risking higher reputational exposure.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 147,
@@ -3723,6 +3834,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "John Kenna Ogwo v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Negative Credit Report / Defamation / Breach of Contractual Rights",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 92500000.0,
 		BankCounterclaim: 43449.92,
 		Currency: "NGN",
@@ -3740,8 +3853,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Case Management Conference has been concluded, but no trial date is currently reflected in the case file. The Bank’s counsel is yet to obtain confirmation of the next hearing date.",
 		RemarksRecommendation:
 			"It is recommended that the Bank’s counsel urgently follow up with the Registry of the Court to confirm and diarise the next trial date, as the matter has moved beyond case management. The jurisdictional objection regarding non-joinder of the Credit Bureau remains a strong point in defence and should be prioritised at the next stage. In parallel, the counterclaim for recovery of ₦43,449.92 should be pressed, as it places the Claimant in a defensive position and strengthens the Bank’s standing in the proceedings.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 148,
@@ -3750,6 +3861,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Akron Nig. Ltd v. Ecobank Nig. Ltd",
 		CauseOfAction:
 			"Recovery of Possession / Mesne Profits / Restoration of Premises",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 2500000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3774,6 +3886,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "LD/11720GCMW/2024",
 		Parties: "Samvic Investment International Ltd v. Ecobank Nig. Ltd",
 		CauseOfAction: "Challenge to Sale of Secured Property",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3799,6 +3912,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Chikeluba Ikechukwu Simon v. Ecobank Nig. Ltd, Commissioner of Police & Divisional Police Officer, Ebute Ero",
 		CauseOfAction: "Alleged Unlawful Detention and Freezing of Account",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 72000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3816,8 +3931,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"On 4 April 2025, the Court heard arguments on both the Originating Motion and the Bank’s PO and reserved judgment to 11 June 2025. However, the ruling was not delivered on that date, with the Court noting that it was not ready. No new date has been communicated to the parties as of now.",
 		RemarksRecommendation:
 			"The Bank’s defence is strong, being grounded on compliance with a valid subsisting court order and a clear denial of involvement in the alleged arrest and detention. The main risk lies in potential judicial sympathy for the Applicant’s claim of rights violation, particularly if the Court accepts the narrative of a prolonged account restriction. It is essential for counsel to closely follow up with the registry to secure a judgment date. Continuous monitoring and proactive communication with the Court are recommended to ensure timely resolution.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 151,
@@ -3825,6 +3938,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "ID/8717GCM/2024",
 		Parties: "Blessed Ebby White Nigeria Ltd v. Ecobank Nigeria Ltd",
 		CauseOfAction: "Specific Performance of Alleged Contract of Sale",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3850,6 +3965,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Taiwo Sunday Adewale v. Ecobank Nigeria Ltd & Alfred Abiola Mary",
 		CauseOfAction:
 			"Enforcement of Fundamental Rights (alleged unlawful account restriction)",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3867,8 +3984,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Parties have argued their applications. The Court initially reserved judgment to 9 July 2025; however, the Court did not sit on that date. A new judgment date has yet to be communicated.",
 		RemarksRecommendation:
 			"Given that the Bank is not a party to the failed contractual transaction and had no independent reason to restrict the Claimant’s account outside lawful processes, its exposure in this matter appears limited. Counsel should follow up proactively with the Court Registry to confirm when judgment will be delivered. This is important to avoid undue delays and to ensure compliance with constitutional timeframes for delivery of reserved judgments.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 153,
@@ -3878,6 +3993,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Dominus Drug Mart & Pharmaceuticals Ltd v. Ecobank Nigeria Ltd & Mr. Isaac Sunday Ugwu",
 		CauseOfAction:
 			"Fraudulent Account Opening / Unauthorized Operation of Account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3901,6 +4018,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "ID/ADR/3235/2025",
 		Parties: "Mr. Ogbebor Nosa Aiyegbe v. Ecobank Nigeria Ltd",
 		CauseOfAction: "Challenge to execution/enforcement of judgment debt",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 15000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3926,6 +4045,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Akinyemi Omolola Dorcas v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Alleged unauthorized withdrawal of funds from customer’s account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 3004000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3951,6 +4072,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Banjo Adepeju Wunmi v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Challenge to validity and enforcement of Tripartite Deed of Mortgage / fundamental rights to property",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 10000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -3976,6 +4098,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Bodewei Onaara James v. Ecobank Nigeria Plc",
 		CauseOfAction:
 			"Employment-related claim for salaries/entitlements (alleged continuity of service from Oceanic Bank)",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 263400000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4000,6 +4123,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Charity Komuo v. Ecobank Plc",
 		CauseOfAction:
 			"Alleged unlawful account restriction / breach of fundamental rights",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 110000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4025,6 +4150,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mr. Adeyemi Ibironke v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Alleged unlawful withholding of estate funds / breach of duty to release funds to administrators",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 50000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4050,6 +4177,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Isidahomhen Roseline Oya v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Alleged wrongful indebtedness; claim for refund and damages",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 3000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4076,6 +4205,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Mrs. Adenike Subair & 3 Ors v. Ecobank Nigeria Limited (10th Respondent)",
 		CauseOfAction:
 			"Fundamental Rights Enforcement – alleged unlawful Post-No-Debit restriction on account",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: 1000000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4094,8 +4225,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Counsel for the Bank has filed a Preliminary Objection, and the matter has been adjourned to 4th November 2025 for hearing.",
 		RemarksRecommendation:
 			"The Bank’s exposure in this suit appears minimal, as it has consistently denied placing any restriction on the Applicants’ accounts in the absence of a valid order. The principal liability risk lies with the 9th and 11th Respondents. We recommend maintaining close follow-up on the Preliminary Objection and ensuring the Bank’s processes, internal records, and account activity logs are available to demonstrate that no restriction was imposed by Ecobank. This will help forestall any attempt by the Applicants to implicate the Bank indirectly in the alleged rights violation.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 162,
@@ -4105,6 +4234,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Prince Lasisi Kudoro & 3 Ors v. Caleb University & 6 Ors (Ecobank Nigeria Limited as 4th Defendant)",
 		CauseOfAction:
 			"Challenge to compulsory acquisition – alleged diversion of land acquired by Lagos State Government to private use",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4131,6 +4261,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Chikeluba Ikechukwu Simon v. Ecobank Nigeria Ltd, Commissioner of Police & Divisional Police Officer, Ebute Ero",
 		CauseOfAction:
 			"Debt recovery dispute linked to government contract and loan facility",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: 327741069.71,
 		Currency: "NGN",
@@ -4157,6 +4288,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Akinwale Akindeji v. Pennywise Royal Heritage Limited & Ibitokun Oluwasola",
 		CauseOfAction:
 			"Execution of judgment debt against Pennywise Royal Heritage Limited – garnishee compliance by Ecobank",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4183,6 +4316,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Anthony Olayiwola Fasugba v. Joseph Olajide Fasugba, Augustine Temitope Fasugba & Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Dispute over return of title documents pledged as third-party collateral for loan facility",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4209,6 +4343,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Mr. Debo Moronfola (Trading Under the Name and Style of Bisore Global Farms & Co.) v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Challenge to loan charges, interest, and enforcement of mortgaged property",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4234,6 +4369,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Owolabi Oladejo v. Ecobank Nigeria Limited",
 		CauseOfAction:
 			"Challenge to credit card indebtedness and demand for account statements/damages",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 3112474.36,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4259,6 +4396,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Chief Salami Olagoke Oyewo v. Ecobank Nigeria",
 		CauseOfAction:
 			"Alleged unlawful arrest and detention at Ecobank’s Idi Ape Branch",
+		category:
+			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4276,8 +4415,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Court processes have just been served on the Bank. No date yet for first appearance.",
 		RemarksRecommendation:
 			"The Bank has a strong defence, as the claim is statute-barred. Counsel should promptly file a Preliminary Objection to strike out the suit at the earliest opportunity, avoiding unnecessary expense on full defence. Monitoring of court dates and proactive follow-up is recommended to ensure early dismissal.",
-		category:
-			"Fundamental Right Actions, Defamation, Action by/against Regulators",
 	},
 	{
 		CaseID: 169,
@@ -4286,6 +4423,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Adeoye Johnson Adeyemi v. Ecobank Nigeria",
 		CauseOfAction:
 			"Challenge to Post-No-Debit restriction and handling of fraudulent inflow",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4310,6 +4449,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "I/599/2020",
 		Parties: "Ayliu Quarry & Asphalt Company Limited & Anor v. Ecobank Nigeria",
 		CauseOfAction: "Allegations of fraud and excess charges on account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4335,6 +4476,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Talkdish Nigeria Limited v. AMCON & 3 Ors (Ecobank sued as 2nd Defendant)",
 		CauseOfAction: "Challenge to loan recovery/assignment to AMCON",
+		category: "Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4358,6 +4500,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "FHC/IL/CS/47/2021",
 		Parties: "Aliyu Mustapha Olanrewaju v. Ecobank Nigeria",
 		CauseOfAction: "Banker/Customer Relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 1000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4383,6 +4527,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Afolayan Idowu Deborah v. Taye Abodunrin & Ecobank Nigeria Limited",
 		CauseOfAction: "Pre-emptory Action against Recovery of Debt",
+		category: "Pre-emptory actions against Debt Recovery",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4400,7 +4545,6 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"The matter has been transferred to the Chief Judge for reassignment after the 2nd Defendant alleged bias on the part of the presiding magistrate.",
 		RemarksRecommendation:
 			"The Bank’s defence is strong, backed by documentary loan records showing that the facility was granted directly to the Plaintiff. It is recommended that the Bank pursue a counterclaim to recover the outstanding debt and frame the suit as an attempt to evade legitimate repayment obligations. Counsel should also monitor reassignment to ensure an early trial date.",
-		category: "Pre-emptory actions against Debt Recovery",
 	},
 	{
 		CaseID: 174,
@@ -4408,6 +4552,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "AK/441/2022",
 		Parties: "Mr. Adeniji Adesida & 3 Ors v. Ecobank Plc & 5 Ors",
 		CauseOfAction: "Property Dispute",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 50000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4432,6 +4577,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Mr. Olorungbeja Blessing & Anor (MAGPAMAN Ondo State) v. Ecobank Nigeria Limited & 2 Ors (CBN & NDIC)",
 		CauseOfAction: "Contractual Claim",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 165000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4457,6 +4604,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties:
 			"Deaconess Ogunsilu Olajumoke Adeola v. Pastor Rufus Adegboyega Adebayo & 2 Ors",
 		CauseOfAction: "Customer/Banker Relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4481,6 +4630,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "HOY/37/2023",
 		Parties: "Siyanbola Oluwatoyin Abosede v. Ecobank Nigeria Limited",
 		CauseOfAction: "Property Dispute/Claim (Trespass)",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 102739000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4505,6 +4655,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		SuitNo: "AK/67/2024",
 		Parties: "Onyenali Gertrude Chika v. Ecobank Nigeria Limited",
 		CauseOfAction: "Banker/Customer relationship",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 5200000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4531,6 +4683,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Alhaji Dauda Femi Arowolo & Anor v. Governor of Ekiti State & 3 Ors and Ecobank Nigeria Plc (formerly Oceanic Bank Nigeria Limited)",
 		CauseOfAction:
 			"Property Dispute (Challenge to compulsory acquisition of land and subsequent grant of Certificates of Occupancy to Banks.)",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 500000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4556,6 +4709,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Zainab Aroyehun v. Zenith Bank & Ecobank",
 		CauseOfAction:
 			"Banker/Customer Relationship (Alleged failed transfer/reversal of funds and subsequent fraud.)",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 0.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4582,6 +4737,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 			"Living Trust Mortgage Bank Plc & Core Capital Ltd v. 17 Ors (including Ecobank Nigeria Ltd as a Defendant)",
 		CauseOfAction:
 			"Banker/Customer Relationship (Declaratory and injunctive reliefs restraining placement of lien/PND on claimants’ accounts)",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4607,6 +4764,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Classy Designs and Wares Ltd v. Ecobank Nigeria Ltd",
 		CauseOfAction:
 			"Banker/Customer Relationship (unlawful closure of her current account)",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 50000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4632,6 +4791,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Dare Osamo Oluwasegun v. Ecobank & Ors.",
 		CauseOfAction:
 			"Banker/Customer Relationship (unlawful closure of her current account)",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: null,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4657,6 +4818,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Eniola Olusola Olagbegi v. Ecobank Nig. Plc Akure",
 		CauseOfAction:
 			"Banker/Customer Relationship - Alleged breach of fiduciary duty/negligence in permitting unauthorized withdrawals.",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 11699322.5,
 		BankCounterclaim: 12000000.0,
 		Currency: "NGN",
@@ -4682,6 +4845,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Barrister Olusegun Eluyefa v. Ecobank Nig. Plc",
 		CauseOfAction:
 			"Banker/Customer Relationship - Alleged unauthorized restriction of customer’s account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 10702000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4707,6 +4872,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Sergius Ossy Onyeiwu v. Ecobank Nig. Ltd",
 		CauseOfAction:
 			"Banker/Customer Relationship - Challenge to indebtedness and restriction of account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 18569500.0,
 		BankCounterclaim: 1427124.31,
 		Currency: "NGN",
@@ -4730,6 +4897,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Adeleke Oluwasegun Aribigbola v. Ecobank Plc",
 		CauseOfAction:
 			"Banker/Customer Relationship - Alleged refusal to release deceased customer’s funds",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 12721026.17,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4755,6 +4924,7 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Olabisi Onabanjo University v. Ecobank Plc",
 		CauseOfAction:
 			"Property Dispute - Alleged breach of contract regarding land in Ago-Iwoye",
+		category: "Labour or Property Disputes",
 		ClaimantMonetaryClaim: 51500000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",
@@ -4780,6 +4950,8 @@ const mattersAgainstBank: MattersAgainstBank = [
 		Parties: "Mrs. Ayodele Ayowole Agnes v. Ecobank Nigeria Plc",
 		CauseOfAction:
 			"Banker/Customer Relationship - Alleged unlawful restriction of account",
+		category:
+			"Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		ClaimantMonetaryClaim: 10000000.0,
 		BankCounterclaim: null,
 		Currency: "NGN",

@@ -13,8 +13,8 @@ This document summarizes the implementation of the law firm name standardization
 - `src/lib/utils.ts` - Added `standardizeLawFirmName` and `getUniqueStandardizedLawFirms` functions
 
 ### 3. Application Pages
-- `src/app/external-counsels/page.tsx` - Updated to use standardized law firm names
-- `src/app/external-counsels/[counselName]/page.tsx` - Updated to use standardized law firm names
+- `src/app/external-counsel/page.tsx` - Updated to use standardized law firm names
+- `src/app/external-counsel/[counselName]/page.tsx` - Updated to use standardized law firm names
 
 ### 4. Test Files
 - `src/lib/utils.test.ts` - Simple tests for the standardization function

@@ -478,7 +478,7 @@ PARTIES – ECOBANK NIGERIA LIMITED V DR ALA IBANIBO
 COURT – Unascertained 
 
 CAUSE OF ACTION- Debt Recovery
-LAW FIRM – Akanbi & Wigwe LP
+LAW FIRM – Akanbi & Wigwe/Wigwe & Partners
 BACKGROUND FACTS – This is a debt recovery suit against Dr Ala Ibanibo, the guarantor of the facility granted to GEO FLUIDS PLC, for settlement of the outstanding indebtedness of the company to the Bank
 STATUS – We were unable to ascertain the status of the case due to insufficient information. 
 

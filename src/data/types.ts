@@ -1,7 +1,7 @@
 
-type Category = "Debt Recovery" | "Pre-emptory actions against Debt Recovery" | "Labour or Property Disputes" | "Fundamental Right Actions, Defamation, Action by/against Regulators" | "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes";
+type Category = "Debt Recovery" | "Pre-emptory actions against Debt Recovery" | "Labour or Property Disputes" | "Fundamental Right Actions, Defamation, Action by/against Regulators" | "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes" | "Uncategorized"
 
-
+type RiskAssessment = "Very Low" | "Low" | "Medium" | "High"
 export interface AppealsItem {
 	CaseID: number;
 	ReportSection: string;
@@ -12,14 +12,14 @@ export interface AppealsItem {
 	NatureOfAppeal: string;
 	Court: string;
 	CaseStatus: string;
-	RiskAssessment: string | null;
+	RiskAssessment: RiskAssessment
 	ExternalCounsel: string;
 	BackgroundFacts: string;
 	ReliefsSought: string | null;
 	DefenceCounterclaimText: string | null;
 	StatusDetails: string | null;
 	RemarksRecommendation: string | null;
-	category: Category;
+	category?: Category;
 
 }
 
@@ -33,7 +33,7 @@ export type Appeals = AppealsItem[];export interface CasesByEcobankItem {
 	claimsText: string;
 	court: string;
 	status: string;
-	riskAssessment: string;
+	riskAssessment: RiskAssessment
 	externalCounsel: string;
 	backgroundFacts: string;
 	reliefsSoughtClaim: string;
@@ -55,7 +55,7 @@ export interface MattersAgainstBankItem {
 	Currency: string;
 	Court: string;
 	CaseStatus: string;
-	RiskAssessment: string;
+	RiskAssessment: RiskAssessment
 	ExternalCounsel: string;
 	BackgroundFacts: string;
 	ReliefsSought: string;

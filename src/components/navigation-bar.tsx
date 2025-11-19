@@ -50,8 +50,8 @@ export function NavigationBar() {
           <NavigationMenu>
             <NavigationMenuList>
               <NavigationMenuItem>
-                <Link href="/external-counsels" className="px-4 py-2 text-sm font-medium transition-colors hover:text-gray-900">
-                  External Counsels
+                <Link href="/external-counsel" className="px-4 py-2 text-sm font-medium transition-colors hover:text-gray-900">
+                  Schedule of External Counsel
                 </Link>
               </NavigationMenuItem>
             </NavigationMenuList>

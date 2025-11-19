@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { mattersAgainstBank } from '../data/matters-against-bank';
 import { casesByEcobank } from '../data/cases-instituted-by-ecobank';
 import { appeals } from '../data/appeals';
+import { highClaimCases } from '../data/high-claim-cases';
 
 // Define types for our case data
 interface CaseData {
@@ -36,7 +37,7 @@ interface CaseData {
 
 export default function Home() {
   console.log('Home component rendering');
-  
+
   // State for filters
   const [selectedRisk, setSelectedRisk] = useState<string>('All');
   const [activeSection, setActiveSection] = useState<string>('all');
@@ -44,37 +45,44 @@ export default function Home() {
   const [monetaryRange, setMonetaryRange] = useState<string>('all');
   const [orderBy, setOrderBy] = useState<string>('default');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
+  const [statusFilter, setStatusFilter] = useState<string>('all');
 
   console.log('Filter states:', { selectedRisk, activeSection, searchQuery, categoryFilter });
 
   // Type assertion for imported data
-  const mattersAgainstTheBank = mattersAgainstTheBankData as CaseData[];
-  const casesInstitutedByTheBank = casesByEcobank as CaseData[];
-  const appeals = appealsData as CaseData[];
+  const mattersAgainstTheBank = mattersAgainstBank as unknown as CaseData[];
+  const casesInstitutedByTheBank = casesByEcobank as unknown as CaseData[];
+  const appealsData = appeals as unknown as CaseData[];
+  const highClaimCasesData = highClaimCases as unknown as CaseData[];
 
   console.log('Data loaded:', {
     mattersAgainstTheBank: mattersAgainstTheBank.length,
     casesInstitutedByTheBank: casesInstitutedByTheBank.length,
-    appeals: appeals.length
+    appeals: appealsData.length
   });
 
   // Combine all cases for filtering
   const allCases = useMemo(() => {
     const combined = [
-      ...mattersAgainstTheBank.map(item => ({ 
-        ...item, 
-        section: 'matters-against', 
-        uniqueId: `matters-against-${item.CaseID || item.id}` 
+      ...highClaimCasesData.map(item => ({
+        ...item,
+        section: 'high-claim-cases',
+        uniqueId: `high-claim-cases-${item.CaseID || item.id}`
       })),
-      ...appeals.map(item => ({ 
-        ...item, 
-        section: 'appeals', 
-        uniqueId: `appeals-${item.CaseID || item.id}` 
+      ...mattersAgainstTheBank.map(item => ({
+        ...item,
+        section: 'matters-against',
+        uniqueId: `matters-against-${item.CaseID || item.id}`
       })),
-      ...casesInstitutedByTheBank.map(item => ({ 
-        ...item, 
-        section: 'cases-by-bank', 
-        uniqueId: `cases-by-bank-${item.CaseID || item.id}` 
+      ...appealsData.map(item => ({
+        ...item,
+        section: 'appeals',
+        uniqueId: `appeals-${item.CaseID || item.id}`
+      })),
+      ...casesInstitutedByTheBank.map(item => ({
+        ...item,
+        section: 'cases-by-bank',
+        uniqueId: `cases-by-bank-${item.CaseID || item.id}`
       }))
     ];
     console.log('Combined cases count:', combined.length);
@@ -83,7 +91,7 @@ export default function Home() {
 
   // Filter cases based on selected filters
   const filteredCases = useMemo(() => {
-    console.log('Filtering cases with:', { selectedRisk, activeSection, searchQuery, monetaryRange, orderBy, categoryFilter });
+    console.log('Filtering cases with:', { selectedRisk, activeSection, searchQuery, monetaryRange, orderBy, categoryFilter, statusFilter });
     let result = allCases.filter(caseItem => {
       // Filter by risk level
       const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
@@ -92,19 +100,36 @@ export default function Home() {
         console.log('Risk filter excluding case');
         return false;
       }
-      
+
       // Filter by section
       console.log('Checking section filter:', { caseSection: caseItem.section, activeSection });
       if (activeSection !== 'all' && caseItem.section !== activeSection) {
         console.log('Section filter excluding case');
         return false;
       }
-      
+
       // Filter by category
       if (categoryFilter !== 'all' && caseItem.category !== categoryFilter) {
         return false;
       }
-      
+
+      // Filter by status
+      if (statusFilter !== 'all') {
+        const caseStatus = caseItem.CaseStatus || caseItem.caseStatus || 'N/A';
+        // Map the status filter options to actual case statuses
+        const statusMapping: Record<string, string[]> = {
+          'Pending Matters': ['Pending', 'Active', 'Ongoing'],
+          'Dormant Matters': ['Dormant', 'Inactive', 'Stalled'],
+          'Inconclusive Matters': ['Inconclusive', 'Undecided', 'Pending Decision'],
+          'Concluded Matters': ['Concluded', 'Closed', 'Settled', 'Resolved']
+        };
+
+        const mappedStatuses = statusMapping[statusFilter] || [statusFilter];
+        if (!mappedStatuses.includes(caseStatus)) {
+          return false;
+        }
+      }
+
       // Filter by monetary range
       const monetaryClaim = caseItem.ClaimantMonetaryClaim || caseItem.claimsMonetary || 0;
       if (monetaryRange !== 'all') {
@@ -119,7 +144,7 @@ export default function Home() {
           }
         }
       }
-      
+
       // Search across all fields if search query exists
       if (searchQuery) {
         const searchString = searchQuery.toLowerCase();
@@ -127,11 +152,11 @@ export default function Home() {
         console.log('Searching:', { searchString, caseValues, match: caseValues.includes(searchString) });
         return caseValues.includes(searchString);
       }
-      
+
       console.log('Case passed all filters');
       return true;
     });
-    
+
     // Apply ordering
     if (orderBy === 'highest') {
       result = [...result].sort((a, b) => {
@@ -146,10 +171,10 @@ export default function Home() {
         return claimA - claimB;
       });
     }
-    
+
     console.log('Filtered cases result count:', result.length);
     return result;
-  }, [allCases, selectedRisk, activeSection, searchQuery, monetaryRange, orderBy, categoryFilter]);
+  }, [allCases, selectedRisk, activeSection, searchQuery, monetaryRange, orderBy, categoryFilter, statusFilter]);
 
   // Get unique risk levels for filter dropdown
   const riskLevels = useMemo(() => {
@@ -167,16 +192,32 @@ export default function Home() {
   const categories = [
     'all',
     'Debt Recovery',
-    'Pre-emptory actions against Debt Recovery',
-    'Labour or Property Disputes',
-    'Fundamental Right Actions, Defamation, Action by/against Regulators',
-    'Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes'
+    'Pre-emptory actions against Debt Recovery Actions the Bank',
+    'Labour and Employment-Related matters',
+    'Property Disputes',
+    'Fundamental Right Actions',
+    'Defamation',
+    'Intellectual Property Disputes',
+    'Contractual Disputes',
+    'Banker/Customer Relationship',
+    'Action by/against Regulators',
+    'Garnishee Proceedings'
+  ];
+
+  // Define the status options
+  const statusOptions = [
+    'all',
+    'Pending Matters',
+    'Dormant Matters',
+    'Inconclusive Matters',
+    'Concluded Matters'
   ];
 
   // Calculate section counts for badges
   const sectionCounts = useMemo(() => {
     const counts = {
       all: allCases.length,
+      'high-claim-cases': allCases.filter(item => item.section === 'high-claim-cases').length,
       'matters-against': allCases.filter(item => item.section === 'matters-against').length,
       'cases-by-bank': allCases.filter(item => item.section === 'cases-by-bank').length,
       appeals: allCases.filter(item => item.section === 'appeals').length
@@ -188,7 +229,7 @@ export default function Home() {
   // Function to render a case card
   const renderCaseCard = (caseItem: CaseData & { section: string }, index: number) => {
     console.log('Rendering case card:', { index, caseItem });
-    
+
     // Extract common fields with fallbacks for different data structures
     const caseId = caseItem.CaseID || caseItem.id || 'N/A';
     const suitNo = caseItem.SuitNo || caseItem.suitNo || 'N/A';
@@ -200,14 +241,17 @@ export default function Home() {
     const court = caseItem.Court || caseItem.court || 'N/A';
     const status = caseItem.CaseStatus || caseItem.caseStatus || 'N/A';
     const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
-    
+
     console.log('Extracted case fields:', {
       caseId, suitNo, appealNo, parties, causeOfAction, monetaryClaim, currency, court, status, risk
     });
-    
+
     // Determine section name for display
     let sectionName = '';
     switch (caseItem.section) {
+      case 'high-claim-cases':
+        sectionName = 'High Claim Cases';
+        break;
       case 'matters-against':
         sectionName = 'Matters Against Bank';
         break;
@@ -228,7 +272,7 @@ export default function Home() {
     // This ensures we have a reliable way to link to the detail page
     // We need to be more careful with special characters that might cause URL issues
     const encodedSuitNo = encodeURIComponent(suitNo);
-    
+
     console.log('Generated case identifier:', { suitNo, uniqueId: caseItem.uniqueId });
 
     // Ensure uniqueId is a string
@@ -253,6 +297,7 @@ export default function Home() {
             </div>
             <div className="flex flex-col items-end space-y-1">
               <span className={`inline-block px-2 py-1 rounded-full text-xs font-medium ${
+                sectionName === 'High Claim Cases' ? 'bg-purple-100 text-purple-800' :
                 sectionName === 'Matters Against Bank' ? 'bg-red-100 text-red-800' :
                 sectionName === 'Appeals' ? 'bg-yellow-100 text-yellow-800' :
                 sectionName === 'Cases By Bank' ? 'bg-green-100 text-green-800' :
@@ -270,16 +315,16 @@ export default function Home() {
               </span>
             </div>
           </div>
-          
+
           <div className="flex-1 flex flex-col">
-            
+
             <div className="flex-1 overflow-hidden">
               <p className="text-sm text-gray-600 mb-2 line-clamp-2 overflow-hidden">Cause of Action: {causeOfAction}</p>
               <p className="text-sm text-gray-600 mb-3">
                 Claim: {currency} {monetaryClaim.toLocaleString()}
               </p>
             </div>
-            
+
             <div className="flex justify-between items-center text-sm pt-3 border-t border-gray-100 overflow-hidden">
               <span className="text-gray-600 truncate max-w-[50%] overflow-hidden">Court: {court}</span>
               <span className={`font-medium whitespace-nowrap ml-2 ${
@@ -302,8 +347,7 @@ export default function Home() {
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-10">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Ecobank Legal Cases Dashboard</h1>
-          <p className="text-gray-600">Comprehensive overview of all legal matters</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Project Compass – Ecobank Litigation Audit Dashboard</h1>
         </div>
 
         {/* Filters Section */}
@@ -328,7 +372,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          
+
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
             <div className="flex flex-wrap gap-2">
               <button
@@ -349,6 +393,26 @@ export default function Home() {
                     : 'bg-gray-300 text-gray-700'
                 }`}>
                   {sectionCounts.all}
+                </span>
+              </button>
+              <button
+                onClick={() => {
+                  console.log('High Claim Cases filter clicked');
+                  setActiveSection('high-claim-cases');
+                }}
+                className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
+                  activeSection === 'high-claim-cases'
+                    ? 'bg-blue-600 text-white'
+                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                }`}
+              >
+                High Claim Cases
+                <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${
+                  activeSection === 'high-claim-cases'
+                    ? 'bg-blue-500 text-white'
+                    : 'bg-gray-300 text-gray-700'
+                }`}>
+                  {sectionCounts['high-claim-cases']}
                 </span>
               </button>
               <button
@@ -413,7 +477,7 @@ export default function Home() {
                 </span>
               </button>
             </div>
-            
+
             <div className="flex flex-col md:flex-row md:items-center space-y-4 md:space-y-0 md:space-x-4">
               <div className="flex items-center">
                 <label htmlFor="category-filter" className="mr-2 text-sm font-medium text-gray-700">
@@ -435,7 +499,28 @@ export default function Home() {
                   ))}
                 </select>
               </div>
-              
+
+              <div className="flex items-center">
+                <label htmlFor="status-filter" className="mr-2 text-sm font-medium text-gray-700">
+                  Status:
+                </label>
+                <select
+                  id="status-filter"
+                  value={statusFilter}
+                  onChange={(e) => {
+                    console.log('Status filter changed:', e.target.value);
+                    setStatusFilter(e.target.value);
+                  }}
+                  className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                >
+                  {statusOptions.map((status) => (
+                    <option key={status} value={status}>
+                      {status === 'all' ? 'All Statuses' : status}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
               <div className="flex items-center space-x-4">
                 <div className="flex items-center">
                   <label htmlFor="risk-filter" className="mr-2 text-sm font-medium text-gray-700">
@@ -457,7 +542,7 @@ export default function Home() {
                     ))}
                   </select>
                 </div>
-                
+
                 <div className="flex items-center">
                   <label htmlFor="order-filter" className="mr-2 text-sm font-medium text-gray-700">
                     Order By:
@@ -479,7 +564,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          
+
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="flex items-center">
               <label htmlFor="monetary-filter" className="mr-2 text-sm font-medium text-gray-700">
@@ -503,7 +588,7 @@ export default function Home() {
                 <option value="500000000+">Over ₦500M</option>
               </select>
             </div>
-            
+
             <div className="text-sm text-gray-600">
               Showing {filteredCases.length} of {allCases.length} cases
               {searchQuery && (
@@ -515,18 +600,18 @@ export default function Home() {
 
         {/* Cases Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredCases.map((caseItem, index) => 
+          {filteredCases.map((caseItem, index) =>
             <div key={`${caseItem.section}-${index}`}>
               {renderCaseCard(caseItem, index)}
             </div>
           )}
         </div>
-        
+
         {filteredCases.length === 0 && (
           <div className="text-center py-12">
             <p className="text-gray-500">
-              {searchQuery 
-                ? `No cases match your search for "${searchQuery}".` 
+              {searchQuery
+                ? `No cases match your search for "${searchQuery}".`
                 : "No cases match the current filters."}
             </p>
           </div>

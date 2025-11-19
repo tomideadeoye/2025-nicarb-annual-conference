@@ -8,21 +8,8 @@ APPEALS
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-190.   
-APPEAL NO. 
+190
+APPEAL NO.
 CA/L/655/2012 (lD/2156/05) 
 PARTIES  
 Muraino O. Obagun v. Oceanic Bank & 2 Ors 
@@ -349,7 +336,7 @@ Wale Taiwo & Co; F.O Akinrele & Co.
 
  
 
-203. Suit No./Appeal No.: LD/924/2010 
+1.   Suit No./Appeal No.: LD/924/2010 
  
 Parties: Prints & Promotion Nig. Ltd. & Anor v. Oceanic Bank Int’l Plc 
  

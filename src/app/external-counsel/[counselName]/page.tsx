@@ -5,13 +5,16 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 // Import data
-import mattersAgainstTheBankData from '../../data/mattersAgainstTheBank.json'
-import casesInstitutedByTheBankData from '../../data/casesInstitutedByTheBank.json'
-import appealsData from '../../data/appeals.json'
-import lawFirmMappingsData from '../../data/lawFirmMappings.json'
+import { mattersAgainstBank } from '../../../data/matters-against-bank'
+import { casesByEcobank } from '../../../data/cases-instituted-by-ecobank'
+import { appeals } from '../../../data/appeals'
+import { lawFirmMappings } from '../../../data/lawFirmMappings'
 
 // Import utility functions
-import { standardizeLawFirmName, handleMultipleLawFirms } from '../../lib/utils'
+import { standardizeLawFirmName, handleMultipleLawFirms } from '../../../lib/utils'
+
+// Import types
+import { MattersAgainstBankItem, CasesByEcobankItem, AppealsItem } from '../../../data/types'
 
 // Type for law firm mappings
 interface LawFirmMappings {
@@ -47,19 +50,22 @@ interface CaseData {
   [key: string]: string | number | undefined
 }
 
-export default function ExternalCounselDetailPage({ params }: { params: { counselName: string } }) {
+export default function ExternalCounselDetailPage({ params }: { params: Promise<{ counselName: string }> }) {
+  // Unwrap the params promise
+  const unwrappedParams = React.use(params)
+  
   // Type assertion for imported data
-  const mattersAgainstTheBank = mattersAgainstTheBankData as CaseData[]
-  const casesInstitutedByTheBank = casesInstitutedByTheBankData as CaseData[]
-  const allAppeals = appealsData as CaseData[]
-  const lawFirmMappings = lawFirmMappingsData as LawFirmMappings
+  const mattersAgainstTheBank = mattersAgainstBank as unknown as CaseData[]
+  const casesInstitutedByTheBank = casesByEcobank as unknown as CaseData[]
+  const allAppeals = appeals as unknown as CaseData[]
+  const lawFirmMappingsData = lawFirmMappings as LawFirmMappings
 
-  const decodedCounselName = decodeURIComponent(params.counselName)
+  const decodedCounselName = decodeURIComponent(unwrappedParams.counselName)
 
   // Standardize the decoded counsel name from the URL
   const standardizedCounselName = useMemo(() => {
-    return standardizeLawFirmName(decodedCounselName, lawFirmMappings)
-  }, [decodedCounselName, lawFirmMappings])
+    return standardizeLawFirmName(decodedCounselName, lawFirmMappingsData)
+  }, [decodedCounselName, lawFirmMappingsData])
 
   // Combine all cases
   const allCases = useMemo(() => {
@@ -84,15 +90,17 @@ export default function ExternalCounselDetailPage({ params }: { params: { counse
   const counselCases = useMemo(() => {
     return allCases.filter(caseItem => {
       const originalCounselName = caseItem.ExternalCounsel || caseItem.externalCounsel || 'Not Specified'
-      const counselNames = handleMultipleLawFirms(originalCounselName, lawFirmMappings)
-
+      const counselNames = handleMultipleLawFirms(originalCounselName, lawFirmMappingsData)
+      
       // Check if any of the standardized counsel names match the standardized counsel name from the URL
       return counselNames.some((name: string) => {
-        console.log(`Comparing: "${name}" (from case data) with "${standardizedCounselName}" (from URL)`)
-        return name === standardizedCounselName
+        // Standardize the name from case data and compare with the standardized name from URL
+        const standardizedName = standardizeLawFirmName(name, lawFirmMappingsData)
+        console.log(`Comparing: "${standardizedName}" (from case data) with "${standardizedCounselName}" (from URL)`)
+        return standardizedName === standardizedCounselName
       })
     })
-  }, [allCases, standardizedCounselName, lawFirmMappings])
+  }, [allCases, standardizedCounselName, lawFirmMappingsData])
 
   // If no cases found for this counsel, show 404
   if (counselCases.length === 0 && decodedCounselName !== 'Not Specified') {
@@ -123,13 +131,13 @@ export default function ExternalCounselDetailPage({ params }: { params: { counse
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="mb-6">
           <Link
-            href="/external-counsels"
+            href="/external-counsel"
             className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
-            Back to External Counsels
+            Back to Schedule of External Counsel
           </Link>
         </div>
 
@@ -224,16 +232,26 @@ export default function ExternalCounselDetailPage({ params }: { params: { counse
                       sectionName = caseItem.section || 'Unknown'
                   }
 
+                  // Extract caseId for linking to case details
+                  const caseIdValue = caseItem.CaseID || caseItem.id || 'N/A';
+                  const uniqueId = `${caseItem.section}-${caseIdValue}`;
+                  
                   return (
                     <tr key={index} className="hover:bg-gray-50">
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm font-medium text-gray-900">{caseId}</div>
+                        <Link href={`/cases/${encodeURIComponent(uniqueId)}`} className="text-sm font-medium text-blue-600 hover:text-blue-800">
+                          {caseIdValue}
+                        </Link>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
-                        <div className="text-sm text-gray-900">{suitNo}</div>
+                        <Link href={`/cases/${encodeURIComponent(uniqueId)}`} className="text-sm text-blue-600 hover:text-blue-800">
+                          {suitNo}
+                        </Link>
                       </td>
                       <td className="px-6 py-4">
-                        <div className="text-sm text-gray-900 max-w-xs truncate" title={parties}>{parties}</div>
+                        <Link href={`/cases/${encodeURIComponent(uniqueId)}`} className="text-sm text-blue-600 hover:text-blue-800 max-w-xs truncate" title={parties}>
+                          {parties}
+                        </Link>
                       </td>
                       <td className="px-6 py-4 whitespace-nowrap">
                         <div className="text-sm text-gray-900">{sectionName}</div>

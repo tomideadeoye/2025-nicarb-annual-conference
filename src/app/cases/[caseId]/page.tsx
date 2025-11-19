@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
 
 import React, { useMemo, use } from 'react';
@@ -5,9 +6,13 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 // Import data
-import mattersAgainstTheBankData from '../../../data/mattersAgainstTheBank.json';
-import casesInstitutedByTheBankData from '../../../data/casesInstitutedByTheBank.json';
-import appealsData from '../../../data/appeals.json';
+import { mattersAgainstBank } from '../../../data/matters-against-bank';
+import { casesByEcobank } from '../../../data/cases-instituted-by-ecobank';
+import { appeals } from '../../../data/appeals';
+import { highClaimCases } from '../../../data/high-claim-cases';
+
+// Import PDF generator
+import { generateCasePDF } from '../../../lib/pdf-generator';
 
 // Define types for our case data
 interface CaseData {
@@ -46,9 +51,10 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   console.log('Extracted caseIdParam:', caseIdParam);
   
   // Type assertion for imported data
-  const mattersAgainstTheBank = mattersAgainstTheBankData as CaseData[];
-  const casesInstitutedByTheBank = casesInstitutedByTheBankData as CaseData[];
-  const appeals = appealsData as CaseData[];
+  const mattersAgainstTheBank = mattersAgainstBank as unknown as CaseData[];
+  const casesInstitutedByTheBank = casesByEcobank as unknown as CaseData[];
+  const appealsData = appeals as unknown as CaseData[];
+  const highClaimCasesData = highClaimCases as unknown as CaseData[];
 
   console.log('Data loaded for detail page:', {
     mattersAgainstTheBank: mattersAgainstTheBank.length,
@@ -59,6 +65,11 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   // Combine all cases with uniqueId
   const allCases = useMemo(() => {
     const combined = [
+      ...highClaimCasesData.map(item => ({ 
+        ...item, 
+        section: 'high-claim-cases', 
+        uniqueId: `high-claim-cases-${item.CaseID || item.id}` 
+      })),
       ...mattersAgainstTheBank.map(item => ({ 
         ...item, 
         section: 'matters-against', 
@@ -72,7 +83,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
       ...appeals.map(item => ({ 
         ...item, 
         section: 'appeals', 
-        uniqueId: `appeals-${item.CaseID || item.id}` 
+        uniqueId: `appeals-${item.CaseID}` 
       }))
     ];
     console.log('Combined cases for detail page:', combined.length);
@@ -113,16 +124,17 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   console.log('Rendering case details for:', caseItem);
 
   // Extract common fields with fallbacks for different data structures
-  const caseId = caseItem.CaseID || caseItem.id || 'N/A';
-  const suitNo = caseItem.SuitNo || caseItem.suitNo || 'N/A';
-  const parties = caseItem.Parties || caseItem.parties || 'N/A';
-  const causeOfAction = caseItem.CauseOfAction || caseItem.causeOfAction || 'N/A';
-  const monetaryClaim = caseItem.ClaimantMonetaryClaim || caseItem.claimsMonetary || 0;
-  const currency = caseItem.Currency || caseItem.currency || caseItem.claimsCurrency || 'N/A';
-  const court = caseItem.Court || caseItem.court || 'N/A';
-  const status = caseItem.CaseStatus || caseItem.caseStatus || 'N/A';
-  const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
-  const externalCounsel = caseItem.externalCounsel || 'N/A';
+  // Use type assertion to avoid TypeScript errors while maintaining functionality
+  const caseId = (caseItem as any).CaseID ?? (caseItem as any).id ?? 'N/A';
+  const suitNo = (caseItem as any).SuitNo ?? (caseItem as any).suitNo ?? (caseItem as any).AppealNo ?? (caseItem as any).OriginalSuitNo ?? 'N/A';
+  const parties = (caseItem as any).Parties ?? (caseItem as any).parties ?? (caseItem as any).Appellant ?? 'N/A';
+  const causeOfAction = (caseItem as any).CauseOfAction ?? (caseItem as any).causeOfAction ?? (caseItem as any).NatureOfAppeal ?? 'N/A';
+  const monetaryClaim = (caseItem as any).ClaimantMonetaryClaim ?? (caseItem as any).claimsMonetary ?? (caseItem as any).CounterClaimAmount ?? 0;
+  const currency = (caseItem as any).Currency ?? (caseItem as any).currency ?? (caseItem as any).claimsCurrency ?? 'N/A';
+  const court = (caseItem as any).Court ?? (caseItem as any).court ?? (caseItem as any).CourtName ?? 'N/A';
+  const status = (caseItem as any).CaseStatus ?? (caseItem as any).caseStatus ?? (caseItem as any).Status ?? 'N/A';
+  const risk = (caseItem as any).RiskAssessment ?? (caseItem as any).riskAssessment ?? 'N/A';
+  const externalCounsel = (caseItem as any).externalCounsel ?? (caseItem as any).ExternalCounsel ?? 'N/A';
 
   console.log('Extracted case details:', {
     caseId, suitNo, parties, causeOfAction, monetaryClaim, currency, court, status, risk
@@ -133,7 +145,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
     !['CaseID', 'id', 'suitNo', 'SuitNo', 'parties', 'Parties', 'causeOfAction',
       'CauseOfAction', 'claimsMonetary', 'ClaimantMonetaryClaim', 'currency',
       'Currency', 'claimsCurrency', 'court', 'Court', 'caseStatus', 'CaseStatus', 'riskAssessment',
-      'RiskAssessment', 'ReportSection', 'uniqueId', 'section', 'externalCounsel'].includes(key)
+      'RiskAssessment', 'ReportSection', 'uniqueId', 'section', 'externalCounsel', 'ExternalCounsel'].includes(key)
   );
   
   console.log('Additional details count:', additionalDetails.length);
@@ -141,7 +153,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-6">
+        <div className="mb-6 flex justify-between items-center">
           <Link 
             href="/" 
             className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
@@ -152,9 +164,18 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
             </svg>
             Back to Dashboard
           </Link>
+          <button 
+            onClick={() => generateCasePDF('case-detail-content', `case-${caseId}`)}
+            className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
+          >
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Generate PDF
+          </button>
         </div>
 
-        <div className="bg-white rounded-lg shadow overflow-hidden">
+        <div className="bg-white rounded-lg shadow overflow-hidden" id="case-detail-content">
           <div className="px-6 py-5 border-b border-gray-200">
             <div className="flex justify-between items-start">
               <div>
@@ -179,38 +200,57 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
               <div>
                 <h2 className="text-lg font-medium text-gray-900 mb-4">Case Information</h2>
                 <dl className="space-y-4">
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">Parties</dt>
-                    <dd className="mt-1 text-sm text-gray-900">{parties}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">Cause of Action</dt>
-                    <dd className="mt-1 text-sm text-gray-900">{causeOfAction}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">Monetary Claim</dt>
-                    <dd className="mt-1 text-sm text-gray-900">
-                      {currency} {monetaryClaim.toLocaleString()}
-                    </dd>
-                  </div>
+                  {parties !== 'N/A' && (
+                    <div>
+                      <dt className="text-sm font-medium text-gray-500">Parties</dt>
+                      <dd className="mt-1 text-sm text-gray-900">{parties}</dd>
+                    </div>
+                  )}
+                  {causeOfAction !== 'N/A' && (
+                    <div>
+                      <dt className="text-sm font-medium text-gray-500">Cause of Action</dt>
+                      <dd className="mt-1 text-sm text-gray-900">{causeOfAction}</dd>
+                    </div>
+                  )}
+                  {monetaryClaim > 0 && (
+                    <div>
+                      <dt className="text-sm font-medium text-gray-500">Monetary Claim</dt>
+                      <dd className="mt-1 text-sm text-gray-900">
+                        {currency} {monetaryClaim.toLocaleString()}
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
 
               <div>
                 <h2 className="text-lg font-medium text-gray-900 mb-4">Court Information</h2>
                 <dl className="space-y-4">
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">Court</dt>
-                    <dd className="mt-1 text-sm text-gray-900">{court}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">Status</dt>
-                    <dd className="mt-1 text-sm text-gray-900">{status}</dd>
-                  </div>
-                  <div>
-                    <dt className="text-sm font-medium text-gray-500">External Counsel</dt>
-                    <dd className="mt-1 text-sm text-gray-900">{externalCounsel}</dd>
-                  </div>
+                  {court !== 'N/A' && (
+                    <div>
+                      <dt className="text-sm font-medium text-gray-500">Court</dt>
+                      <dd className="mt-1 text-sm text-gray-900">{court}</dd>
+                    </div>
+                  )}
+                  {status !== 'N/A' && (
+                    <div>
+                      <dt className="text-sm font-medium text-gray-500">Status</dt>
+                      <dd className="mt-1 text-sm text-gray-900">{status}</dd>
+                    </div>
+                  )}
+                  {externalCounsel !== 'N/A' && (
+                    <div>
+                      <dt className="text-sm font-medium text-gray-500">External Counsel</dt>
+                      <dd className="mt-1 text-sm text-gray-900">
+                        <Link 
+                          href={`/external-counsel/${encodeURIComponent(externalCounsel)}`}
+                          className="text-blue-600 hover:text-blue-800 hover:underline"
+                        >
+                          {externalCounsel}
+                        </Link>
+                      </dd>
+                    </div>
+                  )}
                 </dl>
               </div>
             </div>
@@ -220,7 +260,13 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
                 <h2 className="text-lg font-medium text-gray-900 mb-4">Additional Details</h2>
                 <div className="bg-gray-50 rounded-lg p-4">
                   <dl className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {additionalDetails.map(([key, value], index) => {
+                    {additionalDetails.filter(([key, value]) => 
+                      value !== null && 
+                      value !== undefined && 
+                      value !== 'null' && 
+                      value !== 'N/A' && 
+                      value !== ''
+                    ).map(([key, value], index) => {
                       // Check if the key contains 'Monetary' or 'Counterclaim' to apply currency formatting
                       const isMonetaryValue = key.toLowerCase().includes('monetary') || 
                                               key.toLowerCase().includes('counterclaim') ||
@@ -230,7 +276,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
                       let displayValue = String(value);
                       if (isMonetaryValue && typeof value === 'number' && !isNaN(value)) {
                         // Find currency for this case
-                        const currency = caseItem.Currency || caseItem.currency || '₦';
+                        const currency = (caseItem as any).Currency || (caseItem as any).currency || '₦';
                         displayValue = `${currency} ${value.toLocaleString('en-NG', {
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2
@@ -282,3 +328,4 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
     </div>
   );
 }
+
