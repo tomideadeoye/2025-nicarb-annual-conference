@@ -39,7 +39,7 @@ export async function GET() {
     console.log('[Executive Summary API] PDF generation completed, size:', pdfBuffer.length, 'bytes');
 
     // Return the PDF as a response
-    return new NextResponse(pdfBuffer, {
+    return new NextResponse(pdfBuffer as any, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="Executive-Summary-Ecobank.pdf"'
