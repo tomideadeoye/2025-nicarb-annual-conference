@@ -1,5 +1,6 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 'use client';
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
 
 import React, { useMemo, use } from 'react';
 import Link from 'next/link';
@@ -11,8 +12,7 @@ import { casesByEcobank } from '../../../data/cases-instituted-by-ecobank';
 import { appeals } from '../../../data/appeals';
 import { highClaimCases } from '../../../data/high-claim-cases';
 
-// Import PDF generator
-import { generateCasePDF } from '../../../lib/pdf-generator';
+// PDF generation now handled via API
 
 // Define types for our case data
 interface CaseData {
@@ -44,11 +44,11 @@ interface CaseData {
 
 export default function CaseDetailPage({ params: paramsPromise }: { params: Promise<{ caseId: string }> }) {
   const params = use(paramsPromise);
-  console.log('CaseDetailPage rendering with params:', params);
+  console.log('[Case Detail] CaseDetailPage rendering with params:', params);
   
   const caseIdParam = params.caseId;
 
-  console.log('Extracted caseIdParam:', caseIdParam);
+  console.log('[Case Detail] Extracted caseIdParam:', caseIdParam);
   
   // Type assertion for imported data
   const mattersAgainstTheBank = mattersAgainstBank as unknown as CaseData[];
@@ -56,14 +56,15 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   const appealsData = appeals as unknown as CaseData[];
   const highClaimCasesData = highClaimCases as unknown as CaseData[];
 
-  console.log('Data loaded for detail page:', {
-    mattersAgainstTheBank: mattersAgainstTheBank.length,
+  console.log('[Case Detail] Data loaded for detail page:', {
+    mattersAgainstBank: mattersAgainstTheBank.length,
     casesInstitutedByTheBank: casesInstitutedByTheBank.length,
     appeals: appeals.length
   });
 
   // Combine all cases with uniqueId
   const allCases = useMemo(() => {
+    console.log('[Case Detail] useMemo - combining all cases');
     const combined = [
       ...highClaimCasesData.map(item => ({ 
         ...item, 
@@ -86,42 +87,42 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
         uniqueId: `appeals-${item.CaseID}` 
       }))
     ];
-    console.log('Combined cases for detail page:', combined.length);
+    console.log('[Case Detail] useMemo - combined cases for detail page:', combined.length);
     return combined;
   }, []);
 
   // Find the case with the matching uniqueId
   const decodedCaseId = caseIdParam ? decodeURIComponent(caseIdParam) : undefined;
-  console.log('Decoded case ID:', decodedCaseId);
+  console.log('[Case Detail] Decoded case ID:', decodedCaseId);
   
   const caseItem = useMemo(() => {
     if (!decodedCaseId) {
-      console.log('No decoded case ID available');
+      console.log('[Case Detail] No decoded case ID available');
       return undefined;
     }
     
-    console.log('Searching for case with uniqueId:', decodedCaseId);
-    console.log('Total cases to search through:', allCases.length);
+    console.log('[Case Detail] Searching for case with uniqueId:', decodedCaseId);
+    console.log('[Case Detail] Total cases to search through:', allCases.length);
     
     const found = allCases.find(item => {
-      console.log('Comparing uniqueIds:', { itemUniqueId: item.uniqueId, decodedCaseId, match: item.uniqueId === decodedCaseId });
+      console.log('[Case Detail] Comparing uniqueIds:', { itemUniqueId: item.uniqueId, decodedCaseId, match: item.uniqueId === decodedCaseId });
       return item.uniqueId === decodedCaseId;
     });
     
-    console.log('Found case:', found);
+    console.log('[Case Detail] Found case:', found);
     return found;
   }, [allCases, decodedCaseId]);
 
   // If case not found, show 404
   if (!caseItem || !decodedCaseId) {
-    console.log('Case not found or no identifier, showing 404 page');
-    console.log('Params were:', params);
-    console.log('Decoded identifier was:', decodedCaseId);
+    console.log('[Case Detail] Case not found or no identifier, showing 404 page');
+    console.log('[Case Detail] Params were:', params);
+    console.log('[Case Detail] Decoded identifier was:', decodedCaseId);
     notFound();
     return null;
   }
 
-  console.log('Rendering case details for:', caseItem);
+  console.log('[Case Detail] Rendering case details for:', caseItem);
 
   // Extract common fields with fallbacks for different data structures
   // Use type assertion to avoid TypeScript errors while maintaining functionality
@@ -136,7 +137,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   const risk = (caseItem as any).RiskAssessment ?? (caseItem as any).riskAssessment ?? 'N/A';
   const externalCounsel = (caseItem as any).externalCounsel ?? (caseItem as any).ExternalCounsel ?? 'N/A';
 
-  console.log('Extracted case details:', {
+  console.log('[Case Detail] Extracted case details:', {
     caseId, suitNo, parties, causeOfAction, monetaryClaim, currency, court, status, risk
   });
 
@@ -148,7 +149,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
       'RiskAssessment', 'ReportSection', 'uniqueId', 'section', 'externalCounsel', 'ExternalCounsel'].includes(key)
   );
   
-  console.log('Additional details count:', additionalDetails.length);
+  console.log('[Case Detail] Additional details count:', additionalDetails.length);
 
   return (
     <div className="min-h-screen bg-gray-50 py-8">
@@ -157,15 +158,67 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
           <Link 
             href="/" 
             className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
-            onClick={() => console.log('Back to dashboard link clicked')}
+            onClick={() => console.log('[Case Detail] Back to dashboard link clicked')}
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
             </svg>
             Back to Dashboard
           </Link>
-          <button 
-            onClick={() => generateCasePDF('case-detail-content', `case-${caseId}`)}
+          <button
+            onClick={async () => {
+              console.log('[Case Detail] Generate PDF button clicked');
+              try {
+                // Show loading indicator
+                const loadingIndicator = document.createElement('div');
+                loadingIndicator.innerText = 'Generating PDF...';
+                loadingIndicator.style.position = 'fixed';
+                loadingIndicator.style.top = '50%';
+                loadingIndicator.style.left = '50%';
+                loadingIndicator.style.transform = 'translate(-50%, -50%)';
+                loadingIndicator.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+                loadingIndicator.style.color = 'white';
+                loadingIndicator.style.padding = '20px';
+                loadingIndicator.style.borderRadius = '5px';
+                loadingIndicator.style.zIndex = '9999';
+                document.body.appendChild(loadingIndicator);
+
+                // Generate PDF via API
+                const response = await fetch(`/api/generate-all-cases-pdf?caseId=${encodeURIComponent(decodedCaseId || '')}`);
+
+                if (response.ok) {
+                  console.log('[Case Detail] PDF generation successful');
+                  // Create a blob from the response
+                  const blob = await response.blob();
+
+                  // Create a download link
+                  const url = window.URL.createObjectURL(blob);
+                  const a = document.createElement('a');
+                  a.href = url;
+                  a.download = `Case-${caseId}.pdf`;
+                  document.body.appendChild(a);
+                  a.click();
+
+                  // Clean up
+                  window.URL.revokeObjectURL(url);
+                  document.body.removeChild(a);
+                } else {
+                  console.error('[Case Detail] Failed to generate PDF:', response.status);
+                  alert('Failed to generate PDF. Please try again.');
+                }
+
+                // Remove loading indicator
+                document.body.removeChild(loadingIndicator);
+              } catch (error) {
+                console.error('[Case Detail] Error generating PDF:', error);
+                // Remove loading indicator if it exists
+                const existingIndicator = document.querySelector('div[style*="z-index: 9999"]');
+                if (existingIndicator) {
+                  document.body.removeChild(existingIndicator);
+                }
+                alert('Error generating PDF. Please try again.');
+              }
+            }}
             className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
           >
             <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -245,6 +298,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
                         <Link 
                           href={`/external-counsel/${encodeURIComponent(externalCounsel)}`}
                           className="text-blue-600 hover:text-blue-800 hover:underline"
+                          onClick={() => console.log('[Case Detail] External counsel link clicked:', externalCounsel)}
                         >
                           {externalCounsel}
                         </Link>
@@ -267,6 +321,7 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
                       value !== 'N/A' && 
                       value !== ''
                     ).map(([key, value], index) => {
+                      console.log('[Case Detail] Processing additional detail:', key, value);
                       // Check if the key contains 'Monetary' or 'Counterclaim' to apply currency formatting
                       const isMonetaryValue = key.toLowerCase().includes('monetary') || 
                                               key.toLowerCase().includes('counterclaim') ||
@@ -281,12 +336,14 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
                           minimumFractionDigits: 2,
                           maximumFractionDigits: 2
                         })}`;
+                        console.log('[Case Detail] Formatted monetary value:', displayValue);
                       } else if (typeof value === 'number' && !isNaN(value)) {
                         // Format other numeric values with commas
                         displayValue = value.toLocaleString('en-NG', {
                           minimumFractionDigits: 0,
                           maximumFractionDigits: 2
                         });
+                        console.log('[Case Detail] Formatted numeric value:', displayValue);
                       }
 
                       return (
@@ -328,4 +385,3 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
     </div>
   );
 }
-

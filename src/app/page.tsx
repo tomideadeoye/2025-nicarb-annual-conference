@@ -12,16 +12,17 @@ import { appeals } from '../data/appeals';
 import { highClaimCases } from '../data/high-claim-cases';
 import { getAllCases, CaseData } from '../data/all-cases';
 
-// Import PDF generator
-import { generateAllCasesPDFServer } from '../lib/pdf-generator';
-
 export default function Home() {
   const [activeView, setActiveView] = useState<'executive-summary' | 'dashboard' | 'external-counsel'>('executive-summary');
   const router = useRouter();
   
+  console.log('[Dashboard] Component rendering, activeView:', activeView);
+  
   // Redirect to external counsel page when that view is selected
   useEffect(() => {
+    console.log('[Dashboard] useEffect triggered, activeView:', activeView);
     if (activeView === 'external-counsel') {
+      console.log('[Dashboard] Redirecting to external counsel page');
       router.push('/external-counsel');
     }
   }, [activeView, router]);
@@ -30,6 +31,8 @@ export default function Home() {
   const isExecutiveSummaryView = activeView === 'executive-summary';
   const isDashboardView = activeView === 'dashboard';
   const isExternalCounselView = activeView === 'external-counsel';
+  
+  console.log('[Dashboard] View states:', { isExecutiveSummaryView, isDashboardView, isExternalCounselView });
 
   // State for filters (moved to top level to comply with React hooks rules)
   const [selectedRisk, setSelectedRisk] = useState<string>('All');
@@ -39,6 +42,16 @@ export default function Home() {
   const [orderBy, setOrderBy] = useState<string>('default');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<string>('all');
+  
+  console.log('[Dashboard] Filter states:', { 
+    selectedRisk, 
+    activeSection, 
+    searchQuery, 
+    monetaryRange, 
+    orderBy, 
+    categoryFilter, 
+    statusFilter 
+  });
 
   // Type assertion for imported data
   const mattersAgainstTheBank = mattersAgainstBank as unknown as CaseData[];
@@ -48,25 +61,32 @@ export default function Home() {
 
   // Combine all cases for filtering
   const allCases = useMemo(() => {
-    return getAllCases() as unknown as (CaseData & { section: string; uniqueId: string })[];
+    console.log('[Dashboard] useMemo - combining all cases');
+    const result = getAllCases() as unknown as (CaseData & { section: string; uniqueId: string })[];
+    console.log('[Dashboard] useMemo - combined', result.length, 'cases');
+    return result;
   }, []);
 
   // Filter cases based on selected filters
   const filteredCases = useMemo(() => {
-    return allCases.filter(caseItem => {
+    console.log('[Dashboard] useMemo - filtering cases, total cases:', allCases.length);
+    const result = allCases.filter(caseItem => {
       // Filter by risk level
       const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
       if (selectedRisk !== 'All' && risk !== selectedRisk) {
+        console.log('[Dashboard] Filtering out case due to risk level:', caseItem.CaseID || caseItem.id, risk);
         return false;
       }
 
       // Filter by section
       if (activeSection !== 'all' && caseItem.section !== activeSection) {
+        console.log('[Dashboard] Filtering out case due to section:', caseItem.CaseID || caseItem.id, caseItem.section);
         return false;
       }
 
       // Filter by category
       if (categoryFilter !== 'all' && caseItem.category !== categoryFilter) {
+        console.log('[Dashboard] Filtering out case due to category:', caseItem.CaseID || caseItem.id, caseItem.category);
         return false;
       }
 
@@ -83,6 +103,7 @@ export default function Home() {
 
         const mappedStatuses = statusMapping[statusFilter] || [statusFilter];
         if (!mappedStatuses.includes(caseStatus)) {
+          console.log('[Dashboard] Filtering out case due to status:', caseItem.CaseID || caseItem.id, caseStatus);
           return false;
         }
       }
@@ -91,13 +112,22 @@ export default function Home() {
       const monetaryClaim = caseItem.ClaimantMonetaryClaim || caseItem.claimsMonetary || 0;
       if (monetaryRange !== 'all') {
         if (monetaryRange === 'none') {
-          if (monetaryClaim > 0) return false;
+          if (monetaryClaim > 0) {
+            console.log('[Dashboard] Filtering out case due to monetary claim (none):', caseItem.CaseID || caseItem.id, monetaryClaim);
+            return false;
+          }
         } else {
           const [min, max] = monetaryRange.split('-');
           if (max) {
-            if (monetaryClaim < Number(min) || monetaryClaim > Number(max)) return false;
+            if (monetaryClaim < Number(min) || monetaryClaim > Number(max)) {
+              console.log('[Dashboard] Filtering out case due to monetary range:', caseItem.CaseID || caseItem.id, monetaryClaim, min, max);
+              return false;
+            }
           } else {
-            if (monetaryClaim < Number(min.replace('+', ''))) return false;
+            if (monetaryClaim < Number(min.replace('+', ''))) {
+              console.log('[Dashboard] Filtering out case due to monetary range (plus):', caseItem.CaseID || caseItem.id, monetaryClaim, min);
+              return false;
+            }
           }
         }
       }
@@ -106,35 +136,48 @@ export default function Home() {
       if (searchQuery) {
         const searchString = searchQuery.toLowerCase();
         const caseValues = Object.values(caseItem).join(' ').toLowerCase();
-        return caseValues.includes(searchString);
+        if (!caseValues.includes(searchString)) {
+          console.log('[Dashboard] Filtering out case due to search query:', caseItem.CaseID || caseItem.id);
+          return false;
+        }
       }
 
+      console.log('[Dashboard] Including case in filtered results:', caseItem.CaseID || caseItem.id);
       return true;
     });
+    console.log('[Dashboard] useMemo - filtered to', result.length, 'cases');
+    return result;
   }, [allCases, selectedRisk, activeSection, categoryFilter, statusFilter, monetaryRange, searchQuery]);
 
   // Apply ordering
   const orderedCases = useMemo(() => {
+    console.log('[Dashboard] useMemo - ordering cases, filtered count:', filteredCases.length);
     const cases = [...filteredCases];
     if (orderBy === 'highest') {
       cases.sort((a, b) => {
         const claimA = a.ClaimantMonetaryClaim || a.claimsMonetary || 0;
         const claimB = b.ClaimantMonetaryClaim || b.claimsMonetary || 0;
+        console.log('[Dashboard] Sorting by highest claim:', claimB - claimA);
         return claimB - claimA;
       });
     } else if (orderBy === 'lowest') {
       cases.sort((a, b) => {
         const claimA = a.ClaimantMonetaryClaim || a.claimsMonetary || 0;
         const claimB = b.ClaimantMonetaryClaim || b.claimsMonetary || 0;
+        console.log('[Dashboard] Sorting by lowest claim:', claimA - claimB);
         return claimA - claimB;
       });
     }
+    console.log('[Dashboard] useMemo - ordered cases count:', cases.length);
     return cases;
   }, [filteredCases, orderBy]);
 
   // Get unique risk levels for filter dropdown
   const riskLevels = useMemo(() => {
-    return ['All', ...new Set(allCases.map(caseItem => caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A'))];
+    console.log('[Dashboard] useMemo - calculating risk levels');
+    const result = ['All', ...new Set(allCases.map(caseItem => caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A'))];
+    console.log('[Dashboard] useMemo - risk levels:', result);
+    return result;
   }, [allCases]);
 
   // Define the categories
@@ -164,35 +207,119 @@ export default function Home() {
 
   // Calculate section counts for badges
   const sectionCounts = useMemo(() => {
-    return {
+    console.log('[Dashboard] useMemo - calculating section counts');
+    const result = {
       all: allCases.length,
       'high-claim-cases': allCases.filter(item => item.section === 'high-claim-cases').length,
       'matters-against': allCases.filter(item => item.section === 'matters-against').length,
       'cases-by-bank': allCases.filter(item => item.section === 'cases-by-bank').length,
       appeals: allCases.filter(item => item.section === 'appeals').length
     };
+    console.log('[Dashboard] useMemo - section counts:', result);
+    return result;
   }, [allCases]);
 
   // Function to generate PDF for all cases
   const handleGenerateAllCasesPDF = async () => {
+    console.log('[Dashboard] handleGenerateAllCasesPDF called');
     try {
-      // Fetch all cases data from API
-      const response = await fetch('/api/generate-all-cases-pdf');
-      const data = await response.json();
+      // Show loading indicator
+      const loadingIndicator = document.createElement('div');
+      loadingIndicator.innerText = 'Generating PDF... This may take a few moments.';
+      loadingIndicator.style.position = 'fixed';
+      loadingIndicator.style.top = '50%';
+      loadingIndicator.style.left = '50%';
+      loadingIndicator.style.transform = 'translate(-50%, -50%)';
+      loadingIndicator.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+      loadingIndicator.style.color = 'white';
+      loadingIndicator.style.padding = '20px';
+      loadingIndicator.style.borderRadius = '5px';
+      loadingIndicator.style.zIndex = '9999';
+      document.body.appendChild(loadingIndicator);
       
-      if (data.success && data.cases) {
-        // Generate PDF using the fetched data
-        await generateAllCasesPDFServer(data.cases, 'all-cases-report');
+      console.log('[Dashboard] Starting PDF generation via API');
+      
+      // Fetch the PDF directly from the API
+      const response = await fetch('/api/generate-all-cases-pdf');
+      
+      if (response.ok) {
+        console.log('[Dashboard] PDF generation successful, downloading file');
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+        
+        // Create a blob from the response
+        const blob = await response.blob();
+        
+        // Create a download link
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'all-cases-report.pdf';
+        document.body.appendChild(a);
+        a.click();
+        
+        // Clean up
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+        
+        console.log('[Dashboard] PDF download completed');
       } else {
-        console.error('Failed to fetch cases data for PDF generation');
+        console.error('[Dashboard] Failed to generate PDF:', response.status);
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+        
+        // Show error message
+        const errorIndicator = document.createElement('div');
+        errorIndicator.innerText = 'Failed to generate PDF. Please try again.';
+        errorIndicator.style.position = 'fixed';
+        errorIndicator.style.top = '50%';
+        errorIndicator.style.left = '50%';
+        errorIndicator.style.transform = 'translate(-50%, -50%)';
+        errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+        errorIndicator.style.color = 'white';
+        errorIndicator.style.padding = '20px';
+        errorIndicator.style.borderRadius = '5px';
+        errorIndicator.style.zIndex = '9999';
+        document.body.appendChild(errorIndicator);
+        
+        // Remove error indicator after 3 seconds
+        setTimeout(() => {
+          document.body.removeChild(errorIndicator);
+        }, 3000);
       }
     } catch (error) {
-      console.error('Error generating all cases PDF:', error);
+      console.error('[Dashboard] Error generating all cases PDF:', error);
+      
+      // Remove any existing loading indicator
+      const existingIndicator = document.querySelector('div[style*="z-index: 9999"]');
+      if (existingIndicator) {
+        document.body.removeChild(existingIndicator);
+      }
+      
+      // Show error message
+      const errorIndicator = document.createElement('div');
+      errorIndicator.innerText = 'Error generating PDF. Please try again.';
+      errorIndicator.style.position = 'fixed';
+      errorIndicator.style.top = '50%';
+      errorIndicator.style.left = '50%';
+      errorIndicator.style.transform = 'translate(-50%, -50%)';
+      errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+      errorIndicator.style.color = 'white';
+      errorIndicator.style.padding = '20px';
+      errorIndicator.style.borderRadius = '5px';
+      errorIndicator.style.zIndex = '9999';
+      document.body.appendChild(errorIndicator);
+      
+      // Remove error indicator after 3 seconds
+      setTimeout(() => {
+        document.body.removeChild(errorIndicator);
+      }, 3000);
     }
   };
 
   // Function to render a case card
   const renderCaseCard = (caseItem: CaseData & { section: string }, index: number) => {
+    console.log('[Dashboard] renderCaseCard called for case:', caseItem.CaseID || caseItem.id);
     // Extract common fields with fallbacks for different data structures
     const caseId = caseItem.CaseID || caseItem.id || 'N/A';
     const suitNo = caseItem.SuitNo || caseItem.suitNo || 'N/A';
@@ -234,6 +361,8 @@ export default function Home() {
 
     // Ensure uniqueId is a string
     const uniqueId = caseItem.uniqueId || `case-${caseId}`;
+    
+    console.log('[Dashboard] Rendering case card for:', caseId);
 
     return (
       <Link href={`/cases/${encodeURIComponent(uniqueId)}`} className="block h-full">
@@ -299,11 +428,13 @@ export default function Home() {
 
   // For external counsel view, we'll redirect to the external counsel page
   if (activeView === 'external-counsel') {
+    console.log('[Dashboard] Rendering null for external counsel view');
     return null;
   }
 
   // Dashboard view
   if (activeView === 'dashboard') {
+    console.log('[Dashboard] Rendering dashboard view');
     return (
       <div className="min-h-screen bg-gray-50 py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -312,7 +443,10 @@ export default function Home() {
             <div className="inline-flex rounded-md shadow-sm" role="group">
               <button
                 type="button"
-                onClick={() => setActiveView('executive-summary')}
+                onClick={() => {
+                  console.log('[Dashboard] Switching to executive summary view');
+                  setActiveView('executive-summary');
+                }}
                 className={`px-4 py-2 text-sm font-medium rounded-l-lg ${
                   isExecutiveSummaryView
                     ? 'bg-blue-600 text-white'
@@ -323,7 +457,10 @@ export default function Home() {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveView('dashboard')}
+                onClick={() => {
+                  console.log('[Dashboard] Switching to dashboard view');
+                  setActiveView('dashboard');
+                }}
                 className={`px-4 py-2 text-sm font-medium ${
                   isDashboardView
                     ? 'bg-blue-600 text-white'
@@ -334,7 +471,10 @@ export default function Home() {
               </button>
               <button
                 type="button"
-                onClick={() => setActiveView('external-counsel')}
+                onClick={() => {
+                  console.log('[Dashboard] Switching to external counsel view');
+                  setActiveView('external-counsel');
+                }}
                 className={`px-4 py-2 text-sm font-medium rounded-r-lg ${
                   isExternalCounselView
                     ? 'bg-blue-600 text-white'
@@ -369,7 +509,10 @@ export default function Home() {
                   type="text"
                   placeholder="Search cases (by case ID, suit number, parties, court, etc.)"
                   value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onChange={(e) => {
+                    console.log('[Dashboard] Search query changed:', e.target.value);
+                    setSearchQuery(e.target.value);
+                  }}
                   className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 />
                 <div className="absolute inset-y-0 right-0 flex items-center pr-3">
@@ -383,7 +526,10 @@ export default function Home() {
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-4">
               <div className="flex flex-wrap gap-2">
                 <button
-                  onClick={() => setActiveSection('all')}
+                  onClick={() => {
+                    console.log('[Dashboard] Setting active section to all');
+                    setActiveSection('all');
+                  }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
                     activeSection === 'all'
                       ? 'bg-blue-600 text-white'
@@ -400,7 +546,10 @@ export default function Home() {
                   </span>
                 </button>
                 <button
-                  onClick={() => setActiveSection('high-claim-cases')}
+                  onClick={() => {
+                    console.log('[Dashboard] Setting active section to high-claim-cases');
+                    setActiveSection('high-claim-cases');
+                  }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
                     activeSection === 'high-claim-cases'
                       ? 'bg-blue-600 text-white'
@@ -417,7 +566,10 @@ export default function Home() {
                   </span>
                 </button>
                 <button
-                  onClick={() => setActiveSection('matters-against')}
+                  onClick={() => {
+                    console.log('[Dashboard] Setting active section to matters-against');
+                    setActiveSection('matters-against');
+                  }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
                     activeSection === 'matters-against'
                       ? 'bg-blue-600 text-white'
@@ -435,7 +587,10 @@ export default function Home() {
                 </button>
 
                 <button
-                  onClick={() => setActiveSection('appeals')}
+                  onClick={() => {
+                    console.log('[Dashboard] Setting active section to appeals');
+                    setActiveSection('appeals');
+                  }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
                     activeSection === 'appeals'
                       ? 'bg-blue-600 text-white'
@@ -452,7 +607,10 @@ export default function Home() {
                   </span>
                 </button>
                 <button
-                  onClick={() => setActiveSection('cases-by-bank')}
+                  onClick={() => {
+                    console.log('[Dashboard] Setting active section to cases-by-bank');
+                    setActiveSection('cases-by-bank');
+                  }}
                   className={`px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 ${
                     activeSection === 'cases-by-bank'
                       ? 'bg-blue-600 text-white'
@@ -478,7 +636,10 @@ export default function Home() {
                   <select
                     id="category-filter"
                     value={categoryFilter}
-                    onChange={(e) => setCategoryFilter(e.target.value)}
+                    onChange={(e) => {
+                      console.log('[Dashboard] Category filter changed:', e.target.value);
+                      setCategoryFilter(e.target.value);
+                    }}
                     className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                   >
                     {categories.map((category) => (
@@ -496,7 +657,10 @@ export default function Home() {
                   <select
                     id="status-filter"
                     value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
+                    onChange={(e) => {
+                      console.log('[Dashboard] Status filter changed:', e.target.value);
+                      setStatusFilter(e.target.value);
+                    }}
                     className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                   >
                     {statusOptions.map((status) => (
@@ -515,7 +679,10 @@ export default function Home() {
                     <select
                       id="risk-filter"
                       value={selectedRisk}
-                      onChange={(e) => setSelectedRisk(e.target.value)}
+                      onChange={(e) => {
+                        console.log('[Dashboard] Risk filter changed:', e.target.value);
+                        setSelectedRisk(e.target.value);
+                      }}
                       className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                     >
                       {riskLevels.map((risk) => (
@@ -533,7 +700,10 @@ export default function Home() {
                     <select
                       id="order-filter"
                       value={orderBy}
-                      onChange={(e) => setOrderBy(e.target.value)}
+                      onChange={(e) => {
+                        console.log('[Dashboard] Order by changed:', e.target.value);
+                        setOrderBy(e.target.value);
+                      }}
                       className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                     >
                       <option value="default">Default</option>
@@ -553,7 +723,10 @@ export default function Home() {
                 <select
                   id="monetary-filter"
                   value={monetaryRange}
-                  onChange={(e) => setMonetaryRange(e.target.value)}
+                  onChange={(e) => {
+                    console.log('[Dashboard] Monetary range changed:', e.target.value);
+                    setMonetaryRange(e.target.value);
+                  }}
                   className="block w-full px-3 py-2 rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
                 >
                   <option value="all">All Claims</option>
@@ -599,51 +772,67 @@ export default function Home() {
   }
 
   // Default to Executive Summary view
+  console.log('[Dashboard] Rendering executive summary view');
   return (
-    <div className="min-h-screen bg-gray-50 py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Toggle Buttons */}
-        <div className="flex justify-center mb-8">
-          <div className="inline-flex rounded-md shadow-sm" role="group">
-            <button
-              type="button"
-              onClick={() => setActiveView('executive-summary')}
-              className={`px-4 py-2 text-sm font-medium rounded-l-lg ${
-                isExecutiveSummaryView
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
-              }`}
-            >
-              Executive Summary
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('dashboard')}
-              className={`px-4 py-2 text-sm font-medium ${
-                isDashboardView
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-100 border-t border-b border-gray-200'
-              }`}
-            >
-              Final Report Dashboard
-            </button>
-            <button
-              type="button"
-              onClick={() => setActiveView('external-counsel')}
-              className={`px-4 py-2 text-sm font-medium rounded-r-lg ${
-                isExternalCounselView
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
-              }`}
-            >
-              Schedule of External Counsel
-            </button>
-          </div>
-        </div>
+		<div className="min-h-screen bg-gray-50 py-8">
+			<div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+				{/* Toggle Buttons */}
+				<div className="flex justify-center mb-8">
+					<div className="inline-flex rounded-md shadow-sm" role="group">
+						<button
+							type="button"
+							onClick={() => {
+								console.log(
+									"[Dashboard] Switching to executive summary view (default)"
+								);
+								setActiveView("executive-summary");
+							}}
+							className={`px-4 py-2 text-sm font-medium rounded-l-lg ${
+								isExecutiveSummaryView
+									? "bg-blue-600 text-white"
+									: "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+							}`}
+						>
+							Executive Summary
+						</button>
+						<button
+							type="button"
+							onClick={() => {
+								console.log(
+									"[Dashboard] Switching to dashboard view (default)"
+								);
+								setActiveView("dashboard");
+							}}
+							className={`px-4 py-2 text-sm font-medium ${
+								isDashboardView
+									? "bg-blue-600 text-white"
+									: "bg-white text-gray-700 hover:bg-gray-100 border-t border-b border-gray-200"
+							}`}
+						>
+							Case Dashboard
+						</button>
+						<button
+							type="button"
+							onClick={() => {
+								console.log(
+									"[Dashboard] Switching to external counsel view (default)"
+								);
+								setActiveView("external-counsel");
+							}}
+							className={`px-4 py-2 text-sm font-medium rounded-r-lg ${
+								isExternalCounselView
+									? "bg-blue-600 text-white"
+									: "bg-white text-gray-700 hover:bg-gray-100 border border-gray-200"
+							}`}
+						>
+							Schedule of External Counsel
+						</button>
+					</div>
+				</div>
 
-        {/* Executive Summary Content */}
-        <ExecutiveSummary />
-      </div>
-    </div>
-  );
+				{/* Executive Summary Content */}
+				<ExecutiveSummary />
+			</div>
+		</div>
+	);
 }
