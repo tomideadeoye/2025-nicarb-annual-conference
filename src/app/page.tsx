@@ -67,14 +67,29 @@ export default function Home() {
     return result;
   }, []);
 
+  // Helper function to normalize risk levels
+  const normalizeRiskLevel = (risk: string): string => {
+    const normalizedRisk = risk?.toLowerCase()?.trim();
+    // Treat these equivalent values as "Uncertain"
+    if (['inconclusive', 'to be confirmed', 'unascertained', 'n/a', 'uncertain'].includes(normalizedRisk)) {
+      return 'Uncertain';
+    }
+    // Treat these equivalent values as "Medium"
+    if (['medium - high', 'medium to high', 'medium-high'].includes(normalizedRisk)) {
+      return 'Medium';
+    }
+    return risk || 'N/A';
+  };
+
   // Filter cases based on selected filters
   const filteredCases = useMemo(() => {
     console.log('[Dashboard] useMemo - filtering cases, total cases:', allCases.length);
     const result = allCases.filter(caseItem => {
       // Filter by risk level
-      const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
-      if (selectedRisk !== 'All' && risk !== selectedRisk) {
-        console.log('[Dashboard] Filtering out case due to risk level:', caseItem.CaseID || caseItem.id, risk);
+      const rawRisk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
+      const normalizedRisk = normalizeRiskLevel(rawRisk);
+      if (selectedRisk !== 'All' && normalizedRisk !== selectedRisk) {
+        console.log('[Dashboard] Filtering out case due to risk level:', caseItem.CaseID || caseItem.id, rawRisk, '(normalized:', normalizedRisk, ')');
         return false;
       }
 
@@ -175,7 +190,9 @@ export default function Home() {
   // Get unique risk levels for filter dropdown
   const riskLevels = useMemo(() => {
     console.log('[Dashboard] useMemo - calculating risk levels');
-    const result = ['All', ...new Set(allCases.map(caseItem => caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A'))];
+    const rawRisks = allCases.map(caseItem => caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A');
+    const normalizedRisks = rawRisks.map(risk => normalizeRiskLevel(risk));
+    const result = ['All', ...new Set(normalizedRisks)];
     console.log('[Dashboard] useMemo - risk levels:', result);
     return result;
   }, [allCases]);
@@ -218,6 +235,124 @@ export default function Home() {
     console.log('[Dashboard] useMemo - section counts:', result);
     return result;
   }, [allCases]);
+
+  // Function to generate PDF for filtered cases
+  const handleGenerateFilteredCasesPDF = async () => {
+    console.log('[Dashboard] handleGenerateFilteredCasesPDF called');
+    try {
+      // Show loading indicator
+      const loadingIndicator = document.createElement('div');
+      loadingIndicator.innerText = 'Generating PDF for filtered cases... This may take a few moments.';
+      loadingIndicator.style.position = 'fixed';
+      loadingIndicator.style.top = '50%';
+      loadingIndicator.style.left = '50%';
+      loadingIndicator.style.transform = 'translate(-50%, -50%)';
+      loadingIndicator.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+      loadingIndicator.style.color = 'white';
+      loadingIndicator.style.padding = '20px';
+      loadingIndicator.style.borderRadius = '5px';
+      loadingIndicator.style.zIndex = '9999';
+      document.body.appendChild(loadingIndicator);
+
+      console.log('[Dashboard] Starting PDF generation via API for', orderedCases.length, 'filtered cases');
+
+      // Prepare filter information
+      const appliedFilters = {
+        risk: selectedRisk,
+        section: activeSection,
+        category: categoryFilter,
+        status: statusFilter,
+        monetaryRange,
+        searchQuery,
+        totalCases: orderedCases.length
+      };
+
+      // Send filtered cases and filter info to the API
+      const response = await fetch('/api/generate-filtered-cases-pdf', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cases: orderedCases,
+          filters: appliedFilters
+        }),
+      });
+
+      if (response.ok) {
+        console.log('[Dashboard] Filtered cases PDF generation successful, downloading file');
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+
+        // Create a blob from the response
+        const blob = await response.blob();
+
+        // Create a download link
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'filtered-cases-report.pdf';
+        document.body.appendChild(a);
+        a.click();
+
+        // Clean up
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+
+        console.log('[Dashboard] Filtered cases PDF download completed');
+      } else {
+        console.error('[Dashboard] Failed to generate filtered cases PDF:', response.status);
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+
+        // Show error message
+        const errorIndicator = document.createElement('div');
+        errorIndicator.innerText = 'Failed to generate filtered cases PDF. Please try again.';
+        errorIndicator.style.position = 'fixed';
+        errorIndicator.style.top = '50%';
+        errorIndicator.style.left = '50%';
+        errorIndicator.style.transform = 'translate(-50%, -50%)';
+        errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+        errorIndicator.style.color = 'white';
+        errorIndicator.style.padding = '20px';
+        errorIndicator.style.borderRadius = '5px';
+        errorIndicator.style.zIndex = '9999';
+        document.body.appendChild(errorIndicator);
+
+        // Remove error indicator after 3 seconds
+        setTimeout(() => {
+          document.body.removeChild(errorIndicator);
+        }, 3000);
+      }
+    } catch (error) {
+      console.error('[Dashboard] Error generating filtered cases PDF:', error);
+
+      // Remove any existing loading indicator
+      const existingIndicator = document.querySelector('div[style*="z-index: 9999"]');
+      if (existingIndicator) {
+        document.body.removeChild(existingIndicator);
+      }
+
+      // Show error message
+      const errorIndicator = document.createElement('div');
+      errorIndicator.innerText = 'Error generating filtered cases PDF. Please try again.';
+      errorIndicator.style.position = 'fixed';
+      errorIndicator.style.top = '50%';
+      errorIndicator.style.left = '50%';
+      errorIndicator.style.transform = 'translate(-50%, -50%)';
+      errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+      errorIndicator.style.color = 'white';
+      errorIndicator.style.padding = '20px';
+      errorIndicator.style.borderRadius = '5px';
+      errorIndicator.style.zIndex = '9999';
+      document.body.appendChild(errorIndicator);
+
+      // Remove error indicator after 3 seconds
+      setTimeout(() => {
+        document.body.removeChild(errorIndicator);
+      }, 3000);
+    }
+  };
 
   // Function to generate PDF for all cases
   const handleGenerateAllCasesPDF = async () => {
@@ -330,7 +465,8 @@ export default function Home() {
     const currency = caseItem.Currency || caseItem.currency || 'N/A';
     const court = caseItem.Court || caseItem.court || 'N/A';
     const status = caseItem.CaseStatus || caseItem.caseStatus || 'N/A';
-    const risk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
+    const rawRisk = caseItem.RiskAssessment || caseItem.riskAssessment || 'N/A';
+    const risk = normalizeRiskLevel(rawRisk);
 
     // Determine section name for display
     let sectionName = '';
@@ -395,6 +531,7 @@ export default function Home() {
                 risk === 'Low' ? 'bg-green-100 text-green-800' :
                 risk === 'Medium' ? 'bg-yellow-100 text-yellow-800' :
                 risk === 'High' ? 'bg-red-100 text-red-800' :
+                risk === 'Uncertain' ? 'bg-orange-100 text-orange-800' :
                 'bg-gray-100 text-gray-800'
               }`}>
                 {risk} Risk
@@ -488,16 +625,27 @@ export default function Home() {
 
           <div className="text-center mb-10">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">Project Compass – Ecobank Litigation Audit Dashboard</h1>
-            {/* Add button to generate PDF for all cases */}
-            <button
-              onClick={handleGenerateAllCasesPDF}
-              className="mt-4 inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
-            >
-              <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Generate All Cases PDF
-            </button>
+            {/* Add buttons to generate PDFs */}
+            <div className="mt-4 flex justify-center space-x-4">
+              <button
+                onClick={handleGenerateAllCasesPDF}
+                className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                Generate All Cases PDF
+              </button>
+              <button
+                onClick={handleGenerateFilteredCasesPDF}
+                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+              >
+                <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
+                </svg>
+                Generate Filtered Cases PDF
+              </button>
+            </div>
           </div>
 
           {/* Filters Section */}
