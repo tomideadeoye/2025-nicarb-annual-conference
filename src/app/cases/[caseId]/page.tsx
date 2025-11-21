@@ -154,9 +154,9 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="mb-6 flex justify-between items-center">
-          <Link 
-            href="/" 
+        <div className="mb-6">
+          <Link
+            href="/"
             className="inline-flex items-center text-blue-600 hover:text-blue-800 transition-colors"
             onClick={() => console.log('[Case Detail] Back to dashboard link clicked')}
           >
@@ -165,67 +165,6 @@ export default function CaseDetailPage({ params: paramsPromise }: { params: Prom
             </svg>
             Back to Dashboard
           </Link>
-          <button
-            onClick={async () => {
-              console.log('[Case Detail] Generate PDF button clicked');
-              try {
-                // Show loading indicator
-                const loadingIndicator = document.createElement('div');
-                loadingIndicator.innerText = 'Generating PDF...';
-                loadingIndicator.style.position = 'fixed';
-                loadingIndicator.style.top = '50%';
-                loadingIndicator.style.left = '50%';
-                loadingIndicator.style.transform = 'translate(-50%, -50%)';
-                loadingIndicator.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
-                loadingIndicator.style.color = 'white';
-                loadingIndicator.style.padding = '20px';
-                loadingIndicator.style.borderRadius = '5px';
-                loadingIndicator.style.zIndex = '9999';
-                document.body.appendChild(loadingIndicator);
-
-                // Generate PDF via API
-                const response = await fetch(`/api/generate-all-cases-pdf?caseId=${encodeURIComponent(decodedCaseId || '')}`);
-
-                if (response.ok) {
-                  console.log('[Case Detail] PDF generation successful');
-                  // Create a blob from the response
-                  const blob = await response.blob();
-
-                  // Create a download link
-                  const url = window.URL.createObjectURL(blob);
-                  const a = document.createElement('a');
-                  a.href = url;
-                  a.download = `Case-${caseId}.pdf`;
-                  document.body.appendChild(a);
-                  a.click();
-
-                  // Clean up
-                  window.URL.revokeObjectURL(url);
-                  document.body.removeChild(a);
-                } else {
-                  console.error('[Case Detail] Failed to generate PDF:', response.status);
-                  alert('Failed to generate PDF. Please try again.');
-                }
-
-                // Remove loading indicator
-                document.body.removeChild(loadingIndicator);
-              } catch (error) {
-                console.error('[Case Detail] Error generating PDF:', error);
-                // Remove loading indicator if it exists
-                const existingIndicator = document.querySelector('div[style*="z-index: 9999"]');
-                if (existingIndicator) {
-                  document.body.removeChild(existingIndicator);
-                }
-                alert('Error generating PDF. Please try again.');
-              }
-            }}
-            className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
-          >
-            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            Generate PDF
-          </button>
         </div>
 
         <div className="bg-white rounded-lg shadow overflow-hidden" id="case-detail-content">
