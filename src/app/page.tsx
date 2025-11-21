@@ -467,7 +467,7 @@ export default function Home() {
                     : 'bg-white text-gray-700 hover:bg-gray-100 border-t border-b border-gray-200'
                 }`}
               >
-                Final Report Dashboard
+                Report Dashboard
               </button>
               <button
                 type="button"
