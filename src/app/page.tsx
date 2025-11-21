@@ -277,7 +277,7 @@ export default function Home() {
         const url = window.URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'filtered-cases-report.md';
+        a.download = 'filtered-cases-report.csv';
         document.body.appendChild(a);
         a.click();
 
@@ -322,6 +322,110 @@ export default function Home() {
       // Show error message
       const errorIndicator = document.createElement('div');
       errorIndicator.innerText = 'Error exporting filtered cases. Please try again.';
+      errorIndicator.style.position = 'fixed';
+      errorIndicator.style.top = '50%';
+      errorIndicator.style.left = '50%';
+      errorIndicator.style.transform = 'translate(-50%, -50%)';
+      errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+      errorIndicator.style.color = 'white';
+      errorIndicator.style.padding = '20px';
+      errorIndicator.style.borderRadius = '5px';
+      errorIndicator.style.zIndex = '9999';
+      document.body.appendChild(errorIndicator);
+
+      // Remove error indicator after 3 seconds
+      setTimeout(() => {
+        document.body.removeChild(errorIndicator);
+      }, 3000);
+    }
+  };
+
+  // Function to export all cases as Markdown
+  const handleExportAllCases = async () => {
+    console.log('[Dashboard] handleExportAllCases called');
+    try {
+      // Show loading indicator
+      const loadingIndicator = document.createElement('div');
+      loadingIndicator.innerText = 'Exporting all cases... This may take a moment.';
+      loadingIndicator.style.position = 'fixed';
+      loadingIndicator.style.top = '50%';
+      loadingIndicator.style.left = '50%';
+      loadingIndicator.style.transform = 'translate(-50%, -50%)';
+      loadingIndicator.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+      loadingIndicator.style.color = 'white';
+      loadingIndicator.style.padding = '20px';
+      loadingIndicator.style.borderRadius = '5px';
+      loadingIndicator.style.zIndex = '9999';
+      document.body.appendChild(loadingIndicator);
+
+      console.log('[Dashboard] Starting export via API for all', allCases.length, 'cases');
+
+      // Send all cases to the API
+      const response = await fetch('/api/export-all-cases', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ cases: allCases }),
+      });
+
+      if (response.ok) {
+        console.log('[Dashboard] All cases export successful, downloading file');
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+
+        // Create a blob from the response
+        const blob = await response.blob();
+
+        // Create a download link
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'all-cases-report.csv';
+        document.body.appendChild(a);
+        a.click();
+
+        // Clean up
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+
+        console.log('[Dashboard] All cases export download completed');
+      } else {
+        console.error('[Dashboard] Failed to export all cases:', response.status);
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+
+        // Show error message
+        const errorIndicator = document.createElement('div');
+        errorIndicator.innerText = 'Failed to export all cases. Please try again.';
+        errorIndicator.style.position = 'fixed';
+        errorIndicator.style.top = '50%';
+        errorIndicator.style.left = '50%';
+        errorIndicator.style.transform = 'translate(-50%, -50%)';
+        errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+        errorIndicator.style.color = 'white';
+        errorIndicator.style.padding = '20px';
+        errorIndicator.style.borderRadius = '5px';
+        errorIndicator.style.zIndex = '9999';
+        document.body.appendChild(errorIndicator);
+
+        // Remove error indicator after 3 seconds
+        setTimeout(() => {
+          document.body.removeChild(errorIndicator);
+        }, 3000);
+      }
+    } catch (error) {
+      console.error('[Dashboard] Error exporting all cases:', error);
+
+      // Remove any existing loading indicator
+      const existingIndicator = document.querySelector('div[style*="z-index: 9999"]');
+      if (existingIndicator) {
+        document.body.removeChild(existingIndicator);
+      }
+
+      // Show error message
+      const errorIndicator = document.createElement('div');
+      errorIndicator.innerText = 'Error exporting all cases. Please try again.';
       errorIndicator.style.position = 'fixed';
       errorIndicator.style.top = '50%';
       errorIndicator.style.left = '50%';
@@ -732,13 +836,13 @@ export default function Home() {
             {/* Add buttons to generate PDFs */}
             <div className="mt-4 flex justify-center space-x-4">
               <button
-                onClick={handleGenerateAllCasesPDF}
+                onClick={handleExportAllCases}
                 className="inline-flex items-center px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition-colors"
               >
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-                Generate All Cases PDF
+                Export All Cases (CSV)
               </button>
               <button
                 onClick={handleExportFilteredCases}
@@ -747,7 +851,7 @@ export default function Home() {
                 <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                 </svg>
-                Export Filtered Cases (Markdown)
+                Export Filtered Cases (CSV)
               </button>
             </div>
           </div>
