@@ -52,11 +52,15 @@ export async function POST(request: Request) {
 
     console.log('[Export Filtered Cases API] CSV generation completed, size:', csvContent.length, 'characters');
 
+    // Generate descriptive filename
+    const dateStr = new Date().toISOString().split('T')[0]; // YYYY-MM-DD format
+    const filename = `Ecobank-Litigation-Audit-Filtered-Cases-${cases.length}-${dateStr}.csv`;
+
     // Return the CSV file
     return new NextResponse(csvContent, {
       headers: {
         'Content-Type': 'text/csv',
-        'Content-Disposition': 'attachment; filename="filtered-cases-report.csv"'
+        'Content-Disposition': `attachment; filename="${filename}"`
       }
     });
 
