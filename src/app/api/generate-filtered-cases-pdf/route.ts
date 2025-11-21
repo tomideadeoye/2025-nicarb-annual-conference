@@ -366,43 +366,8 @@ export async function POST(request: Request) {
     try {
       console.log('[Filtered Cases PDF API] Attempting production PDF generation with external service');
 
-      // For production, use a high-quality PDF service
-      if (process.env.BROWSERLESS_API_KEY) {
-        console.log('[Filtered Cases PDF API] Using Browserless.io for production PDF generation');
-
-        const browserlessResponse = await fetch('https://chrome.browserless.io/pdf', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${process.env.BROWSERLESS_API_KEY}`,
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            html: casesHTMLContent,
-            options: {
-              format: 'A4',
-              printBackground: true,
-              margin: {
-                top: '20px',
-                right: '20px',
-                bottom: '20px',
-                left: '20px'
-              },
-              preferCSSPageSize: false,
-              displayHeaderFooter: false
-            }
-          })
-        });
-
-        if (browserlessResponse.ok) {
-          const pdfBuffer = await browserlessResponse.arrayBuffer();
-          pdfBytes = new Uint8Array(pdfBuffer);
-          console.log('[Filtered Cases PDF API] Browserless PDF generated successfully, size:', pdfBytes.length, 'bytes');
-        } else {
-          throw new Error(`Browserless API failed: ${browserlessResponse.status}`);
-        }
-      } else {
-        // Fallback to local Puppeteer with optimized settings for production
-        console.log('[Filtered Cases PDF API] Browserless API key not found, using optimized local Puppeteer');
+      // Use optimized local Puppeteer for production (Browserless API key has issues)
+      console.log('[Filtered Cases PDF API] Using optimized local Puppeteer for high-quality PDF generation');
 
         const browser = await puppeteer.launch({
           headless: true,
