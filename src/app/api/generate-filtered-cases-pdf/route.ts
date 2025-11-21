@@ -228,9 +228,9 @@ export async function POST(request: Request) {
       }, { status: 400 });
     }
 
-    // For large case sets (>50 cases), use simplified approach without cover page
-    const useSimplifiedApproach = cases.length > 50;
-    console.log('[Filtered Cases PDF API] Using simplified approach:', useSimplifiedApproach, '(cases > 50)');
+    // For large case sets, offer choice between quality and speed
+    const useSimplifiedApproach = cases.length > 100; // Only for very large sets
+    console.log('[Filtered Cases PDF API] Using simplified approach:', useSimplifiedApproach, '(cases > 100)');
 
     // Generate descriptive filename based on filters
     const generateFileName = (filters: AppliedFilters): string => {

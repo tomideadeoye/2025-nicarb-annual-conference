@@ -222,9 +222,9 @@ export async function POST(request: Request) {
       }, { status: 400 });
     }
 
-    // For large case sets (>50 cases), use simplified approach without cover page
-    const useSimplifiedApproach = cases.length > 50;
-    console.log('[External Counsel PDF API] Using simplified approach:', useSimplifiedApproach, '(cases > 50)');
+    // For large case sets, offer choice between quality and speed
+    const useSimplifiedApproach = cases.length > 100; // Only for very large sets
+    console.log('[External Counsel PDF API] Using simplified approach:', useSimplifiedApproach, '(cases > 100)');
 
     // Generate descriptive filename
     const fileName = `${counselName.replace(/[^a-zA-Z0-9]/g, '-')}-cases-${cases.length}.pdf`;
