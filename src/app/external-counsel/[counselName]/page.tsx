@@ -126,6 +126,113 @@ export default function ExternalCounselDetailPage({ params }: { params: Promise<
     return sum + monetaryClaim
   }, 0)
 
+  // Function to generate PDF for external counsel cases
+  const handleGenerateExternalCounselPDF = async () => {
+    console.log('[External Counsel] handleGenerateExternalCounselPDF called for', standardizedCounselName);
+    try {
+      // Show loading indicator
+      const loadingIndicator = document.createElement('div');
+      loadingIndicator.innerText = `Generating PDF for ${standardizedCounselName} cases... This may take a few moments.`;
+      loadingIndicator.style.position = 'fixed';
+      loadingIndicator.style.top = '50%';
+      loadingIndicator.style.left = '50%';
+      loadingIndicator.style.transform = 'translate(-50%, -50%)';
+      loadingIndicator.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+      loadingIndicator.style.color = 'white';
+      loadingIndicator.style.padding = '20px';
+      loadingIndicator.style.borderRadius = '5px';
+      loadingIndicator.style.zIndex = '9999';
+      document.body.appendChild(loadingIndicator);
+
+      console.log('[External Counsel] Starting PDF generation via API for', counselCases.length, 'cases');
+
+      // Send external counsel cases to the API
+      const response = await fetch('/api/generate-external-counsel-cases-pdf', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          cases: counselCases,
+          counselName: standardizedCounselName
+        }),
+      });
+
+      if (response.ok) {
+        console.log('[External Counsel] External counsel cases PDF generation successful, downloading file');
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+
+        // Create a blob from the response
+        const blob = await response.blob();
+
+        // Create a download link
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${standardizedCounselName.replace(/[^a-zA-Z0-9]/g, '-')}-cases.pdf`;
+        document.body.appendChild(a);
+        a.click();
+
+        // Clean up
+        window.URL.revokeObjectURL(url);
+        document.body.removeChild(a);
+
+        console.log('[External Counsel] External counsel cases PDF download completed');
+      } else {
+        console.error('[External Counsel] Failed to generate external counsel cases PDF:', response.status);
+        // Remove loading indicator
+        document.body.removeChild(loadingIndicator);
+
+        // Show error message
+        const errorIndicator = document.createElement('div');
+        errorIndicator.innerText = 'Failed to generate external counsel cases PDF. Please try again.';
+        errorIndicator.style.position = 'fixed';
+        errorIndicator.style.top = '50%';
+        errorIndicator.style.left = '50%';
+        errorIndicator.style.transform = 'translate(-50%, -50%)';
+        errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+        errorIndicator.style.color = 'white';
+        errorIndicator.style.padding = '20px';
+        errorIndicator.style.borderRadius = '5px';
+        errorIndicator.style.zIndex = '9999';
+        document.body.appendChild(errorIndicator);
+
+        // Remove error indicator after 3 seconds
+        setTimeout(() => {
+          document.body.removeChild(errorIndicator);
+        }, 3000);
+      }
+    } catch (error) {
+      console.error('[External Counsel] Error generating external counsel cases PDF:', error);
+
+      // Remove any existing loading indicator
+      const existingIndicator = document.querySelector('div[style*="z-index: 9999"]');
+      if (existingIndicator) {
+        document.body.removeChild(existingIndicator);
+      }
+
+      // Show error message
+      const errorIndicator = document.createElement('div');
+      errorIndicator.innerText = 'Error generating external counsel cases PDF. Please try again.';
+      errorIndicator.style.position = 'fixed';
+      errorIndicator.style.top = '50%';
+      errorIndicator.style.left = '50%';
+      errorIndicator.style.transform = 'translate(-50%, -50%)';
+      errorIndicator.style.backgroundColor = 'rgba(255, 0, 0, 0.8)';
+      errorIndicator.style.color = 'white';
+      errorIndicator.style.padding = '20px';
+      errorIndicator.style.borderRadius = '5px';
+      errorIndicator.style.zIndex = '9999';
+      document.body.appendChild(errorIndicator);
+
+      // Remove error indicator after 3 seconds
+      setTimeout(() => {
+        document.body.removeChild(errorIndicator);
+      }, 3000);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -143,7 +250,17 @@ export default function ExternalCounselDetailPage({ params }: { params: Promise<
 
         <div className="text-center mb-10">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">{standardizedCounselName}</h1>
-          <p className="text-gray-600">Detailed view of cases handled by this counsel</p>
+          <p className="text-gray-600 mb-4">Detailed view of cases handled by this counsel</p>
+          {/* Add button to generate PDF for external counsel cases */}
+          <button
+            onClick={handleGenerateExternalCounselPDF}
+            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
+          >
+            <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Generate All Cases PDF
+          </button>
         </div>
 
         {/* Statistics Cards */}
