@@ -90,75 +90,27 @@ export async function GET(request: Request) {
       return await generateSingleCasePDF(caseItem);
     }
     else {
-      // Generate PDF for all cases dynamically
-      console.log('[API Route] Generating PDF for all cases dynamically');
+      // Serve pre-generated all cases PDF
+      console.log('[API Route] Serving pre-generated all cases PDF');
 
-      // Get all cases data
-      const allCases = getAllCases();
-      console.log('[API Route] Found', allCases.length, 'cases to include in PDF');
+      // Path to the pre-generated all cases PDF
+      const pdfPath = path.join(process.cwd(), 'public', 'all-cases-report (22).pdf');
 
-      // Generate HTML content for all cases
-      const htmlContent = generateAllCasesHTML(allCases);
-
-      // Launch browser for PDF generation
-      browser = await puppeteer.launch({
-        headless: true,
-        args: ['--no-sandbox', '--disable-setuid-sandbox']
-      });
-
-      const page = await browser.newPage();
-
-      // Set the HTML content
-      await page.setContent(htmlContent, { timeout: 60000 });
-
-      // Generate PDF
-      console.log('[API Route] Generating PDF from HTML content');
-      const pdfBuffer = await page.pdf({
-        format: 'A4',
-        printBackground: true,
-        margin: {
-          top: '15px',
-          right: '15px',
-          bottom: '15px',
-          left: '15px'
-        },
-        timeout: 60000
-      });
-
-      console.log('[API Route] All cases PDF generated successfully, size:', pdfBuffer.length, 'bytes');
-
-      // Load the cover page PDF
-      const coverPagePath = path.join(process.cwd(), 'public', 'litigation_audit_dashboard_cover.pdf');
-      if (!fs.existsSync(coverPagePath)) {
-        console.error('[API Route] Cover page PDF not found:', coverPagePath);
-        throw new Error('Cover page PDF not found');
+      // Check if the file exists
+      if (!fs.existsSync(pdfPath)) {
+        console.error('[API Route] All cases PDF not found:', pdfPath);
+        return NextResponse.json({
+          success: false,
+          error: 'All cases PDF not found'
+        }, { status: 404 });
       }
 
-      const coverPdfBuffer = fs.readFileSync(coverPagePath);
-      console.log('[API Route] Cover page PDF loaded, size:', coverPdfBuffer.length, 'bytes');
+      // Read the PDF file
+      const pdfBuffer = fs.readFileSync(pdfPath);
+      console.log('[API Route] All cases PDF loaded successfully, size:', pdfBuffer.length, 'bytes');
 
-      // Merge the PDFs
-      const coverPdf = await PDFDocument.load(coverPdfBuffer);
-      const contentPdf = await PDFDocument.load(pdfBuffer);
-
-      // Create a new PDF document
-      const mergedPdf = await PDFDocument.create();
-
-      // Copy pages from cover PDF
-      const coverPages = await mergedPdf.copyPages(coverPdf, coverPdf.getPageIndices());
-      coverPages.forEach(page => mergedPdf.addPage(page));
-
-      // Copy pages from content PDF
-      const contentPages = await mergedPdf.copyPages(contentPdf, contentPdf.getPageIndices());
-      contentPages.forEach(page => mergedPdf.addPage(page));
-
-      // Save the merged PDF
-      const mergedPdfBuffer = await mergedPdf.save();
-
-      console.log('[API Route] Merged PDF created successfully, size:', mergedPdfBuffer.length, 'bytes');
-
-      // Return the merged PDF as a response
-      return new NextResponse(Buffer.from(mergedPdfBuffer), {
+      // Return the PDF as a response
+      return new NextResponse(pdfBuffer, {
         headers: {
           'Content-Type': 'application/pdf',
           'Content-Disposition': 'attachment; filename="JEE Ecobank Litigation Cases Report.pdf"'

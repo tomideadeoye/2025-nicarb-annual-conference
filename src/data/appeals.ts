@@ -1,3 +1,4 @@
+
 import { Appeals } from "./types";
 
 export const appeals: Appeals = [
@@ -18,7 +19,8 @@ export const appeals: Appeals = [
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal struck out in 2017 for failure to transmit record. Motion for relisting filed but not yet heard. Garnishee order nisi against Bank was set aside in 2021.",
 		"RemarksRecommendation": "Medium risk. Counsel should urgently pursue hearing date for relisting motion as lower court judgment subsists. Also, Counsel should ensure records are duly compiled and transmitted.",
-		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
+	},
 	{
 		"CaseID": 191,
 		"ReportSection": "Appeals",
@@ -55,7 +57,7 @@ export const appeals: Appeals = [
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal filed; briefs exchanged. Motion to regularize record pending; respondent filed motion to dismiss.",
 		"RemarksRecommendation": "Medium risk. Expedite prosecution of Appeal and secure hearing date.",
-		category:  "Labour or Property Disputes"
+		category: "Labour or Property Disputes"
 	},
 	{
 		"CaseID": 193,
@@ -73,9 +75,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Declaration that arrest was unconstitutional; injunction restraining further interference.",
 		"DefenceCounterclaimText": "Bank argued no unlawful detention; interaction with police was lawful.",
 		"StatusDetails": "Appeal filed but no record transmitted; Bank filed motion to dismiss Appeal.",
-		"RemarksRecommendation": "Low risk; likely abandoned."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",	},
+		"RemarksRecommendation": "Low risk; likely abandoned.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
 		"CaseID": 194,
 		"ReportSection": "Appeals",
@@ -92,8 +94,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order setting aside ₦11,877,686.49 payment order.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal filed; briefs submitted; no date yet.",
-		"RemarksRecommendation": "Low risk; strong case based on UBA v. SGB precedent. Counsel is advised to pursue a date to quickly dispense with Appeal.",category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",
+		"RemarksRecommendation": "Low risk; strong case based on UBA v. SGB precedent. Counsel is advised to pursue a date to quickly dispense with Appeal.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
 	},
 	{
 		"CaseID": 195,
@@ -149,8 +151,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Appellant seeks to set aside the High Court judgment, compel the Bank to refund the alleged fraudulent withdrawal of ₦4.2 million with interest, and award costs.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal pending before the Court of Appeal, Lagos. No hearing date or recent activity could be confirmed as the law firm did not submit itself to the audit, and relevant case files were not made available for review.",
-		"RemarksRecommendation": "The law firm did not submit itself to the audit, so supporting litigation management files were not available for review. It is recommended that litigation files be provided to the Bank for proper review and continued monitoring of the appeal."
-	, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
+		"RemarksRecommendation": "The law firm did not submit itself to the audit, so supporting litigation management files were not available for review. It is recommended that litigation files be provided to the Bank for proper review and continued monitoring of the appeal.",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
+	},
 	{
 		"CaseID": 198,
 		"ReportSection": "Appeals",
@@ -167,8 +170,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Bank seeks an order of the Court of Appeal setting aside the judgment of the lower court.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The appeal remains pending before the Court of Appeal, and hearing notice is yet to be issued or served.",
-		"RemarksRecommendation": "The matter should be vigorously prosecuted on appeal to mitigate exposure and protect the Bank’s interest."
-		, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
+		"RemarksRecommendation": "The matter should be vigorously prosecuted on appeal to mitigate exposure and protect the Bank’s interest.",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
+	},
 	{
 		"CaseID": 199,
 		"ReportSection": "Appeals",
@@ -205,7 +209,8 @@ export const appeals: Appeals = [
 		"DefenceCounterclaimText": "The Bank filed defence and counterclaimed: (a) declaration that N500,000 paid was not full settlement; (b) entitlement to charge interest per facility terms; (c) sale of mortgaged property valid; (d) Claimants to pay N7,444,015.10 outstanding plus interest; (e) damages of N5,000,000; (f) cost of N100,000.",
 		"StatusDetails": "Judgment given against Bank despite substitution; Appeal filed. Execution against Bank funds being challenged.",
 		"RemarksRecommendation": "Medium exposure; challenge wrongful execution vigorously and pursue Appeal to set aside judgment for lack of fair hearing.",
-		category: "Pre-emptory actions against Debt Recovery"},
+		category: "Pre-emptory actions against Debt Recovery"
+	},
 	{
 		"CaseID": 201,
 		"ReportSection": "Appeals",
@@ -222,9 +227,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Setting aside of garnishee order absolute of ₦231.3M made on 29 January 2013.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal pending; no hearing date fixed yet.",
-		"RemarksRecommendation": "Strong case for AMCON. Counsel should follow up with registry to fix hearing date and move pending applications."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "Strong case for AMCON. Counsel should follow up with registry to fix hearing date and move pending applications.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
 		"CaseID": 202,
 		"ReportSection": "Appeals",
@@ -241,8 +246,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "An order setting aside the decision of the lower court",
 		"DefenceCounterclaimText": "Briefs are yet to be filed in this Appeal",
 		"StatusDetails": "Since the filing of the Notice of Appeal by the Appellants, a motion for interlocutory injunction restraining Ecobank from enforcing the decision of the lower court was filed. The motion was heard by the Court of Appeal and a ruling was delivered on the 25th of February 2016. The Court of Appeal granted the injunction sought by the Appellants partly - the court issued an injunction on part of the judgement debt in the sum of N2,359,017,940 while refusing with respect to the balance of N800,000,000. Following this, there have been no concrete developments. Briefs are yet to be filed by parties.",
-		"RemarksRecommendation": "We recommend that a motion seeking an order dismissing the Appeal for want of dilligent prosecution should be filed as the Appellants seem to have abandoned this Appeal."
-		, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"},
+		"RemarksRecommendation": "We recommend that a motion seeking an order dismissing the Appeal for want of dilligent prosecution should be filed as the Appellants seem to have abandoned this Appeal.",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
+	},
 	{
 		"CaseID": 203,
 		"ReportSection": "Appeals",
@@ -260,7 +266,8 @@ export const appeals: Appeals = [
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal pending before the Supreme Court; adjourned to 10th November 2026 for hearing.",
 		"RemarksRecommendation": "Medium. Counsel is advised to ensure hearing notices are issued prior to the date for hearing.",
-		category: "Pre-emptory actions against Debt Recovery"},
+		category: "Pre-emptory actions against Debt Recovery"
+	},
 	{
 		"CaseID": 204,
 		"ReportSection": "Appeals",
@@ -277,8 +284,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order Absolute against the Bank for ₦12,050,772.14, ₦300,000 costs, plus 10% interest.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Parties settled; judgment creditor to receive ₦17m in full satisfaction. Judgment entered on settlement terms 23rd June 2025.",
-		category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators", "RemarksRecommendation": "Low – Confirm settlement payment by debtor."
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators",
+		"RemarksRecommendation": "Low – Confirm settlement payment by debtor."
 	},
 	{
 		"CaseID": 205,
@@ -296,7 +303,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order Setting aside dismissal, reinstatement, ₦150m damages, ₦4m costs, and payment of all entitlements.",
 		"DefenceCounterclaimText": "Bank argued dismissal was lawful for misconduct and fraud, counterclaimed ₦63,553,056.88 mortgage loan plus interest.",
 		"StatusDetails": "Appeal pending. Motion for enlargement of time to compile records filed. No hearing date yet.",
-		"RemarksRecommendation": "Low – Judgment largely favours Bank. Counsel should pursue hearing date promptly.", 		category:  "Labour or Property Disputes"
+		"RemarksRecommendation": "Low – Judgment largely favours Bank. Counsel should pursue hearing date promptly.",
+		category: "Labour or Property Disputes"
 	},
 	{
 		"CaseID": 206,
@@ -314,8 +322,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Appellant seeks a Declaration of wrongful debit, An order for ₦10m refund, 25% pre-judgment interest, 21% post-judgment interest, and costs.",
 		"DefenceCounterclaimText": "The Bank argued that ₦10m was excess credit and duly reversed after reconciliation and notice.",
 		"StatusDetails": "The Appeal is pending before the High Court of Lagos State.",
-		"RemarksRecommendation": "Medium – Delay in judgment delivery was unusually long (8 years).", 
-		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes" },
+		"RemarksRecommendation": "Medium – Delay in judgment delivery was unusually long (8 years).",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
+	},
 	{
 		"CaseID": 207,
 		"ReportSection": "Appeals",
@@ -332,8 +341,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order setting aside judgment of Lower Court and granting her ₦20m for defamation, ₦20m for malicious prosecution, ₦20m for false imprisonment, apology, and costs.",
 		"DefenceCounterclaimText": "Bank (3rd defendant) joined joint defence; denied allegations.",
 		"StatusDetails": "Claims dismissed. Appeal filed against judgment of the lower court.",
-		"RemarksRecommendation": "Low. Counsel should be proactive to ensure that the Appeal is dismissed if it is not diligently prosecuted.", 
-		category: "Fundamental Right Actions, Defamation, Action by/against Regulators",
+		"RemarksRecommendation": "Low. Counsel should be proactive to ensure that the Appeal is dismissed if it is not diligently prosecuted.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
 	},
 	{
 		"CaseID": 208,
@@ -351,7 +360,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order Setting aside dismissal, and compensation to the tune of ₦40m as damages.",
 		"DefenceCounterclaimText": "The Bank argued that the dismissal was lawful and further counterclaimed the sum of ₦10,694,451 as outstanding staff loans.",
 		"StatusDetails": "Currently, Appeal has been filed and briefs exchanged. Parties await a hearing date.",
-		"RemarksRecommendation": "medium – Appeal has strong prospects; Bank should press for hearing date.", 		category:  "Labour or Property Disputes"
+		"RemarksRecommendation": "medium – Appeal has strong prospects; Bank should press for hearing date.",
+		category: "Labour or Property Disputes"
 	},
 	{
 		"CaseID": 209,
@@ -369,7 +379,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "₦750,000 damages and return of title documents.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal pending; settlement discussions ongoing.",
-		"RemarksRecommendation": "We recommend prioritization of settlement." , category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
+		"RemarksRecommendation": "We recommend prioritization of settlement.",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
 		"CaseID": 210,
@@ -387,8 +398,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Bank seeks an order setting aside the judgment of the Lower Court awarding N3M as damages to the Respondent.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The bank has filed its Appeal and both parties have exchanged necessary processes. The case is yet to be fixed for hearing.",
-		"RemarksRecommendation": "Low – Bank should follow up with Court of Appeal registry to fix date."
-	, 		category:  "Labour or Property Disputes"},
+		"RemarksRecommendation": "Low – Bank should follow up with Court of Appeal registry to fix date.",
+		category: "Labour or Property Disputes"
+	},
 	{
 		"CaseID": 211,
 		"ReportSection": "Appeals",
@@ -424,7 +436,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "₦53,805,345",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": null,
-		"RemarksRecommendation": null, 		category:  "Labour or Property Disputes"
+		"RemarksRecommendation": null,
+		category: "Labour or Property Disputes"
 	},
 	{
 		"CaseID": 213,
@@ -442,7 +455,8 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Declarations against mortgage terms, ₦5m damages, perpetual injunction, interest.",
 		"DefenceCounterclaimText": "Bank counterclaimed ₦290,057,789.20 plus interest and ₦5m damages.",
 		"StatusDetails": "Appeal partly succeeded; Bank’s ₦290m claim overturned. CTC of judgment pending; Bank still within time to appeal to Supreme Court.",
-		"RemarksRecommendation": "Medium – Obtain CTC promptly and file appeal at Supreme Court.", 		category:  "Labour or Property Disputes"
+		"RemarksRecommendation": "Medium – Obtain CTC promptly and file appeal at Supreme Court.",
+		category: "Labour or Property Disputes"
 	},
 	{
 		"CaseID": 214,
@@ -479,8 +493,9 @@ export const appeals: Appeals = [
 		"ReliefsSought": "₦3,790,290 and ₦1,835,000 as specific damages, ₦50,000,000 aggravated damages: total ₦55,625,290 plus interest.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The Appeal has been filed but we observed that Appellant failed to file her Notice of Appeal within time. Since then, no further steps have been taken.",
-		"RemarksRecommendation": "Low risk. No new date yet and the matter is stalled. We advise counsel to put in a Motion to strike out the appeal for lack of diligent prosecution."
-, 		category:  "Labour or Property Disputes"	},
+		"RemarksRecommendation": "Low risk. No new date yet and the matter is stalled. We advise counsel to put in a Motion to strike out the appeal for lack of diligent prosecution.",
+		category: "Labour or Property Disputes"
+	},
 	{
 		"CaseID": 216,
 		"ReportSection": "Appeals",
@@ -497,12 +512,13 @@ export const appeals: Appeals = [
 		"ReliefsSought": "An order setting aside the judgment of the Lower Court and declaring the bank’s non-indebtedness to the tune of ₦3,608,396.74 and that the bank rightly withheld the release of title documents. Also, entering the bank’s counterclaim as judgment of the court.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal has been filed and currently pending before the Court of Appeal, Lagos Division. Appeal was adjourned to January 28, 2025, but Court did not sit. Case has not been listed since then.",
-		"RemarksRecommendation": "Medium risk. We recommend that Counsel follow up on a new hearing date."
-, 		category:  "Labour or Property Disputes"	},
+		"RemarksRecommendation": "Medium risk. We recommend that Counsel follow up on a new hearing date.",
+		category: "Labour or Property Disputes"
+	},
 	{
 		"CaseID": 217,
 		"ReportSection": "Appeals",
-		"AppealNo": "CA/L/752/1566/18",
+		"AppealNo": "CA/L/752/1566/18 and CA/L/NONE (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
 		"Parties": "Adebayo Bankole v. Ecobank Nigeria Limited",
 		"Appellant": "Adebayo Bankole",
@@ -511,67 +527,15 @@ export const appeals: Appeals = [
 		"CaseStatus": "Dormant",
 		"RiskAssessment": "Low",
 		"ExternalCounsel": "Punuka Attorneys & Solicitors",
-		"BackgroundFacts": "This is an appeal against the judgment of the National Industrial Court sitting at Lagos which agreed with the bank on termination of the bank’s of ex-staff. The bank maintained all through the case that the Appellant’s termination was lawful and not targeted. Also, the bank was able to prove that all entitlements of the Appellant was paid.",
-		"ReliefsSought": "An order setting aside judgment of Lower Court and awarding damages for unlawful dismissal.",
-		"DefenceCounterclaimText": null,
-		"StatusDetails": "Case is dormant.",
-		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the appeal for lack of diligent prosecution."
-	, 		category:  "Labour or Property Disputes"},{
+		"BackgroundFacts": "This is an appeal against the judgment of the National Industrial Court sitting at Lagos which agreed with the bank on termination of the bank's ex-staff. The bank maintained all through the case that the Appellant's termination was lawful and not targeted. Also, the bank was able to prove that all entitlements of the Appellant was paid. Additionally, there is an appeal against garnishee order absolute in favour of Musa Daura (AIG, Zone 5, Benin City). Bank argued that no accounts existed in that name, only similar names. Court ordered disclosure and made order absolute.",
+		"ReliefsSought": "An order setting aside judgment of Lower Court and awarding damages for unlawful dismissal; ₦700,000 judgment debt.",
+		"DefenceCounterclaimText": "Bank disclosed similar accounts but maintained no account for judgment debtor; argued confidentiality breach.",
+		"StatusDetails": "Case is dormant. Motion for stay and appeal filed.",
+		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the appeal for lack of diligent prosecution. Monitor appeal progress.",
+		category: "Labour or Property Disputes"
+	},
+	{
 		"CaseID": 218,
-		"ReportSection": "Appeals",
-		"AppealNo": "CA/L/NONE (NICN/LA/477/2013)",
-		"OriginalSuitNo": "NICN/LA/477/2013",
-		"Parties": "Adebayo Bankole v. Ecobank Nigeria Limited",
-		"Appellant": "Adebayo Bankole",
-		"NatureOfAppeal": "Appeal against final judgment",
-		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Dormant",
-		"RiskAssessment": "Low",
-		"ExternalCounsel": "Punuka Attorneys & Solicitors",
-		"BackgroundFacts": "Appeal against garnishee order absolute in favour of Musa Daura (AIG, Zone 5, Benin City). Bank argued that no accounts existed in that name, only similar names. Court ordered disclosure and made order absolute.",
-		"ReliefsSought": "₦700,000 judgment debt.",
-		"DefenceCounterclaimText": "Bank disclosed similar accounts but maintained no account for judgment debtor; argued confidentiality breach.",
-		"StatusDetails": "Motion for stay and appeal filed.",
-		"RemarksRecommendation": "Monitor appeal progress."
-	},
-	{
-		"CaseID": 219,
-		"ReportSection": "Appeals",
-		"AppealNo": "CA/L/752/1566/18 (NICN/LA/477/2013)",
-		"OriginalSuitNo": "NICN/LA/477/2013",
-		"Parties": "Adebayo Bankole v. Ecobank Nigeria Limited",
-		"Appellant": "Adebayo Bankole",
-		"NatureOfAppeal": "Appeal against final judgment",
-		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Dormant",
-		"RiskAssessment": "Low",
-		"ExternalCounsel": "Punuka Attorneys & Solicitors",
-		"BackgroundFacts": "This is an Appeal against the judgment of the National Industrial Court sitting at Lagos which agreed with the bank on termination of the bank's of ex-staff. The bank maintained all through the case that the Appellant's termination was lawful and not targeted. Also, the bank was able to prove that all entitlements of the Appellant was paid.",
-		"ReliefsSought": "An order setting aside judgment of Lower Court and awarding damages for unlawful dismissal.",
-		"DefenceCounterclaimText": null,
-		"StatusDetails": "Case is dormant.",
-		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the Appeal for lack of diligent prosecution."
-	},
-	{
-		"CaseID": 220,
-		"ReportSection": "Appeals",
-		"AppealNo": "CA/L/NONE (NICN/LA/477/2013)",
-		"OriginalSuitNo": "NICN/LA/477/2013",
-		"Parties": "Adebayo Bankole v. Ecobank Nigeria Limited",
-		"Appellant": "Adebayo Bankole",
-		"NatureOfAppeal": "Appeal against final judgment",
-		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Dormant",
-		"RiskAssessment": "Low",
-		"ExternalCounsel": "Punuka Attorneys & Solicitors",
-		"BackgroundFacts": "Appeal against garnishee order absolute in favour of Musa Daura (AIG, Zone 5, Benin City). Bank argued that no accounts existed in that name, only similar names. Court ordered disclosure and made order absolute.",
-		"ReliefsSought": "₦700,000 judgment debt.",
-		"DefenceCounterclaimText": "Bank disclosed similar accounts but maintained no account for judgment debtor; argued confidentiality breach.",
-		"StatusDetails": "Motion for stay and Appeal filed.",
-		"RemarksRecommendation": "Monitor Appeal progress."
-	},
-	{
-		"CaseID": 221,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752/1566/18 (NICN/LA/477/2013)",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -589,25 +553,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the Appeal for lack of diligent prosecution."
 	},
 	{
-		"CaseID": 222,
-		"ReportSection": "Appeals",
-		"AppealNo": "CA/L/752/1566/18 (NICN/LA/477/2013)",
-		"OriginalSuitNo": "NICN/LA/477/2013",
-		"Parties": "Adebayo Bankole v. Ecobank Nigeria Limited",
-		"Appellant": "Adebayo Bankole",
-		"NatureOfAppeal": "Appeal against final judgment",
-		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Dormant",
-		"RiskAssessment": "Low",
-		"ExternalCounsel": "Punuka Attorneys & Solicitors",
-		"BackgroundFacts": "This is an Appeal against the judgment of the National Industrial Court sitting at Lagos which agreed with the bank on termination of the bank's of ex-staff. The bank maintained all through the case that the Appellant's termination was lawful and not targeted. Also, the bank was able to prove that all entitlements of the Appellant was paid.",
-		"ReliefsSought": "An order setting aside judgment of Lower Court and awarding damages for unlawful dismissal.",
-		"DefenceCounterclaimText": null,
-		"StatusDetails": "Case is dormant.",
-		"RemarksRecommendation": "Low risk. Due to the age of the case, Counsel is advised to take necessary steps to dismiss the Appeal for lack of diligent prosecution."
-	},
-	{
-		"CaseID": 223,
+		"CaseID": 219,
 		"ReportSection": "Appeals",
 		"AppealNo": "FHC/L/CS/5521/2008",
 		"OriginalSuitNo": "FHC/L/CS/5521/2008",
@@ -625,7 +571,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": null
 	},
 	{
-		"CaseID": 224,
+		"CaseID": 220,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/31/2019",
 		"OriginalSuitNo": "NICN/LA/360/2016",
@@ -644,7 +590,7 @@ export const appeals: Appeals = [
 		category: "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 225,
+		"CaseID": 221,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1239/17",
 		"OriginalSuitNo": "NICN/LA/91/2012",
@@ -663,7 +609,7 @@ export const appeals: Appeals = [
 		category: "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 226,
+		"CaseID": 222,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/386/19",
 		"OriginalSuitNo": "LD/1784GCM/2017",
@@ -682,7 +628,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 227,
+		"CaseID": 223,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/435/2019",
 		"OriginalSuitNo": "LD/3320CMW/77",
@@ -701,7 +647,7 @@ export const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 228,
+		"CaseID": 224,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/NONE",
 		"OriginalSuitNo": "LD/1335LM/2017",
@@ -716,10 +662,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The bank prayers for an order setting aside the judgment of the lower court and declaring that the mortgage in issue was valid.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The bank has filed its Appeal but there is no date fixed for hearing yet.",
-		"RemarksRecommendation": "High Risk-It is our recommendation that the Appeal be pursued earnestly due to the Lower Court’s judgment finding of forgery."
-		,category: "Pre-emptory actions against Debt Recovery"},
+		"RemarksRecommendation": "High Risk-It is our recommendation that the Appeal be pursued earnestly due to the Lower Court’s judgment finding of forgery.",
+		category: "Pre-emptory actions against Debt Recovery"
+	},
 	{
-		"CaseID": 229,
+		"CaseID": 225,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/1131MI/2019",
 		"OriginalSuitNo": "NICN/NOT STATED",
@@ -738,7 +685,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 230,
+		"CaseID": 226,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/226/2016",
 		"OriginalSuitNo": null,
@@ -753,11 +700,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "That Siloam Global Services Ltd be wound up under sections 409(1)(b) and 410(1)(b) of CAMA.",
 		"DefenceCounterclaimText": "This is an Appeal.",
 		"StatusDetails": "Appeal dismissed, lower court decision upheld.",
-		"RemarksRecommendation": "Low risk.", category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",
+		"RemarksRecommendation": "Low risk.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
 	},
 	{
-		"CaseID": 231,
+		"CaseID": 227,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1178/2016 CA.L.944/2017",
 		"OriginalSuitNo": "NICN/LA/477/2013",
@@ -776,7 +723,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 232,
+		"CaseID": 228,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/354/16",
 		"OriginalSuitNo": null,
@@ -791,10 +738,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": null,
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal pending.",
-		"RemarksRecommendation": null,category: "Pre-emptory actions against Debt Recovery"
+		"RemarksRecommendation": null,
+		category: "Pre-emptory actions against Debt Recovery"
 	},
 	{
-		"CaseID": 233,
+		"CaseID": 229,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/NONE",
 		"OriginalSuitNo": "LD/740/2011",
@@ -813,7 +761,7 @@ export const appeals: Appeals = [
 		category: "Labour or Property Disputes"
 	},
 	{
-		"CaseID": 234,
+		"CaseID": 230,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/911/2018",
 		"OriginalSuitNo": null,
@@ -832,7 +780,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 235,
+		"CaseID": 231,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/ADR/2081/2018",
@@ -851,7 +799,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 236,
+		"CaseID": 232,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/3108GCM/2019",
@@ -866,11 +814,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Leave to Appeal decision in LD/6046GCMW/2019.",
 		"DefenceCounterclaimText": "Not applicable as only motion for leave to Appeal filed.",
 		"StatusDetails": "No monetary claim against the Bank. Case file affected by pandemic and End SARS crisis.",
-		"RemarksRecommendation": "Low risk. Bank is a nominal party, should monitor proceedings.",category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",
+		"RemarksRecommendation": "Low risk. Bank is a nominal party, should monitor proceedings.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
 	},
 	{
-		"CaseID": 237,
+		"CaseID": 233,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/185MI/2020",
 		"OriginalSuitNo": "LD/1428CMW/15",
@@ -885,11 +833,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "An Order setting aside the judgment of the Lower court, and a declaration that the mortgage be declared null and void.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "We observed that the Appeal has been filed but the Appellants’ brief has not been filed and served.",
-		"RemarksRecommendation": "Medium-Counsel should file motion to dismiss the Appeal for failure to file brief."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "Medium-Counsel should file motion to dismiss the Appeal for failure to file brief.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 238,
+		"CaseID": 234,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "NICN/LA/441/2018",
@@ -904,11 +852,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Appellant seeks to set aside the judgment of the Lower Court, and a Declaration nullifying his dismissal; arrears of salaries; retraction to CBN; entitlements; ₦1M damages.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The Judgment of the Lower Court was delivered 12th March 2020 against Bank. Motion for leave to Appeal filed 1st July 2020 but not progressed.",
-		"RemarksRecommendation": "Low risk. It is advised that Counsel should pursue hearing of motion for leave to Appeal."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "Low risk. It is advised that Counsel should pursue hearing of motion for leave to Appeal.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 239,
+		"CaseID": 235,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1018/2017/1566/18",
 		"OriginalSuitNo": "LD/137/2011",
@@ -923,10 +871,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order setting aside the judgment of 10th February 2017.",
 		"DefenceCounterclaimText": "Respondents argued forgery allegations were baseless and unsubstantiated.",
 		"StatusDetails": "The Appeal has been filed, and all parties have filed their briefs and is awaiting hearing date.",
-		"RemarksRecommendation": "Low risk. Appeal has good prospects. We recommend that Counsel should push for hearing dates.",category: "Debt Recovery"
+		"RemarksRecommendation": "Low risk. Appeal has good prospects. We recommend that Counsel should push for hearing dates.",
+		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 240,
+		"CaseID": 236,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1475/2018",
 		"OriginalSuitNo": "FHC/L/CS/1494/17",
@@ -944,7 +893,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Low. The Bank has a good chance of successfully defending the appeal."
 	},
 	{
-		"CaseID": 241,
+		"CaseID": 237,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/22A/2018",
@@ -963,7 +912,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 242,
+		"CaseID": 238,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/8631MFHR/2019",
@@ -982,7 +931,7 @@ export const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 243,
+		"CaseID": 239,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1245/19",
 		"OriginalSuitNo": "LD/1425NICN/LA/477/2013",
@@ -997,11 +946,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Appellant seeks the reversal of the judgment and payment of damages to the tune of N280M with interest.",
 		"DefenceCounterclaimText": "Motion to strike out Appeal filed 14 May 2024 for want of diligent prosecution.",
 		"StatusDetails": "Appeal has been filed but no progress has been made. A motion to dismiss the Appeal has been filed by Counsel.",
-		"RemarksRecommendation": "Low risk- It is recommended that we pursue dismissal of the Appeal for want of diligent prosecution."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "Low risk- It is recommended that we pursue dismissal of the Appeal for want of diligent prosecution.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 244,
+		"CaseID": 240,
 		"ReportSection": "Appeals",
 		"AppealNo": "None",
 		"OriginalSuitNo": "LD/1026/2010",
@@ -1020,7 +969,7 @@ export const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 245,
+		"CaseID": 241,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1000M/2011",
 		"OriginalSuitNo": "LD/1425NICN/LA/477/2013",
@@ -1039,7 +988,7 @@ export const appeals: Appeals = [
 		category: "Debt Recovery"
 	},
 	{
-		"CaseID": 246,
+		"CaseID": 242,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/526/2016",
 		"OriginalSuitNo": null,
@@ -1058,7 +1007,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 247,
+		"CaseID": 243,
 		"ReportSection": "Appeals",
 		"AppealNo": "Not stated",
 		"OriginalSuitNo": null,
@@ -1076,7 +1025,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "-Low-Counsel should follow up for a hearing date. Appeal chances are low given Bank’s favorable judgment at the lower court."
 	},
 	{
-		"CaseID": 248,
+		"CaseID": 244,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/118/17",
 		"OriginalSuitNo": null,
@@ -1095,7 +1044,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 249,
+		"CaseID": 245,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/2018",
 		"OriginalSuitNo": null,
@@ -1113,7 +1062,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Low-Counsel should follow up for a hearing date. Appeal chances are low given Bank’s favorable judgment at the lower court or in the alternative file a motion for dismissal for want of diligent prosecution."
 	},
 	{
-		"CaseID": 250,
+		"CaseID": 246,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/CV/571/-",
 		"OriginalSuitNo": null,
@@ -1128,11 +1077,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "Order allowing the Appeal and setting aside the judgment delivered on 11 March 2020.",
 		"DefenceCounterclaimText": "Respondent filed cross-Appeal; briefs exchanged; awaiting hearing date.",
 		"StatusDetails": "Low-The Respondents filed cross-Appeal and briefs have been exchanged. The Appeal is currently Pending.",
-		"RemarksRecommendation": "Bank may consider settlement discussions while awaiting hearing date." ,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",
+		"RemarksRecommendation": "Bank may consider settlement discussions while awaiting hearing date.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
 	},
 	{
-		"CaseID": 251,
+		"CaseID": 247,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/118/17",
 		"OriginalSuitNo": null,
@@ -1150,7 +1099,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Matter concluded. No further action."
 	},
 	{
-		"CaseID": 252,
+		"CaseID": 248,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/1755/2011",
@@ -1165,11 +1114,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "To allow the Appeal and declarations on unused facility; refund of excess charges; damages for breach.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "We observed that that despite the fact that the Appeal has been filed, the Appellant’s brief is yet to be served.",
-		"RemarksRecommendation": "Low-The bank is advised to file an application for dismissal of the Appeal for lack of diligent prosecution."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "Low-The bank is advised to file an application for dismissal of the Appeal for lack of diligent prosecution.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 253,
+		"CaseID": 249,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/710M/2017",
 		"OriginalSuitNo": null,
@@ -1187,9 +1136,10 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Matter settled; awaiting formal adoption before court."
 	},
 	{
-		"CaseID": 254,
+		"CaseID": 250,
 		"ReportSection": "Appeals",
-		"AppealNo": "CA/L/563/2016", category: "Debt Recovery",
+		"AppealNo": "CA/L/563/2016",
+		category: "Debt Recovery",
 		"OriginalSuitNo": null,
 		"Parties": "Carl De Beer v. Sky Bank and Ors",
 		"Appellant": "Carl De Beer",
@@ -1205,10 +1155,11 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Low- The matter has been concluded."
 	},
 	{
-		"CaseID": 255,
+		"CaseID": 251,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1021/2016",
-		"OriginalSuitNo": null, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"OriginalSuitNo": null,
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"Parties": "Bayelsa State Capital Development v. Ecobank Nig. Ltd.",
 		"Appellant": "Bayelsa State Capital Development",
 		"NatureOfAppeal": "Appeal against final judgment",
@@ -1223,7 +1174,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Low-case has been concluded. However, Counsel should monitor any further steps. In case they appeal to Supreme Court."
 	},
 	{
-		"CaseID": 256,
+		"CaseID": 252,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/118/17",
 		"OriginalSuitNo": null,
@@ -1238,13 +1189,15 @@ export const appeals: Appeals = [
 		"ReliefsSought": "To set aside uncomplimentary remarks by Court of Appeal against Appellant’s counsel.",
 		"DefenceCounterclaimText": "Bank filed counter-affidavit; reliefs partly granted in 2015; remarks in judgment refused to be set aside.",
 		"StatusDetails": "Last hearing in 2020; no further date issued.",
-		"RemarksRecommendation": "Bank Counsel should apply for hearing date; no monetary exposure to Bank.",category: "Pre-emptory actions against Debt Recovery"
+		"RemarksRecommendation": "Bank Counsel should apply for hearing date; no monetary exposure to Bank.",
+		category: "Pre-emptory actions against Debt Recovery"
 	},
 	{
-		"CaseID": 257,
+		"CaseID": 253,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1385/2016",
-		"OriginalSuitNo": null, category: "Labour or Property Disputes",
+		"OriginalSuitNo": null,
+		category: "Labour or Property Disputes",
 		"Parties": "Oladunjoye V Ecobank Nig. Ltd",
 		"Appellant": "Oladunjoye",
 		"NatureOfAppeal": "Appeal against default judgment",
@@ -1259,7 +1212,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "-Low risk-Counsel should follow up to get a date and conclude matter."
 	},
 	{
-		"CaseID": 258,
+		"CaseID": 254,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1200/2018",
 		"OriginalSuitNo": null,
@@ -1274,14 +1227,15 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The bank sought to allow the Appeal and a grant of Damages of N171,220,000; interest; account unfreezing.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Appeal has been filed and Briefs exchanged. The bank awaits a hearing date.",
-		"RemarksRecommendation": "-Medium-Settlement is recommended. The defence is weak since there is no Court order supporting the actions taken by the bank."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "-Medium-Settlement is recommended. The defence is weak since there is no Court order supporting the actions taken by the bank.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 259,
+		"CaseID": 255,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/212/2020",
-		"OriginalSuitNo": null,category: "Debt Recovery",
+		"OriginalSuitNo": null,
+		category: "Debt Recovery",
 		"Parties": "Princely Estates Ltd. V. Ecobank Nig. Ltd",
 		"Appellant": "Princely Estates Ltd.",
 		"NatureOfAppeal": "Appeal against final judgment",
@@ -1296,14 +1250,15 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Low-Counsel should follow up on a hearing date. Appeal chances are low given Bank’s favourable judgment at the lower court."
 	},
 	{
-		"CaseID": 260,
+		"CaseID": 256,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/805MI/2019",
 		"OriginalSuitNo": null,
 		"Parties": "Kenneth Anadu v. Wafa Aggregate & Ors.",
 		"Appellant": "Kenneth Anadu",
 		"NatureOfAppeal": "Appeal against final judgment",
-		"Court": "Court of Appeal, Lagos",category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"Court": "Court of Appeal, Lagos",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"CaseStatus": "Pending",
 		"RiskAssessment": "Medium",
 		"ExternalCounsel": "F.O Akinrele",
@@ -1314,13 +1269,14 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Medium-Counsel should follow up on pending applications."
 	},
 	{
-		"CaseID": 261,
+		"CaseID": 257,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L//16",
 		"OriginalSuitNo": "FHC/L/CS/273/2013",
 		"Parties": "Central Bank of Nigeria V. Hotel De Island",
 		"Appellant": "Central Bank of Nigeria",
-		"NatureOfAppeal": "Appeal against final judgment",category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"NatureOfAppeal": "Appeal against final judgment",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"Court": "Court of Appeal, Lagos",
 		"CaseStatus": "Dormant",
 		"RiskAssessment": "Low",
@@ -1332,8 +1288,9 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "File motion to dismiss for lack of diligent prosecution."
 	},
 	{
-		"CaseID": 262,
-		"ReportSection": "Appeals", category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"CaseID": 258,
+		"ReportSection": "Appeals",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/525MI/2020",
 		"OriginalSuitNo": null,
 		"Parties": "Sikiru Jimoh Oruku V. Ecobank Nig. Ltd & 3 Ors.",
@@ -1350,8 +1307,9 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Await new hearing date for pending applications."
 	},
 	{
-		"CaseID": 263,
-		"ReportSection": "Appeals", category: "Debt Recovery",
+		"CaseID": 259,
+		"ReportSection": "Appeals",
+		category: "Debt Recovery",
 		"AppealNo": "none",
 		"OriginalSuitNo": "ID/54/2011",
 		"Parties": "Ecobank Nigeria Ltd. V. Heritage banking Co. Ltd.",
@@ -1368,7 +1326,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Appellant should urgently file a motion to regularise the late Brief of Argument and follow up at the Court of Appeal registry to obtain a date for hearing of the Appeal. Failure to cure the procedural defect may render the Appeal incompetent."
 	},
 	{
-		"CaseID": 264,
+		"CaseID": 260,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/2625CMW/2016",
@@ -1377,7 +1335,8 @@ export const appeals: Appeals = [
 		"NatureOfAppeal": "Appeal against final judgment",
 		"Court": "Court of Appeal, Lagos (Hon. Justice Jose) State High Court",
 		"CaseStatus": "Pending",
-		"RiskAssessment": "Medium", category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"RiskAssessment": "Medium",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ExternalCounsel": "Punuka",
 		"BackgroundFacts": "This Appeal arises from a dispute over a bank guarantee issued by Ecobank on behalf of Stanqueen Investment Ltd in favour of Emerging Markets Telecommunications Ltd (9Mobile). The claimant argued that it had fully paid the facility covered by the guarantee, even in excess of ₦80,000,000, and that the 1st defendant had become indebted to it in sums exceeding ₦153,000,000, arising from refunds and penalties. It therefore sought to restrain the Bank from honouring the guarantee in favour of the 1st defendant.",
 		"ReliefsSought": "The claimant sought declaratory reliefs that it was not indebted to the 1st defendant, that the Bank was discharged from obligations under the guarantee, and that the 1st defendant was in fact indebted to it in excess of ₦153,000,000. In addition, it asked for refund of sums deducted as penalties and EPIN losses, an order for the release of its property at Magodo, an injunction restraining the Bank from paying under the guarantee, and the appointment of an audit firm to reconcile accounts relating to incentives, commissions, and refunds allegedly due.",
@@ -1386,8 +1345,9 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Appeal should be closely monitored given the subsisting judgment which may adversely affect the Bank’s interests. It is also important to investigate the long gap between the filing of the notice of Appeal and the current position, as this could affect the effectiveness of the appellate process."
 	},
 	{
-		"CaseID": 265,
-		"ReportSection": "Appeals", category: "Debt Recovery",
+		"CaseID": 261,
+		"ReportSection": "Appeals",
+		category: "Debt Recovery",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "FHC/L/CS/1115/2006",
 		"Parties": "Broad Communications Limited & Anor v. Airtel Networks limited & 9 Ors",
@@ -1404,14 +1364,15 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "To diligently prosecute the appeal at the Court of appeal."
 	},
 	{
-		"CaseID": 266,
+		"CaseID": 262,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/77M1/2021",
 		"OriginalSuitNo": "FHC/L/CS/763/2017",
 		"Parties": "Ecobank Nigeria Limited V. Amcon & Mr. Chukwuma Megafu (AKA Chuks Megafu)",
 		"Appellant": "Ecobank",
 		"NatureOfAppeal": "Appeal against final judgment",
-		"Court": "Court of Appeal, Lagos", category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"Court": "Court of Appeal, Lagos",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"CaseStatus": "Active",
 		"RiskAssessment": "Medium",
 		"ExternalCounsel": "Wale Taiwo & Co.",
@@ -1422,12 +1383,13 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The bank should earnestly pursue a date in the case. Where possible, the bank and AMCON could explore amicable settlement."
 	},
 	{
-		"CaseID": 267,
+		"CaseID": 263,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CCV/224/2020",
 		"OriginalSuitNo": "LD/237/2010",
 		"Parties": "Ecobank Nigeria Ltd v. Rubicon Services Ltd",
-		"Appellant": "Ecobank", category:  "Labour or Property Disputes",
+		"Appellant": "Ecobank",
+		category: "Labour or Property Disputes",
 		"NatureOfAppeal": "Appeal against ruling",
 		"Court": "Court of Appeal, Lagos",
 		"CaseStatus": "Pending",
@@ -1440,7 +1402,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "To diligently prosecute the appeal. To follow up with the Court of Appeal and obtain a hearing date."
 	},
 	{
-		"CaseID": 268,
+		"CaseID": 264,
 		"ReportSection": "Appeals",
 		"AppealNo": "I/2051GCM/2017",
 		"OriginalSuitNo": null,
@@ -1448,7 +1410,8 @@ export const appeals: Appeals = [
 		"Appellant": "Directors of Central Packages",
 		"NatureOfAppeal": "Appeal against ruling",
 		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Dormant", category:  "Labour or Property Disputes",
+		"CaseStatus": "Dormant",
+		category: "Labour or Property Disputes",
 		"RiskAssessment": "Low",
 		"ExternalCounsel": "Punuka Attorneys",
 		"BackgroundFacts": "Ecobank granted a loan facility to Central Packages of Nigeria Limited, which was secured by a deed of legal mortgage over the company’s property. Upon default, the Bank appointed a Receiver/Manager and sold the mortgaged property to Rado Investment Limited. Rado Investment Limited instituted an action to recover possession. Judgment was entered in its favour. Subsequently, counsel for the Directors of Central Packages filed an application to be joined and to set aside the judgment, which the trial court dismissed, leading to this Appeal.",
@@ -1458,7 +1421,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Follow up with the Court of Appeal to secure a hearing date for the application to dismiss the Appeal."
 	},
 	{
-		"CaseID": 269,
+		"CaseID": 265,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/352M/2021",
 		"OriginalSuitNo": null,
@@ -1466,7 +1429,8 @@ export const appeals: Appeals = [
 		"Appellant": "Mr. Abuchi Valentine Eze",
 		"NatureOfAppeal": "Appeal against final judgment",
 		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Pending",		category:  "Labour or Property Disputes",
+		"CaseStatus": "Pending",
+		category: "Labour or Property Disputes",
 		"RiskAssessment": "Low",
 		"ExternalCounsel": "Punuka Attorneys",
 		"BackgroundFacts": "This Appeal arises from a judgment delivered in favour of Ecobank at the lower court. The Appellant had sought an order directing the Bank to release funds allegedly standing to his credit. Ecobank challenged the claim on the basis that the Appellant failed to show any link with the account or provide requisite identification. The trial court upheld the Bank’s position, holding that the action was statute-barred, and dismissed the suit. Dissatisfied, the Appellant filed the present Appeal.",
@@ -1476,7 +1440,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "No recommended action at this time."
 	},
 	{
-		"CaseID": 270,
+		"CaseID": 266,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/PRE/ROA/CV/814M1/2021",
 		"OriginalSuitNo": "NICN/LA/143/2018",
@@ -1484,7 +1448,8 @@ export const appeals: Appeals = [
 		"Appellant": "Abisola Awele Okoakih",
 		"NatureOfAppeal": "Appeal against final judgment",
 		"Court": "Court of Appeal, Lagos",
-		"CaseStatus": "Pending",category: "Debt Recovery",
+		"CaseStatus": "Pending",
+		category: "Debt Recovery",
 		"RiskAssessment": "Low",
 		"ExternalCounsel": "F.O. Akinrele & Co.",
 		"BackgroundFacts": "This matter is an Appeal to the Court of Appeal against the judgment of the National Industrial Court delivered on 19 May 2023 in favour of Ecobank. The NICN affirmed the indebtedness of the Appellant, a former staff of the Bank, to the tune of ₦126.5 million plus interest, arising from loan facilities granted during the course of employment. Dissatisfied with this decision, the ex-staff has Appealed.",
@@ -1494,7 +1459,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank’s counsel should follow up on securing a date for the hearing of the Appeal."
 	},
 	{
-		"CaseID": 271,
+		"CaseID": 267,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/741M/2018",
 		"OriginalSuitNo": null,
@@ -1508,11 +1473,12 @@ export const appeals: Appeals = [
 		"BackgroundFacts": "This is an Appeal against a judgment in the Bank's favour. The claimant at the lower court had sued the Bank for declaration of title over a property at Ifako Ijaiye, Lagos, a property of the Bank. The lower court found in the Bank's favour and dismissed the suit in 2017, hence the instant Appeal.",
 		"ReliefsSought": "An Order dismissing the decision of the lower court",
 		"DefenceCounterclaimText": null,
-		"StatusDetails": "pending",category: "Debt Recovery",
+		"StatusDetails": "pending",
+		category: "Debt Recovery",
 		"RemarksRecommendation": "The Bank’s counsel to follow up with the registry of the Court for a date to hear the appeal."
 	},
 	{
-		"CaseID": 272,
+		"CaseID": 268,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "NICN/LA/501/2015",
@@ -1527,11 +1493,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "An Order dismissing the decision of the lower court and the award of $250,000 USD.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Pending",
-		"RemarksRecommendation": "To diligently prosecute the appeal.", 
+		"RemarksRecommendation": "To diligently prosecute the appeal.",
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 273,
+		"CaseID": 269,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1085/2022",
 		"OriginalSuitNo": "FHC/L/CS/1326/2017",
@@ -1550,7 +1516,7 @@ export const appeals: Appeals = [
 		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes"
 	},
 	{
-		"CaseID": 274,
+		"CaseID": 270,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1085/2022",
 		"OriginalSuitNo": "FHC/L/CS/1326/2017",
@@ -1565,11 +1531,12 @@ export const appeals: Appeals = [
 		"ReliefsSought": "USD 45,000,000 and NGN 100,000,000.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Adjourned sine die pending the hearing and determination of the appeal.",
-		"RemarksRecommendation": "The matter is well handled. No recommended action at this time beyond closely monitoring the progress of the Appeal."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "The matter is well handled. No recommended action at this time beyond closely monitoring the progress of the Appeal.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 275, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"CaseID": 271,
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "ID/5268GCMW/2018",
@@ -1587,7 +1554,8 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The matter carries low risk exposure. The Bank’s reliance on compliance with CBN directives gives it a strong defence, but the Appeal should continue to be closely monitored."
 	},
 	{
-		"CaseID": 276, category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"CaseID": 272,
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "FHC/L/CS/864/2020",
@@ -1605,7 +1573,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The bank has a good chance of successfully defending the appeal."
 	},
 	{
-		"CaseID": 277,
+		"CaseID": 273,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "FHC/L/CS/949/2019",
@@ -1623,7 +1591,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank’s risk exposure is low. Considering the cost of prosecuting the appeal, we advise that the Bank pay the judgement sum and withdraw its appeal."
 	},
 	{
-		"CaseID": 278,
+		"CaseID": 274,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/1029/08",
@@ -1641,7 +1609,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The case carries a low level of risk. It is recommended that the Bank follow up actively to secure an early hearing of its dismissal motion."
 	},
 	{
-		"CaseID": 279,
+		"CaseID": 275,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/976/2019",
 		"OriginalSuitNo": null,
@@ -1659,7 +1627,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Bank enjoys a favourable judgment. Diligent follow-up is necessary at the Court of Appeal to preserve the Bank’s position."
 	},
 	{
-		"CaseID": 280,
+		"CaseID": 276,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/855/2018",
 		"OriginalSuitNo": "IST/LA/OA/02/18",
@@ -1677,7 +1645,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Risk is low. The Bank secured a favourable ruling. It is recommended to monitor proceedings at the appellate court."
 	},
 	{
-		"CaseID": 281,
+		"CaseID": 277,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "FHC/L/342C/2011",
@@ -1695,7 +1663,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Active follow-up is recommended to ensure that the Bank’s instructions to Appeal are timely and properly pursued."
 	},
 	{
-		"CaseID": 282,
+		"CaseID": 278,
 		"ReportSection": "Appeals",
 		"AppealNo": "NONE",
 		"OriginalSuitNo": "LD/3173CMW/2017",
@@ -1713,7 +1681,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "High Risk-The Bank’s case is significantly weakened by damaging admissions from its own witnesses. The Claimants’ position remains substantially stronger on Appeal."
 	},
 	{
-		"CaseID": 283,
+		"CaseID": 279,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": null,
@@ -1731,7 +1699,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": null
 	},
 	{
-		"CaseID": 284,
+		"CaseID": 280,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "FHC/L/CS/2197/19",
@@ -1749,7 +1717,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Ecobank is only a nominal party. It is recommended that the Bank closely monitor the Appeal to ensure its interests remain protected."
 	},
 	{
-		"CaseID": 285,
+		"CaseID": 281,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/2020",
 		"OriginalSuitNo": "LD/2793/CMW/2017",
@@ -1767,7 +1735,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Appeal appears frivolous. Counsel should monitor the appellate proceedings, but the risk exposure remains minimal."
 	},
 	{
-		"CaseID": 286,
+		"CaseID": 282,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/707/2021",
 		"OriginalSuitNo": "NICN/LA/655/2012",
@@ -1785,7 +1753,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Appeal appears frivolous. Counsel should push for an early hearing date and seek punitive costs against the Appellant."
 	},
 	{
-		"CaseID": 287,
+		"CaseID": 283,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/CV/586/2022",
 		"OriginalSuitNo": "FHC/L/CS/2122/2019",
@@ -1803,7 +1771,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Ecobank has lost at both lower courts. The Bank should closely monitor the proceedings and prepare for possible adverse outcomes."
 	},
 	{
-		"CaseID": 288,
+		"CaseID": 284,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/129/2019",
 		"OriginalSuitNo": null,
@@ -1821,7 +1789,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Judgment secured. Monitoring is only required in case of a further Appeal by the Respondent."
 	},
 	{
-		"CaseID": 289,
+		"CaseID": 285,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/354/2016",
 		"OriginalSuitNo": "FHC/L/CS/1571/2015",
@@ -1839,7 +1807,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The Counsel is to follow up with the registry of the Court to ensure a date is fixed for the appeal."
 	},
 	{
-		"CaseID": 290,
+		"CaseID": 286,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1245/19",
 		"OriginalSuitNo": "LD/1425/2009",
@@ -1857,7 +1825,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal appears to have been abandoned. It is recommended that Ecobank pursue the pending application to strike out the appeal."
 	},
 	{
-		"CaseID": 291,
+		"CaseID": 287,
 		"ReportSection": "Appeals",
 		"AppealNo": "CAC/LAG/PRE/ROA/CV/895MI/2021",
 		"OriginalSuitNo": "LD/945CMW/15",
@@ -1875,7 +1843,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "There is a need to urgently ascertain the progress of the appeal and expedite the appellate process to mitigate exposure."
 	},
 	{
-		"CaseID": 292,
+		"CaseID": 288,
 		"ReportSection": "Appeals",
 		"AppealNo": "FHC/L/CS/787/2022",
 		"OriginalSuitNo": "FHC/L/CS/995/2006",
@@ -1893,7 +1861,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should proactively pursue the assignment of a hearing date to ensure timely resolution, particularly as the appeal appears unmeritorious."
 	},
 	{
-		"CaseID": 293,
+		"CaseID": 289,
 		"ReportSection": "Appeals",
 		"AppealNo": "FHC/L/CS/854/2019",
 		"OriginalSuitNo": null,
@@ -1911,7 +1879,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Proactive steps should be taken to ensure a hearing date is promptly fixed. The appeal should emphasize the Plaintiff’s admissions under cross-examination and the provisions of the Joint Memorandum of Understanding."
 	},
 	{
-		"CaseID": 294,
+		"CaseID": 290,
 		"ReportSection": "Appeals",
 		"AppealNo": "LD/6114/2014",
 		"OriginalSuitNo": null,
@@ -1926,11 +1894,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "$151,650.00",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The appeal is pending. Parties have exchanged briefs of argument, but no hearing date has been fixed.",
-		"RemarksRecommendation": "The Bank should continue to closely monitor the proceedings. In parallel, maintain open communication with the Respondent toward an amicable resolution."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "The Bank should continue to closely monitor the proceedings. In parallel, maintain open communication with the Respondent toward an amicable resolution.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 295,
+		"CaseID": 291,
 		"ReportSection": "Appeals",
 		"AppealNo": "LD/599/2011",
 		"OriginalSuitNo": null,
@@ -1948,7 +1916,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The identity of the law firm handling this matter is not provided. Efforts are ongoing to confirm same as well as the status of the appeal."
 	},
 	{
-		"CaseID": 296,
+		"CaseID": 292,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/438/2025",
 		"OriginalSuitNo": "LD/ADR/2419/2019",
@@ -1966,7 +1934,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should promptly file and serve the Appellant’s Brief of Argument to ensure the appeal progresses without further delay."
 	},
 	{
-		"CaseID": 297,
+		"CaseID": 293,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/1363M/2017",
 		"OriginalSuitNo": null,
@@ -1984,7 +1952,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal should be closely monitored. Given the prolonged inactivity, the bank should file a motion to dismiss the appeal."
 	},
 	{
-		"CaseID": 298,
+		"CaseID": 294,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/2259CMW/2016",
@@ -1999,11 +1967,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The appeal challenges the trial court’s ruling affirming jurisdiction.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "Records have been transmitted, but the appeal remains pending with no record of hearing notices or filing of briefs.",
-		"RemarksRecommendation": "It is recommended that the Bank applies to dismiss the appeal for want of diligent prosecution."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "It is recommended that the Bank applies to dismiss the appeal for want of diligent prosecution.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 299,
+		"CaseID": 295,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/4734LMW/2017",
@@ -2012,7 +1980,8 @@ export const appeals: Appeals = [
 		"NatureOfAppeal": "Interlocutory Appeal",
 		"Court": "Court of Appeal, Lagos",
 		"CaseStatus": "Dormant",
-		"RiskAssessment": "Low", category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
+		"RiskAssessment": "Low",
+		category: "Contractual Disputes, Banker/Customer Relationship or Intellectual Property Disputes",
 		"ExternalCounsel": "Punuka Attorneys",
 		"BackgroundFacts": "This appeal arose from the dismissal of the Bank’s Preliminary Objection contesting the jurisdiction of the High Court. The trial Court also awarded costs against Ecobank.",
 		"ReliefsSought": "The appeal challenges the dismissal of the Bank’s preliminary objection + award of cost.",
@@ -2021,7 +1990,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "It is recommended that the Bank’s counsel file the Brief of Argument and apply for a Hearing Notice to ensure the appeal progresses."
 	},
 	{
-		"CaseID": 300,
+		"CaseID": 296,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/CV/...",
 		"OriginalSuitNo": "CA/L/132/2019",
@@ -2036,11 +2005,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The appeal challenges the decision of the Court of Appeal which dismissed the judgment of the trial court and granted the reliefs of the Claimant.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The appeal is pending before the Supreme Court. Progress has been delayed due to slow compilation of the record of appeal.",
-		"RemarksRecommendation": "It is recommended that the Bank’s counsel prioritize filing the Amended Notice of Appeal and Appellant’s Brief. Alternatively, considering the legal fees, the Bank could comply with the judgement of the Court of Appeal, as the sum is minimal."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",	},
+		"RemarksRecommendation": "It is recommended that the Bank’s counsel prioritize filing the Amended Notice of Appeal and Appellant’s Brief. Alternatively, considering the legal fees, the Bank could comply with the judgement of the Court of Appeal, as the sum is minimal.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 301,
+		"CaseID": 297,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/...",
 		"OriginalSuitNo": "CA/L/630/2018",
@@ -2055,11 +2024,12 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The appeal challenges the decision of the Court of Appeal which dismissed AMCON’s appeal for lacking merit.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "The appeal is pending before the Supreme Court. There is no record of further steps taken to prosecute the appeal.",
-		"RemarksRecommendation": "It is recommended that counsel continue to monitor the progress of the appeal closely."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "It is recommended that counsel continue to monitor the progress of the appeal closely.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 302, category: "Labour or Property Disputes",
+		"CaseID": 298,
+		category: "Labour or Property Disputes",
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "NICN/LA/407/2016",
@@ -2077,7 +2047,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal has remained inactive since 2022 and should be closely monitored. Ecobank’s defence remains strong."
 	},
 	{
-		"CaseID": 303,
+		"CaseID": 299,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "LD/9544MFHR/2020",
@@ -2092,11 +2062,11 @@ export const appeals: Appeals = [
 		"ReliefsSought": "The Appellant is understood to be seeking an order to set aside the judgment and enter judgment in his favour for violation of his fundamental rights.",
 		"DefenceCounterclaimText": null,
 		"StatusDetails": "There is no record that an appeal has been filed. The law firm has not received any instruction to handle an appeal.",
-		"RemarksRecommendation": "Ecobank should confirm whether an appeal has been filed. Pending clarification, the case may be treated as concluded."
-		,category:
-		"Fundamental Right Actions, Defamation, Action by/against Regulators",},
+		"RemarksRecommendation": "Ecobank should confirm whether an appeal has been filed. Pending clarification, the case may be treated as concluded.",
+		category: "Fundamental Right Actions, Defamation, Action by/against Regulators"
+	},
 	{
-		"CaseID": 304,
+		"CaseID": 300,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/356/2024",
 		"OriginalSuitNo": "FHC/L/CS/352/2023",
@@ -2114,7 +2084,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should continue to monitor the appeal closely and take proactive steps to secure an early hearing date."
 	},
 	{
-		"CaseID": 305,
+		"CaseID": 301,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/1143/2020",
 		"OriginalSuitNo": "LD/2255/2011",
@@ -2132,7 +2102,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Ecobank is only a nominal party. Counsel should maintain diligent monitoring to ensure the interlocutory appeal is resolved promptly."
 	},
 	{
-		"CaseID": 306,
+		"CaseID": 302,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/136M/2011",
 		"OriginalSuitNo": null,
@@ -2150,7 +2120,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal appears comatose. It is recommended that counsel continue to monitor the proceedings."
 	},
 	{
-		"CaseID": 307,
+		"CaseID": 303,
 		"ReportSection": "Appeals",
 		"AppealNo": null,
 		"OriginalSuitNo": "NICN/CA/366/2016",
@@ -2168,7 +2138,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "The appeal should be closely monitored for service of the Appellant’s Brief to enable timely filing of the Respondent’s Brief."
 	},
 	{
-		"CaseID": 308,
+		"CaseID": 304,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/L/752M/2014",
 		"OriginalSuitNo": null,
@@ -2186,7 +2156,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should take prompt steps to revive the appeal by securing a hearing date."
 	},
 	{
-		"CaseID": 309,
+		"CaseID": 305,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/345M /2011",
 		"OriginalSuitNo": "LD/32/2009",
@@ -2204,7 +2174,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should maintain close monitoring of the appeal. The appeal poses minimal substantive risk to Ecobank."
 	},
 	{
-		"CaseID": 310,
+		"CaseID": 306,
 		"ReportSection": "Appeals",
 		"AppealNo": "CA/LAG/CV/742/2024",
 		"OriginalSuitNo": "NICN/LA/13M/2024",
@@ -2222,7 +2192,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should urgently file its brief of argument and apply for a hearing of the appeal."
 	},
 	{
-		"CaseID": 311,
+		"CaseID": 307,
 		"ReportSection": "Appeals",
 		"AppealNo": "SC/42/2018",
 		"OriginalSuitNo": "CA/IB/M485/2017",
@@ -2240,7 +2210,7 @@ export const appeals: Appeals = [
 		"RemarksRecommendation": "Counsel should maintain close monitoring and proactively follow up for a hearing date. An amicable resolution may be considered."
 	},
 	{
-		"CaseID": 312,
+		"CaseID": 308,
 		"ReportSection": "Appeals",
 		"AppealNo": "NICN/LA/477/2013",
 		"OriginalSuitNo": null,
@@ -2257,5 +2227,77 @@ export const appeals: Appeals = [
 		"StatusDetails": "Motion for stay and appeal filed.",
 		"RemarksRecommendation": "Monitor appeal progress.",
 		category: "Labour or Property Disputes"
+	},
+	{
+		"CaseID": 309,
+		"ReportSection": "Appeals",
+		"AppealNo": "CA/L/752M/2014",
+		"OriginalSuitNo": null,
+		"Parties": "Ecobank Nigeria Limited v. Victor Okechukwu Ohasiri & Ors",
+		"Appellant": "Ecobank",
+		"NatureOfAppeal": "Interlocutory Appeal",
+		"Court": "Court of Appeal",
+		"CaseStatus": "Dormant",
+		"RiskAssessment": "Medium",
+		"ExternalCounsel": "G. Elias",
+		"BackgroundFacts": "This appeal stems from Ecobank’s challenge to a ruling dismissing its preliminary objection. The Bank filed a Motion for Extension of Time to Appeal. The appeal has been dormant since 2021 while the lower court proceedings have progressed to judgment.",
+		"ReliefsSought": "Ecobank seeks an order granting leave to appeal out of time.",
+		"DefenceCounterclaimText": null,
+		"StatusDetails": "The Bank’s Motion for Extension of Time to Appeal remains pending, with no hearing date fixed since 2021.",
+		"RemarksRecommendation": "Counsel should take prompt steps to revive the appeal by securing a hearing date."
+	},
+	{
+		"CaseID": 310,
+		"ReportSection": "Appeals",
+		"AppealNo": "CA/345M /2011",
+		"OriginalSuitNo": "LD/32/2009",
+		"Parties": "Olawale Momolesh Property Ltd. v. Festus Ikhile & Ecobank Nigeria Limited",
+		"Appellant": "Olawale Momolesh Property Ltd.",
+		"NatureOfAppeal": "Interlocutory Appeal",
+		"Court": "Court of Appeal",
+		"CaseStatus": "Dormant",
+		"RiskAssessment": "Low",
+		"ExternalCounsel": "G. Elias",
+		"BackgroundFacts": "This appeal arises from a dispute over a lease facility. The trial court struck out the Claimant’s suit but allowed Ecobank’s counterclaim. The Claimant appealed a conditional ruling to relist the matter.",
+		"ReliefsSought": "The Appellant seeks to set aside the conditional ruling and have the matter reinstated unconditionally.",
+		"DefenceCounterclaimText": null,
+		"StatusDetails": "The appeal is pending. There are no indications that briefs have been filed or a hearing date fixed.",
+		"RemarksRecommendation": "Counsel should maintain close monitoring of the appeal. The appeal poses minimal substantive risk to Ecobank."
+	},
+	{
+		"CaseID": 311,
+		"ReportSection": "Appeals",
+		"AppealNo": "CA/LAG/CV/742/2024",
+		"OriginalSuitNo": "NICN/LA/13M/2024",
+		"Parties": "Ecobank Nigeria Plc v. Babajide Bayode",
+		"Appellant": "Ecobank",
+		"NatureOfAppeal": "Interlocutory Appeal",
+		"Court": "Court of Appeal",
+		"CaseStatus": "Pending",
+		"RiskAssessment": "High",
+		"ExternalCounsel": "F.O. Akinrele & Co",
+		"BackgroundFacts": "This interlocutory appeal arises from a ruling granting a garnishee order nisi against Ecobank and directing the deposit of the judgment sum, despite the record of appeal having been transmitted.",
+		"ReliefsSought": "The Bank seeks to set aside the ruling on the grounds that the lower court acted without jurisdiction.",
+		"DefenceCounterclaimText": null,
+		"StatusDetails": "The substantive appeal has been filed, and the record of appeal transmitted. No hearing date has yet been fixed.",
+		"RemarksRecommendation": "Counsel should urgently file its brief of argument and apply for a hearing of the appeal."
+	},
+	{
+		"CaseID": 312,
+		"ReportSection": "Appeals",
+		"AppealNo": "SC/42/2018",
+		"OriginalSuitNo": "CA/IB/M485/2017",
+		"Parties": "Ecobank Nigeria Limited v. U-MEC Nigeria Limited",
+		"Appellant": "Ecobank",
+		"NatureOfAppeal": "Further appeal to the Supreme Court",
+		"Court": "Supreme Court of Nigeria",
+		"CaseStatus": "Dormant",
+		"RiskAssessment": "Medium",
+		"ExternalCounsel": "F.O. Akinrele & Co.; Dr. Abayomi Olanipekun & Co.",
+		"BackgroundFacts": "This appeal arose from garnishee proceedings where the trial court erroneously treated a debit balance as a credit balance and made a garnishee order absolute against the Bank. The Court of Appeal dismissed the Bank’s appeal. Ecobank has since appealed to the Supreme Court.",
+		"ReliefsSought": "Ecobank seeks an order setting aside the decision of the Court of Appeal and discharging the garnishee order absolute.",
+		"DefenceCounterclaimText": null,
+		"StatusDetails": "The appeal is pending. The Respondent has filed an application to dismiss the appeal, while Ecobank has filed a counter-affidavit. No date has been fixed for hearing.",
+		"RemarksRecommendation": "Counsel should maintain close monitoring and proactively follow up for a hearing date. An amicable resolution may be considered."
 	}
 ]

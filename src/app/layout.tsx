@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Ecobank Legal Dashboard",
   description: "Legal case management system for Ecobank",
+  icons: {
+    icon: "/client-logo/android-chrome-192x192.png",
+  },
 };
 
 export default function RootLayout({
