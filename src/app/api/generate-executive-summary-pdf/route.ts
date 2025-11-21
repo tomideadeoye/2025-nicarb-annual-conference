@@ -1,30 +1,77 @@
 import { NextResponse } from 'next/server';
+import puppeteer from 'puppeteer';
+import { PDFDocument } from 'pdf-lib';
 import fs from 'fs';
 import path from 'path';
 
 export async function GET() {
-  console.log('[Executive Summary API] Serving pre-generated executive summary PDF');
+  console.log('[Executive Summary API] Generating executive summary PDF dynamically with cover page');
 
+  let browser;
+  
   try {
-    // Path to the pre-generated PDF file
-    const pdfPath = path.join(process.cwd(), 'public', 'downloads', 'Executive-Summary-Ecobank (4).pdf');
-
-    // Check if file exists
-    if (!fs.existsSync(pdfPath)) {
-      console.error('[Executive Summary API] PDF file not found:', pdfPath);
-      return NextResponse.json({
-        success: false,
-        error: 'PDF file not found'
-      }, { status: 404 });
+    // Generate HTML content for the executive summary
+    const htmlContent = generateExecutiveSummaryHTML();
+    
+    // Launch browser for PDF generation
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ['--no-sandbox', '--disable-setuid-sandbox']
+    });
+    
+    const page = await browser.newPage();
+    
+    // Set the HTML content
+    await page.setContent(htmlContent, { timeout: 60000 });
+    
+    // Generate PDF
+    console.log('[Executive Summary API] Generating PDF from HTML content');
+    const contentPdfBuffer = await page.pdf({
+      format: 'A4',
+      printBackground: true,
+      margin: {
+        top: '20px',
+        right: '20px',
+        bottom: '20px',
+        left: '20px'
+      },
+      timeout: 60000
+    });
+    
+    console.log('[Executive Summary API] Executive summary content PDF generated successfully, size:', contentPdfBuffer.length, 'bytes');
+    
+    // Load the cover page PDF
+    const coverPagePath = path.join(process.cwd(), 'public', 'ecobank_executive_summary_cover_puppeteer.pdf');
+    if (!fs.existsSync(coverPagePath)) {
+      console.error('[Executive Summary API] Cover page PDF not found:', coverPagePath);
+      throw new Error('Cover page PDF not found');
     }
-
-    // Read the PDF file
-    const pdfBuffer = fs.readFileSync(pdfPath);
-
-    console.log('[Executive Summary API] Successfully serving PDF, size:', pdfBuffer.length, 'bytes');
-
-    // Return the PDF as a response
-    return new NextResponse(pdfBuffer, {
+    
+    const coverPdfBuffer = fs.readFileSync(coverPagePath);
+    console.log('[Executive Summary API] Cover page PDF loaded, size:', coverPdfBuffer.length, 'bytes');
+    
+    // Merge the PDFs
+    const coverPdf = await PDFDocument.load(coverPdfBuffer);
+    const contentPdf = await PDFDocument.load(contentPdfBuffer);
+    
+    // Create a new PDF document
+    const mergedPdf = await PDFDocument.create();
+    
+    // Copy pages from cover PDF
+    const coverPages = await mergedPdf.copyPages(coverPdf, coverPdf.getPageIndices());
+    coverPages.forEach(page => mergedPdf.addPage(page));
+    
+    // Copy pages from content PDF
+    const contentPages = await mergedPdf.copyPages(contentPdf, contentPdf.getPageIndices());
+    contentPages.forEach(page => mergedPdf.addPage(page));
+    
+    // Save the merged PDF
+    const mergedPdfBuffer = await mergedPdf.save();
+    
+    console.log('[Executive Summary API] Merged PDF created successfully, size:', mergedPdfBuffer.length, 'bytes');
+    
+    // Return the merged PDF as a response
+    return new NextResponse(mergedPdfBuffer, {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': 'attachment; filename="Executive-Summary-Ecobank.pdf"'
@@ -32,11 +79,16 @@ export async function GET() {
     });
 
   } catch (error) {
-    console.error('[Executive Summary API] Error serving executive summary PDF:', error);
+    console.error('[Executive Summary API] Error generating executive summary PDF:', error);
     return NextResponse.json({
       success: false,
-      error: 'Failed to serve PDF: ' + (error as Error).message
+      error: 'Failed to generate PDF: ' + (error as Error).message
     }, { status: 500 });
+  } finally {
+    // Close browser if it was opened
+    if (browser) {
+      await browser.close();
+    }
   }
 }
 
@@ -51,15 +103,16 @@ function generateExecutiveSummaryHTML(): string {
       <style>
         body {
           font-family: Arial, Helvetica, sans-serif;
-          line-height: 1.4;
+          line-height: 1.2;
           color: #111827;
           background-color: #ffffff;
           margin: 0;
-          padding: 20px;
+          padding: 15px;
+          font-size: 0.7rem;
         }
         @page {
           size: A4;
-          margin: 20px;
+          margin: 15px;
         }
         .prose {
           max-width: none;
@@ -67,20 +120,23 @@ function generateExecutiveSummaryHTML(): string {
         .text-center {
           text-align: center;
         }
+        .text-justify {
+          text-align: justify;
+        }
         .text-2xl {
-          font-size: 1.5rem;
+          font-size: 1.05rem;
         }
         .text-xl {
-          font-size: 1.25rem;
-        }
-        .text-lg {
-          font-size: 1.125rem;
-        }
-        .text-md {
           font-size: 0.875rem;
         }
+        .text-lg {
+          font-size: 0.7875rem;
+        }
+        .text-md {
+          font-size: 0.6125rem;
+        }
         .text-xs {
-          font-size: 0.75rem;
+          font-size: 0.525rem;
         }
         .font-bold {
           font-weight: 700;
@@ -131,7 +187,7 @@ function generateExecutiveSummaryHTML(): string {
         }
         .table th,
         .table td {
-          padding: 0.75rem 1.5rem;
+          padding: 0.5rem 1rem;
           text-align: left;
           border-bottom: 1px solid #e5e7eb;
         }
@@ -139,12 +195,12 @@ function generateExecutiveSummaryHTML(): string {
           background-color: #f9fafb;
           font-weight: 600;
           color: #374151;
-          font-size: 0.75rem;
+          font-size: 0.525rem;
           text-transform: uppercase;
           letter-spacing: 0.05em;
         }
         .table td {
-          font-size: 0.875rem;
+          font-size: 0.6125rem;
           color: #374151;
         }
         .overflow-x-auto {
@@ -225,25 +281,21 @@ function generateExecutiveSummaryHTML(): string {
     </head>
     <body>
       <div class="prose max-w-none">
-        <h1 class="text-2xl font-bold text-center mb-6">EXECUTIVE SUMMARY</h1>
-        <h2 class="text-xl font-semibold text-center mb-8">PROJECT COMPASS - Litigation Audit Report – Ecobank Nigeria Limited</h2>
-        <p class="text-center font-semibold mb-8">Prepared by Jackson, Etti & Edu</p>
 
-        <hr class="my-8" />
 
         <h3 class="text-lg font-semibold">Introduction</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           This Executive Summary presents the key findings, insights, and priority risks arising from the litigation audit conducted for <strong>Ecobank Nigeria Limited ("the Bank")</strong>. Undertaken pursuant to the Bank's engagement instructions of 28 July 2025, the audit provides an independent, comprehensive, and data-driven assessment of the Bank's litigation posture across 348 matters.
         </p>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The review cut across multiple courts, subject-matter categories, and timelines, including long-standing commercial disputes, regulatory-related matters, legacy Oceanic Bank cases, and pre-emptory suits instituted to frustrate loan recovery. The findings distill the litigation landscape into a structured, management-level overview, highlighting systemic risks, strategic exposure areas, and opportunities for improved governance and case management.
         </p>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           This Executive Summary is intended to guide the Bank's Legal, Risk, Compliance, Remedial, and Executive Management Teams.
         </p>
 
         <h3 class="text-lg font-semibold mt-8">Purpose of the Litigation Audit</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The audit was undertaken to provide the Bank with a clear, independent, and strategic evaluation of its litigation portfolio, consistent with the Bank's instructions of 14 July 2025. The core objectives were to assess:
         </p>
         <ul class="list-disc pl-6 mb-4">
@@ -254,12 +306,12 @@ function generateExecutiveSummaryHTML(): string {
           <li>Areas requiring immediate intervention; and</li>
           <li>Improvements needed in litigation governance, counsel oversight, and documentation management.</li>
         </ul>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The audit further sought to evaluate external counsel performance, confirm procedural compliance, and develop recommendations that support a more proactive, structured, and risk-sensitive approach to litigation management.
         </p>
 
         <h3 class="text-lg font-semibold mt-8">Scope of Work</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The scope of the audit encompassed the full breadth of the Bank's 348 litigation matters, including:
         </p>
         <ul class="list-disc pl-6 mb-4">
@@ -267,15 +319,15 @@ function generateExecutiveSummaryHTML(): string {
           <li><strong>134 matters</strong> before the Court of Appeal; and</li>
           <li><strong>24 matters</strong> instituted by the Bank.</li>
         </ul>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The review covered active, dormant, legacy, and EndSARS-affected matters. It involved an examination of pleadings, motions, rulings, judgments, appeal records, facility and security documents, internal correspondence, and counsel reports. Particular attention was given to procedural posture, including pending appeals, the need for stays of proceedings, consolidation opportunities, dismissal applications, and reactivation of dormant matters.
         </p>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           Counsel performance, reporting quality, strategic input, and filings were assessed, and each matter was evaluated for legal, financial, and reputational exposure. Clusters of related disputes, systemic issues, and high-priority cases were identified for focused management attention.
         </p>
 
         <h3 class="text-lg font-semibold mt-8">Methodology</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The audit was executed using a structured framework designed to ensure independence, accuracy, and alignment with the Bank's strategic objectives. The methodology comprised the following elements:
         </p>
         <ul class="list-disc pl-6 mb-4">
@@ -289,7 +341,7 @@ function generateExecutiveSummaryHTML(): string {
         <hr class="my-8" />
 
         <h3 class="text-lg font-semibold">Portfolio Overview, Litigation Themes, and Key Statistics</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The Bank's litigation portfolio reflects the breadth of its operations and the lasting impact of legacy obligations. While the Bank generally maintains a strong defence position supported by executed facility letters and perfected securities, several matters exhibit structural challenges including documentation gaps, inconsistent external counsel reporting, and dormant cases.
         </p>
 
@@ -315,7 +367,7 @@ function generateExecutiveSummaryHTML(): string {
         <hr class="my-8" />
 
         <h3 class="text-lg font-semibold">Key Findings and Systemic Risks Identified</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The audit reveals a generally strong litigation posture. However, systemic risks persist across five dimensions:
         </p>
         <ul class="list-disc pl-6 mb-4">
@@ -350,161 +402,161 @@ function generateExecutiveSummaryHTML(): string {
         <hr class="my-8" />
 
         <h3 class="text-lg font-semibold">High Priority Matters and Exposure</h3>
-        <p class="mb-4">
+        <p class="mb-4 text-justify">
           The Bank's highest financial, procedural, and reputational exposure is concentrated in fourteen matters with combined claims exceeding <strong>₦150 billion</strong>.
         </p>
 
         <div class="overflow-x-auto mb-8">
-          <table class="table">
+          <table class="table" style="font-size: 0.5rem; width: 100%; table-layout: fixed;">
             <thead class="bg-gray-50">
               <tr>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No.</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Case Name</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Claim Value (₦)</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Court</th>
-                <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Risk Level</th>
+                <th scope="col" class="px-1 py-1 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" style="width: 5%;">No.</th>
+                <th scope="col" class="px-1 py-1 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" style="width: 35%;">Case Name</th>
+                <th scope="col" class="px-1 py-1 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" style="width: 15%;">Claim Value (₦)</th>
+                <th scope="col" class="px-1 py-1 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" style="width: 20%;">Category</th>
+                <th scope="col" class="px-1 py-1 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" style="width: 15%;">Court</th>
+                <th scope="col" class="px-1 py-1 text-left text-xs font-medium text-gray-500 uppercase tracking-wider" style="width: 10%;">Risk Level</th>
               </tr>
             </thead>
             <tbody class="bg-white divide-y divide-gray-200">
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Honeywell Flour Mills Plc v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">72,291,990,705</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Loan-related / Damages</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC / CA</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">1</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Honeywell Flour Mills Plc v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">72,291,990,705</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Loan-related / Damages</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC / CA</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-red-100 text-red-800">High</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Energy Shield Petrochemical Ltd v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">58,004,533,138</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FX Facility Dispute</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">2</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Energy Shield Petrochemical Ltd v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">58,004,533,138</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FX Facility Dispute</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-red-100 text-red-800">High</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Suru Worldwide Ventures (FHC)</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">36,581,478,352</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Loan / AMCON-linked</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">3</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Suru Worldwide Ventures (FHC)</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">36,581,478,352</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Loan / AMCON-linked</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-red-100 text-red-800">High</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Broad Communications Ltd v. Ecobank & Ors</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">22,500,000,000</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Corporate / Shares</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC / SC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">4</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Broad Communications Ltd v. Ecobank & Ors</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">22,500,000,000</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Corporate / Shares</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC / SC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Chief Ebi Odeigah v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">17,022,603,940</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security / Shares</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">5</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Chief Ebi Odeigah v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">17,022,603,940</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Security / Shares</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Suru Worldwide Ventures (Lagos HC)</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">20,000,000,000</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Loan / AMCON</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lagos HC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">6</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Suru Worldwide Ventures (Lagos HC)</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">20,000,000,000</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Loan / AMCON</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Lagos HC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">7</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Osigwe Foods v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">9,317,006,897</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Excess Charges / AMCON</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">7</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Osigwe Foods v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">9,317,006,897</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Excess Charges / AMCON</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">8</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Wellsmart Drilling v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6,171,000,000</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Recovery / Regulatory</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lagos HC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">8</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Wellsmart Drilling v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">6,171,000,000</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Recovery / Regulatory</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Lagos HC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">9</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Bissados Nigeria Ltd v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,779,129,317</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Excess Charges / AMCON</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">9</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Bissados Nigeria Ltd v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">3,779,129,317</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Excess Charges / AMCON</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Xath Resources Ltd v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,104,336,250</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Agric Credit Scheme</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">10</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Xath Resources Ltd v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">3,104,336,250</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Agric Credit Scheme</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">FHC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">11</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Nocids Investment Nigeria Ltd v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,009,833,876</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Credit / BOI Funds</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lagos HC</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">11</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Nocids Investment Nigeria Ltd v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">3,009,833,876</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Credit / BOI Funds</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Lagos HC</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Olumayowa Vincent Ayoade v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2,783,112,917</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Employment</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">NICN</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">12</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Olumayowa Vincent Ayoade v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">2,783,112,917</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Employment</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">NICN</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">13</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Kingsley Ubani & 221 Ors v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2,230,000,000</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Staff Class Action</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">NICN</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High (Reputational)</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">13</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Kingsley Ubani & 221 Ors v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">2,230,000,000</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Staff Class Action</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">NICN</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-red-100 text-red-800">High (Reputational)</span>
                 </td>
               </tr>
               <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">14</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Uzoma Ihediohanma & 1,742 Ors v. Ecobank</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1,146,470,394</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Legacy Staff Action</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">NICN</td>
-                <td class="px-6 py-4 whitespace-nowrap">
-                  <span class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">14</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs font-medium text-gray-900" style="overflow: hidden; text-overflow: ellipsis;">Uzoma Ihediohanma & 1,742 Ors v. Ecobank</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">1,146,470,394</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">Legacy Staff Action</td>
+                <td class="px-1 py-1 whitespace-nowrap text-xs text-gray-500">NICN</td>
+                <td class="px-1 py-1 whitespace-nowrap">
+                  <span class="px-1 inline-flex text-xs leading-3 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
                 </td>
               </tr>
             </tbody>

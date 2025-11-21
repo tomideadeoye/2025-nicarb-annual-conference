@@ -28,7 +28,6 @@ export function ExecutiveSummary() {
   return (
     <div className="bg-white rounded-lg shadow p-6">
       <div className="flex justify-between items-center mb-6">
-        <h1 className="text-3xl font-bold text-gray-900">Executive Summary</h1>
         <button
           onClick={handleDownloadPDF}
           className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
@@ -43,26 +42,28 @@ export function ExecutiveSummary() {
       <div id="executive-summary-content" className="prose max-w-none">
         <h1 className="text-2xl font-bold text-center mb-6">EXECUTIVE SUMMARY</h1>
         <h2 className="text-xl font-semibold text-center mb-8">PROJECT COMPASS - Litigation Audit Report – Ecobank Nigeria Limited</h2>
-        <p className="text-center font-semibold mb-8">Prepared by Jackson, Etti & Edu</p>
+        <p className="text-center font-semibold mb-8 text-justify">
+          Prepared by Jackson, Etti & Edu
+        </p>
 
         <hr className="my-8" />
 
         <h3 className="text-lg font-semibold">Introduction</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           This Executive Summary presents the key findings, insights, and priority risks arising from the litigation audit conducted for <strong>Ecobank Nigeria Limited (&quot;the Bank&quot;)</strong>. Undertaken pursuant to the Bank&apos;s engagement instructions of 28 July 2025, the audit provides an independent, comprehensive, and data-driven assessment of the Bank&apos;s litigation posture across 348 matters.
         </p>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The review cut across multiple courts, subject-matter categories, and timelines, including long-standing commercial disputes, regulatory-related matters, legacy Oceanic Bank cases, and pre-emptory suits instituted to frustrate loan recovery. The findings distill the litigation landscape into a structured, management-level overview, highlighting systemic risks, strategic exposure areas, and opportunities for improved governance and case management.
         </p>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           This Executive Summary is intended to guide the Bank&apos;s Legal, Risk, Compliance, Remedial, and Executive Management Teams.
         </p>
 
         <h3 className="text-lg font-semibold mt-8">Purpose of the Litigation Audit</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The audit was undertaken to provide the Bank with a clear, independent, and strategic evaluation of its litigation portfolio, consistent with the Bank&apos;s instructions of 14 July 2025. The core objectives were to assess:
         </p>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li>The strength of the Bank&apos;s defence or claims in each matter.</li>
           <li>The sufficiency and completeness of supporting documentation.</li>
           <li>Legal, financial, procedural, operational, and reputational risks across the portfolio.</li>
@@ -70,31 +71,31 @@ export function ExecutiveSummary() {
           <li>Areas requiring immediate intervention; and</li>
           <li>Improvements needed in litigation governance, counsel oversight, and documentation management.</li>
         </ul>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The audit further sought to evaluate external counsel performance, confirm procedural compliance, and develop recommendations that support a more proactive, structured, and risk-sensitive approach to litigation management.
         </p>
 
         <h3 className="text-lg font-semibold mt-8">Scope of Work</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The scope of the audit encompassed the full breadth of the Bank&apos;s 348 litigation matters, including:
         </p>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li><strong>190 matters</strong> before the High Court of Lagos State;</li>
           <li><strong>134 matters</strong> before the Court of Appeal; and</li>
           <li><strong>24 matters</strong> instituted by the Bank.</li>
         </ul>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The review covered active, dormant, legacy, and EndSARS-affected matters. It involved an examination of pleadings, motions, rulings, judgments, appeal records, facility and security documents, internal correspondence, and counsel reports. Particular attention was given to procedural posture, including pending appeals, the need for stays of proceedings, consolidation opportunities, dismissal applications, and reactivation of dormant matters.
         </p>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           Counsel performance, reporting quality, strategic input, and filings were assessed, and each matter was evaluated for legal, financial, and reputational exposure. Clusters of related disputes, systemic issues, and high-priority cases were identified for focused management attention.
         </p>
 
         <h3 className="text-lg font-semibold mt-8">Methodology</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The audit was executed using a structured framework designed to ensure independence, accuracy, and alignment with the Bank&apos;s strategic objectives. The methodology comprised the following elements:
         </p>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li><strong>Engagement with the Bank:</strong> Initial engagements with the Legal and Remedial Units provided documentary baselines, clarified expectations, and established reporting protocols.</li>
           <li><strong>Engagement with External Counsel:</strong> Information was obtained from the Bank&apos;s panel of law firms, including Punuka, F.O. Akinrele, Bayo Osipitan & Co., Kunle Ogunba & Associates, Pinheiro LP, G. Elias, Templars, Aluko & Oyebode, Paul Usoro & Co., among others.</li>
           <li><strong>Court Verification and Independent Case Status Confirmation:</strong> Where discrepancies or gaps were identified, the audit team undertook court registry verification to obtain certified rulings and confirm case statuses.</li>
@@ -105,12 +106,12 @@ export function ExecutiveSummary() {
         <hr className="my-8" />
 
         <h3 className="text-lg font-semibold">Portfolio Overview, Litigation Themes, and Key Statistics</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The Bank&apos;s litigation portfolio reflects the breadth of its operations and the lasting impact of legacy obligations. While the Bank generally maintains a strong defence position supported by executed facility letters and perfected securities, several matters exhibit structural challenges including documentation gaps, inconsistent external counsel reporting, and dormant cases.
         </p>
 
         <h4 className="text-md font-semibold mt-6">Key Litigation Themes</h4>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li><strong>Loan Related Claims/Pre-Emptory Actions to Forestall Debt Recovery:</strong> The most common disputes involve suits from defaulting borrowers to restrain recovery efforts.</li>
           <li><strong>High-Value Commercial Disputes:</strong> A smaller subset of matters involving large corporate facilities and structured finance contribute significantly to total exposure.</li>
           <li><strong>Legacy Oceanic Bank and AMCON/ESRC-Mapped Matters:</strong> These cases often exhibit prolonged dormancy and missing records.</li>
@@ -120,7 +121,7 @@ export function ExecutiveSummary() {
         </ul>
 
         <h4 className="text-md font-semibold mt-6">Key Statistics</h4>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li>A substantial proportion of cases are defensive actions aimed at restraining enforcement.</li>
           <li>Legacy matters display significant dormancy or procedural stagnation.</li>
           <li>Many cases include strong Bank counterclaims.</li>
@@ -131,10 +132,10 @@ export function ExecutiveSummary() {
         <hr className="my-8" />
 
         <h3 className="text-lg font-semibold">Key Findings and Systemic Risks Identified</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The audit reveals a generally strong litigation posture. However, systemic risks persist across five dimensions:
         </p>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li><strong>Borrower Financial Distress and Market Conditions:</strong> Macroeconomic volatility has driven borrower defaults and litigation.</li>
           <li><strong>Legacy Mergers and Consolidation Effects:</strong> Oceanic Bank-era matters contribute to weak documentation and procedural uncertainty.</li>
           <li><strong>Litigation as a Negotiation Tool:</strong> Many suits are instituted to gain leverage in restructuring negotiations.</li>
@@ -144,7 +145,7 @@ export function ExecutiveSummary() {
         </ul>
 
         <h3 className="text-lg font-semibold mt-8">Strategic Observations</h3>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li>The Bank&apos;s strongest cases are recovery-based and supported by robust documentation.</li>
           <li>Exposure is heavily concentrated in fourteen matters requiring elevated oversight.</li>
           <li>A unified litigation governance structure is necessary to mitigate reporting gaps.</li>
@@ -154,7 +155,7 @@ export function ExecutiveSummary() {
         </ul>
 
         <h3 className="text-lg font-semibold mt-8">Immediate Priority Themes</h3>
-        <ul className="list-disc pl-6 mb-4">
+        <ul className="list-disc pl-6 mb-4 text-justify">
           <li><strong>High-value matters</strong> exceeding ₦150 billion require bi-weekly reporting.</li>
           <li><strong>Dormant and EndSARS-affected matters</strong> require reconstitution or dismissal strategies.</li>
           <li><strong>Appeals without stays</strong> require immediate applications to avoid prejudicial trial court activity.</li>
@@ -166,7 +167,7 @@ export function ExecutiveSummary() {
         <hr className="my-8" />
 
         <h3 className="text-lg font-semibold">High Priority Matters and Exposure</h3>
-        <p className="mb-4">
+        <p className="mb-4 text-justify">
           The Bank&apos;s highest financial, procedural, and reputational exposure is concentrated in fourteen matters with combined claims exceeding <strong>₦150 billion</strong>.
         </p>
 
@@ -328,59 +329,59 @@ export function ExecutiveSummary() {
         </div>
 
         <h3 className="text-lg font-semibold mt-8">Strategic Recommendations</h3>
-        <ol className="list-decimal pl-6 mb-4">
+        <ol className="list-decimal pl-6 mb-4 text-justify">
           <li className="mb-3">
             <strong>Establishment of a Central Litigation Governance Framework:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Adopt a unified governance structure with a central Litigation Management Committee.</li>
               <li>Implement a monthly portfolio review cycle and a centralised litigation dashboard.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Strengthening of External Counsel Management:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Enforce standardised service thresholds and a clear escalation regime for non-performance.</li>
               <li>Reassign high-value matters to specialist firms where necessary.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Prioritisation and Active Management of High-Value Litigation:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Assign a dedicated case team and document a litigation strategy for each of the fourteen high-value matters.</li>
               <li>Conduct bi-monthly reviews and scenario planning for these cases.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Rationalisation of the Litigation Portfolio:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Pursue negotiated settlements for low-value claims and file applications to strike out improperly constituted suits.</li>
               <li>Seek discharge in matters where liabilities have been assigned to AMCON or ESRC.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Strengthened Appellate and Procedural Risk Management:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Adopt a mandatory protocol for immediate applications for stay of proceedings in all appealed matters.</li>
               <li>Maintain a consolidated appellate tracker to monitor deadlines and progress.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Addressing Dormant, Lost-File, and Sine Die Matters:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Establish a dedicated task team to engage with courts to reconstitute files and relist appropriate matters.</li>
               <li>Pursue summary or default judgments where claimants have abandoned their suits.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Improved Internal Coordination and Records Management:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Foster stronger coordination between Legal, Remedial, Risk, and Business Units.</li>
               <li>Implement a unified document-management protocol for centrally stored case records.</li>
             </ul>
           </li>
           <li className="mb-3">
             <strong>Formal Litigation Risk Framework:</strong>
-            <ul className="list-disc pl-6 mt-1">
+            <ul className="list-disc pl-6 mt-1 text-justify">
               <li>Adopt a formal framework for litigation risk assessment and reporting.</li>
             </ul>
           </li>
