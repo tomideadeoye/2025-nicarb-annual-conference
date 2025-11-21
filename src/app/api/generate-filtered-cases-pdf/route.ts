@@ -362,111 +362,73 @@ export async function POST(request: Request) {
 
     let pdfBytes: Uint8Array;
 
-    // Try production PDF generation with external service first
+    // Use optimized local Puppeteer for high-quality PDF generation
+    console.log('[Filtered Cases PDF API] Using optimized local Puppeteer for high-quality PDF generation');
+
+    const browser = await puppeteer.launch({
+      headless: true,
+      args: [
+        '--no-sandbox',
+        '--disable-setuid-sandbox',
+        '--disable-dev-shm-usage',
+        '--disable-accelerated-2d-canvas',
+        '--no-first-run',
+        '--no-zygote',
+        '--disable-gpu',
+        '--disable-web-security',
+        '--disable-features=VizDisplayCompositor'
+      ]
+    });
+
+    const page = await browser.newPage();
+    await page.setContent(casesHTMLContent, {
+      waitUntil: 'networkidle0',
+      timeout: 30000
+    });
+
+    // Generate PDF with optimized settings
+    const pdfBuffer = await page.pdf({
+      format: 'A4',
+      printBackground: true,
+      margin: {
+        top: '20px',
+        right: '20px',
+        bottom: '20px',
+        left: '20px'
+      },
+      preferCSSPageSize: false,
+      displayHeaderFooter: false
+    });
+
+    await browser.close();
+    pdfBytes = new Uint8Array(pdfBuffer);
+    console.log('[Filtered Cases PDF API] Local Puppeteer PDF generated successfully, size:', pdfBytes.length, 'bytes');
+
+    // Try to merge with cover PDF
     try {
-      console.log('[Filtered Cases PDF API] Attempting production PDF generation with external service');
+      console.log('[Filtered Cases PDF API] Attempting to merge with cover PDF');
+      const coverPdfPath = path.join(process.cwd(), 'public', 'litigation_audit_dashboard_cover.pdf');
+      const coverPdfBytes = fs.readFileSync(coverPdfPath);
 
-      // Use optimized local Puppeteer for production (Browserless API key has issues)
-      console.log('[Filtered Cases PDF API] Using optimized local Puppeteer for high-quality PDF generation');
+      const coverPdfDoc = await PDFDocument.load(coverPdfBytes);
+      const casesPdfDoc = await PDFDocument.load(pdfBytes);
 
-        const browser = await puppeteer.launch({
-          headless: true,
-          args: [
-            '--no-sandbox',
-            '--disable-setuid-sandbox',
-            '--disable-dev-shm-usage',
-            '--disable-accelerated-2d-canvas',
-            '--no-first-run',
-            '--no-zygote',
-            '--disable-gpu',
-            '--disable-web-security',
-            '--disable-features=VizDisplayCompositor'
-          ]
-        });
+      const mergedPdf = await PDFDocument.create();
 
-        const page = await browser.newPage();
-        await page.setContent(casesHTMLContent, {
-          waitUntil: 'networkidle0',
-          timeout: 30000
-        });
+      // Add cover page
+      const coverPages = await mergedPdf.copyPages(coverPdfDoc, coverPdfDoc.getPageIndices());
+      coverPages.forEach(page => mergedPdf.addPage(page));
 
-        // Generate PDF with optimized settings
-        const pdfBuffer = await page.pdf({
-          format: 'A4',
-          printBackground: true,
-          margin: {
-            top: '20px',
-            right: '20px',
-            bottom: '20px',
-            left: '20px'
-          },
-          preferCSSPageSize: false,
-          displayHeaderFooter: false
-        });
+      // Add case pages
+      const casesPages = await mergedPdf.copyPages(casesPdfDoc, casesPdfDoc.getPageIndices());
+      casesPages.forEach(page => mergedPdf.addPage(page));
 
-        await browser.close();
-        pdfBytes = new Uint8Array(pdfBuffer);
-        console.log('[Filtered Cases PDF API] Local Puppeteer PDF generated successfully, size:', pdfBytes.length, 'bytes');
-      }
+      pdfBytes = await mergedPdf.save();
+      console.log('[Filtered Cases PDF API] Merged PDF with cover created successfully, size:', pdfBytes.length, 'bytes');
 
-      // Try to merge with cover PDF
-      try {
-        console.log('[Filtered Cases PDF API] Attempting to merge with cover PDF');
-        const coverPdfPath = path.join(process.cwd(), 'public', 'litigation_audit_dashboard_cover.pdf');
-        const coverPdfBytes = fs.readFileSync(coverPdfPath);
-
-        const coverPdfDoc = await PDFDocument.load(coverPdfBytes);
-        const casesPdfDoc = await PDFDocument.load(pdfBytes);
-
-        const mergedPdf = await PDFDocument.create();
-
-        // Add cover page
-        const coverPages = await mergedPdf.copyPages(coverPdfDoc, coverPdfDoc.getPageIndices());
-        coverPages.forEach(page => mergedPdf.addPage(page));
-
-        // Add case pages
-        const casesPages = await mergedPdf.copyPages(casesPdfDoc, casesPdfDoc.getPageIndices());
-        casesPages.forEach(page => mergedPdf.addPage(page));
-
-        pdfBytes = await mergedPdf.save();
-        console.log('[Filtered Cases PDF API] Merged PDF with cover created successfully, size:', pdfBytes.length, 'bytes');
-
-      } catch (coverError) {
-        console.warn('[Filtered Cases PDF API] Cover PDF merging failed, proceeding without cover:', coverError instanceof Error ? coverError.message : String(coverError));
-        // Continue with cases PDF only - still high quality
-      }
-
-    } catch (pdfError) {
-      console.error('[Filtered Cases PDF API] High-quality PDF generation failed:', pdfError);
-
-      // Ultimate fallback - create a basic PDF that at least works
-      console.log('[Filtered Cases PDF API] Using basic fallback PDF generation');
-      const pdfDoc = await PDFDocument.create();
-      const page = pdfDoc.addPage();
-      const { width, height } = page.getSize();
-      let yPosition = height - 50;
-
-      page.drawText(`${filterDescription}`, {
-        x: 50,
-        y: yPosition,
-        size: 16,
-        font: await pdfDoc.embedFont('Helvetica-Bold'),
-      });
-      yPosition -= 40;
-
-      page.drawText(`Total Cases: ${cases.length}`, {
-        x: 50,
-        y: yPosition,
-        size: 12,
-      });
-      yPosition -= 30;
-
-      page.drawText('PDF generation encountered issues.', { x: 50, y: yPosition, size: 10 });
-      yPosition -= 15;
-      page.drawText('Please try again or contact support.', { x: 50, y: yPosition, size: 10 });
-
-      pdfBytes = await pdfDoc.save();
-      console.log('[Filtered Cases PDF API] Fallback PDF created, size:', pdfBytes.length, 'bytes');
+    } catch (coverError) {
+      console.warn('[Filtered Cases PDF API] Cover PDF merging failed, proceeding without cover:', coverError instanceof Error ? coverError.message : String(coverError));
+      // Continue with cases PDF only - still high quality
     }
 
     // Return the PDF as a response
