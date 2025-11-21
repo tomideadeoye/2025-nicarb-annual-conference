@@ -222,105 +222,183 @@ export async function POST(request: Request) {
       }, { status: 400 });
     }
 
+    // For large case sets (>50 cases), use simplified approach without cover page
+    const useSimplifiedApproach = cases.length > 50;
+    console.log('[External Counsel PDF API] Using simplified approach:', useSimplifiedApproach, '(cases > 50)');
+
     // Generate descriptive filename
     const fileName = `${counselName.replace(/[^a-zA-Z0-9]/g, '-')}-cases-${cases.length}.pdf`;
 
-    // Generate HTML content for cases only (no cover page)
-    console.log('[External Counsel PDF API] Generating HTML content for cases');
-    const casesHTML = cases.map(caseItem => renderCaseDetailsHTML(caseItem)).join('');
+    let pdfBytes: Uint8Array;
 
-    // Create HTML document for cases only (no cover page)
-    const casesHTMLContent = `
-      <!DOCTYPE html>
-      <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>${counselName} - External Counsel Cases</title>
-        <style>
-          body {
-            font-family: 'Arial', sans-serif;
-            margin: 0;
-            padding: 15px;
-            background-color: #ffffff;
-            color: #111827;
-            font-size: 11px;
-            line-height: 1.3;
-          }
-          .cases-section {
-            margin-top: 20px;
-          }
-          .section-title {
-            font-size: 18px;
-            font-weight: bold;
-            color: #1f2937;
-            margin-bottom: 15px;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 8px;
-          }
-        </style>
-      </head>
-      <body>
-        <div class="cases-section">
-          <h2 class="section-title">Cases Handled by ${counselName}</h2>
-          ${casesHTML}
-        </div>
-      </body>
-      </html>
-    `;
+    if (useSimplifiedApproach) {
+      console.log('[External Counsel PDF API] Using simplified PDF generation (no Puppeteer, no cover page)');
 
-    // Launch Puppeteer and generate PDF
-    console.log('[External Counsel PDF API] Launching Puppeteer for PDF generation');
-    const browser = await puppeteer.launch({
-      headless: true,
-      args: ['--no-sandbox', '--disable-setuid-sandbox']
-    });
+      // Create a simple PDF using pdf-lib directly
+      const pdfDoc = await PDFDocument.create();
+      let page = pdfDoc.addPage();
+      const { width, height } = page.getSize();
+      let yPosition = height - 50;
 
-    const page = await browser.newPage();
-    await page.setContent(casesHTMLContent, { waitUntil: 'networkidle0' });
+      // Add title
+      page.drawText(`${counselName} - External Counsel Cases`, {
+        x: 50,
+        y: yPosition,
+        size: 16,
+        font: await pdfDoc.embedFont('Helvetica-Bold'),
+      });
+      yPosition -= 40;
 
-    // Generate PDF
-    console.log('[External Counsel PDF API] Generating PDF buffer');
-    const pdfBuffer = await page.pdf({
-      format: 'A4',
-      printBackground: true,
-      margin: {
-        top: '20px',
-        right: '20px',
-        bottom: '20px',
-        left: '20px'
+      page.drawText(`Total Cases: ${cases.length}`, {
+        x: 50,
+        y: yPosition,
+        size: 12,
+      });
+      yPosition -= 30;
+
+      // Add cases (simplified format)
+      for (const caseItem of cases) {
+        if (yPosition < 100) {
+          page = pdfDoc.addPage();
+          yPosition = height - 50;
+        }
+
+        const caseId = caseItem.CaseID || caseItem.id || 'N/A';
+        const suitNo = caseItem.SuitNo || caseItem.suitNo || 'N/A';
+        const parties = caseItem.Parties || caseItem.parties || 'N/A';
+        const status = caseItem.CaseStatus || caseItem.caseStatus || 'N/A';
+
+        page.drawText(`Case ${caseId}`, {
+          x: 50,
+          y: yPosition,
+          size: 11,
+          font: await pdfDoc.embedFont('Helvetica-Bold'),
+        });
+        yPosition -= 15;
+
+        if (suitNo !== 'N/A') {
+          page.drawText(`Suit No: ${suitNo}`, { x: 50, y: yPosition, size: 9 });
+          yPosition -= 12;
+        }
+
+        page.drawText(`Parties: ${parties.substring(0, 60)}${parties.length > 60 ? '...' : ''}`, {
+          x: 50,
+          y: yPosition,
+          size: 9
+        });
+        yPosition -= 12;
+
+        page.drawText(`Status: ${status}`, { x: 50, y: yPosition, size: 9 });
+        yPosition -= 20;
       }
-    });
 
-    await browser.close();
-    console.log('[External Counsel PDF API] Cases PDF generated successfully, size:', pdfBuffer.length, 'bytes');
+      pdfBytes = await pdfDoc.save();
+      console.log('[External Counsel PDF API] Simplified PDF created successfully, size:', pdfBytes.length, 'bytes');
 
-    // Load the cover PDF
-    console.log('[External Counsel PDF API] Loading cover PDF');
-    const coverPdfPath = path.join(process.cwd(), 'public', 'litigation_audit_dashboard_cover.pdf');
-    const coverPdfBytes = fs.readFileSync(coverPdfPath);
+    } else {
+      // Use full Puppeteer approach for smaller case sets
+      console.log('[External Counsel PDF API] Using full PDF generation with Puppeteer and cover page');
 
-    // Load both PDFs
-    const coverPdfDoc = await PDFDocument.load(coverPdfBytes);
-    const casesPdfDoc = await PDFDocument.load(pdfBuffer);
+      // Generate HTML content for cases only (no cover page)
+      const casesHTML = cases.map(caseItem => renderCaseDetailsHTML(caseItem)).join('');
 
-    // Create a new PDF document
-    const mergedPdf = await PDFDocument.create();
+      const casesHTMLContent = `
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+          <title>${counselName} - External Counsel Cases</title>
+          <style>
+            body {
+              font-family: 'Arial', sans-serif;
+              margin: 0;
+              padding: 15px;
+              background-color: #ffffff;
+              color: #111827;
+              font-size: 11px;
+              line-height: 1.3;
+            }
+            .cases-section {
+              margin-top: 20px;
+            }
+            .section-title {
+              font-size: 18px;
+              font-weight: bold;
+              color: #1f2937;
+              margin-bottom: 15px;
+              border-bottom: 2px solid #e5e7eb;
+              padding-bottom: 8px;
+            }
+          </style>
+        </head>
+        <body>
+          <div class="cases-section">
+            <h2 class="section-title">Cases Handled by ${counselName}</h2>
+            ${casesHTML}
+          </div>
+        </body>
+        </html>
+      `;
 
-    // Add all pages from cover PDF
-    const coverPages = await mergedPdf.copyPages(coverPdfDoc, coverPdfDoc.getPageIndices());
-    coverPages.forEach(page => mergedPdf.addPage(page));
+      // Launch Puppeteer and generate PDF
+      console.log('[External Counsel PDF API] Launching Puppeteer for PDF generation');
+      const browser = await puppeteer.launch({
+        headless: true,
+        args: ['--no-sandbox', '--disable-setuid-sandbox']
+      });
 
-    // Add all pages from cases PDF
-    const casesPages = await mergedPdf.copyPages(casesPdfDoc, casesPdfDoc.getPageIndices());
-    casesPages.forEach(page => mergedPdf.addPage(page));
+      const page = await browser.newPage();
+      await page.setContent(casesHTMLContent, { waitUntil: 'networkidle0' });
 
-    // Save the merged PDF
-    const mergedPdfBytes = await mergedPdf.save();
-    console.log('[External Counsel PDF API] Merged PDF created successfully, size:', mergedPdfBytes.length, 'bytes');
+      // Generate PDF
+      console.log('[External Counsel PDF API] Generating PDF buffer');
+      const pdfBuffer = await page.pdf({
+        format: 'A4',
+        printBackground: true,
+        margin: {
+          top: '20px',
+          right: '20px',
+          bottom: '20px',
+          left: '20px'
+        }
+      });
 
-    // Return the merged PDF as a response
-    return new NextResponse(Buffer.from(mergedPdfBytes), {
+      await browser.close();
+      console.log('[External Counsel PDF API] Cases PDF generated successfully, size:', pdfBuffer.length, 'bytes');
+
+      // Try to load the cover PDF and merge
+      try {
+        console.log('[External Counsel PDF API] Loading cover PDF');
+        const coverPdfPath = path.join(process.cwd(), 'public', 'litigation_audit_dashboard_cover.pdf');
+        const coverPdfBytes = fs.readFileSync(coverPdfPath);
+
+        // Load both PDFs
+        const coverPdfDoc = await PDFDocument.load(coverPdfBytes);
+        const casesPdfDoc = await PDFDocument.load(pdfBuffer);
+
+        // Create a new PDF document
+        const mergedPdf = await PDFDocument.create();
+
+        // Add all pages from cover PDF
+        const coverPages = await mergedPdf.copyPages(coverPdfDoc, coverPdfDoc.getPageIndices());
+        coverPages.forEach(page => mergedPdf.addPage(page));
+
+        // Add all pages from cases PDF
+        const casesPages = await mergedPdf.copyPages(casesPdfDoc, casesPdfDoc.getPageIndices());
+        casesPages.forEach(page => mergedPdf.addPage(page));
+
+        // Save the merged PDF
+        pdfBytes = await mergedPdf.save();
+        console.log('[External Counsel PDF API] Merged PDF created successfully, size:', pdfBytes.length, 'bytes');
+      } catch (coverError) {
+        console.warn('[External Counsel PDF API] Cover PDF merging failed, using cases PDF only:', coverError);
+        pdfBytes = pdfBuffer;
+      }
+    }
+
+    // Return the PDF as a response
+    return new NextResponse(Buffer.from(pdfBytes), {
       headers: {
         'Content-Type': 'application/pdf',
         'Content-Disposition': `attachment; filename="${fileName}"`
