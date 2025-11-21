@@ -26,7 +26,7 @@ export function ExecutiveSummary() {
   };
 
   return (
-    <div className="bg-white rounded-lg shadow p-6">
+    <div className="bg-white rounded-lg shadow p-6" style={{ color: '#000000' }}>
       <div className="flex justify-between items-center mb-6">
         <button
           onClick={handleDownloadPDF}
@@ -39,7 +39,7 @@ export function ExecutiveSummary() {
         </button>
       </div>
 
-      <div id="executive-summary-content" className="prose max-w-none">
+      <div id="executive-summary-content" className="prose max-w-none" style={{ color: '#000000' }}>
         <h1 className="text-2xl font-bold text-center mb-6">EXECUTIVE SUMMARY</h1>
         <h2 className="text-xl font-semibold text-center mb-8">PROJECT COMPASS - Litigation Audit Report – Ecobank Nigeria Limited</h2>
         <p className="text-center font-semibold mb-8 text-justify">
