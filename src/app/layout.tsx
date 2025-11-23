@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { NavigationBar } from "@/components/navigation-bar";
-import AuthWrapper from "@/components/auth-wrapper";
+
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,10 +14,10 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Ecobank Legal Dashboard",
-  description: "Legal case management system for Ecobank",
+  title: "NICArb Annual Conference Programme",
+  description: "Annual Conference Programme",
   icons: {
-    icon: "/client-logo/android-chrome-192x192.png",
+    icon: "",
   },
 };
 
@@ -32,10 +31,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <AuthWrapper>
-          <NavigationBar />
-          {children}
-        </AuthWrapper>
+        {children}
       </body>
     </html>
   );

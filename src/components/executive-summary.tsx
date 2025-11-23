@@ -2,390 +2,316 @@
 
 import React from 'react';
 
-export function ExecutiveSummary() {
-  const handleDownloadPDF = async () => {
-    try {
-      const response = await fetch('/api/generate-executive-summary-pdf');
-      if (!response.ok) {
-        throw new Error('Failed to generate PDF');
-      }
-
-      const blob = await response.blob();
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'Executive-Summary-Ecobank.pdf';
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
-    } catch (error) {
-      console.error('Error downloading PDF:', error);
-      alert('Failed to generate PDF. Please try again.');
-    }
-  };
-
+export function ConferenceBrochure() {
   return (
-    <div className="bg-white rounded-lg shadow p-6" style={{ color: '#000000' }}>
-      <div className="flex justify-between items-center mb-6">
-        <button
-          onClick={handleDownloadPDF}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors flex items-center gap-2"
-        >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-            <path fillRule="evenodd" d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
-          Download PDF
-        </button>
+    <div className="bg-white min-h-screen font-sans text-gray-900">
+      {/* Hero / Cover Section */}
+      <div className="relative bg-gradient-to-br from-indigo-900 via-purple-900 to-blue-900 text-white py-24 px-6 overflow-hidden">
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
+        <div className="max-w-5xl mx-auto relative z-10 text-center">
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4 text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-yellow-400">
+            NICArb 2025
+          </h1>
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 text-indigo-100">
+            Annual International Conference
+          </h2>
+          <div className="inline-block bg-white/10 backdrop-blur-md rounded-xl p-6 border border-white/20 shadow-2xl">
+            <p className="text-xl md:text-2xl font-light italic text-amber-100 mb-2">
+              "Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path"
+            </p>
+            <p className="text-lg text-indigo-200 mt-4 font-medium">
+              Lagos | 27 - 28 November 2025
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div id="executive-summary-content" className="prose max-w-none" style={{ color: '#000000' }}>
-        <h1 className="text-2xl font-bold text-center mb-6">EXECUTIVE SUMMARY</h1>
-        <h2 className="text-xl font-semibold text-center mb-8">PROJECT COMPASS - Litigation Audit Report – Ecobank Nigeria Limited</h2>
-        <p className="text-center font-semibold mb-8 text-justify">
-          Prepared by Jackson, Etti & Edu
-        </p>
+      {/* Main Content Container */}
+      <div className="max-w-5xl mx-auto px-6 py-16 space-y-24">
 
-        <hr className="my-8" />
+        {/* Welcome Address */}
+        <section className="prose prose-lg max-w-none">
+          <div className="flex flex-col md:flex-row gap-12 items-start">
+            <div className="md:w-1/3 sticky top-8">
+              <div className="aspect-[3/4] bg-gray-200 rounded-2xl shadow-lg overflow-hidden relative">
+                <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Chief Bolaji Ayorinde</span>
+                </div>
+              </div>
+              <div className="mt-6 text-center md:text-left">
+                <h3 className="text-xl font-bold text-indigo-900">Chief Bolaji Ayorinde, OFR, SAN, FCArb</h3>
+                <p className="text-indigo-600 font-medium">Chairman, 2025 Annual Conference Planning Committee</p>
+              </div>
+            </div>
+            <div className="md:w-2/3">
+              <h2 className="text-3xl font-bold text-indigo-900 mb-8 border-b-4 border-amber-400 inline-block pb-2">
+                Welcome Address
+              </h2>
+              <div className="space-y-6 text-gray-700 leading-relaxed">
+                <p className="font-medium text-lg text-indigo-800">
+                  Distinguished Guests, Esteemed Colleagues, and Honourable Delegates,
+                </p>
+                <p>
+                  It is a profound honour to welcome you to this year’s conference, held under the compelling theme: 
+                  <span className="font-semibold text-indigo-700"> “Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path.”</span> 
+                  Today, we gather not only as professionals, but as custodians of justice, architects of peace, and visionaries committed to shaping a more prosperous Africa.
+                </p>
+                <p>
+                  Across our continent, the importance of effective dispute resolution cannot be overstated. It is the quiet engine that fuels economic growth, sustains stability, and builds trust in our institutions. As Africa accelerates toward deeper integration with the global economy, the demand for credible, efficient, and forward-looking mechanisms for resolving disputes becomes ever more urgent.
+                </p>
+                <p>
+                  The Nigerian Institute of Chartered Arbitrators (NICArb), founded in 1979, stands at the heart of this transformation. For over four decades, NICArb has remained a beacon of excellence—championing the domestication, advancement, and practical application of arbitration and alternative dispute resolution in Nigeria.
+                </p>
+                <p>
+                  With a thriving membership of more than 7,000 professionals drawn from diverse disciplines, NICArb’s reach extends far beyond our borders. Our members proudly represent us across Africa and around the world—from Cameroon to Canada, from the United Kingdom to Tanzania, Liberia, Sierra Leone, Côte d’Ivoire, Ghana, Japan, and the United States. This global footprint reflects not only our growth, but the rising confidence in Africa’s capacity to lead in the fields of arbitration and ADR.
+                </p>
+                <p>
+                  Through world-class training, forward-thinking policies, and dependable dispute resolution services, NICArb continues to strengthen our justice ecosystem. Our work alleviates the burden on the courts, supports economic productivity, and promotes harmony within society.
+                </p>
+                <p>
+                  This year’s conference invites us to envision the future of dispute resolution in Africa. It calls us to deepen our collaboration, embrace innovation, and build institutions that can stand with confidence on the global stage. Over the next few days, we will explore critical themes—from institutional strengthening and the power of technology to the importance of developing the next generation of ADR practitioners.
+                </p>
+                <p>
+                  I warmly invite you to join NICArb, to become part of a community dedicated to advancing justice through dialogue, expertise, and integrity. Together, we can forge a more effective, inclusive, and resilient dispute resolution landscape—one that nurtures prosperity and enables Africa to realise its boundless potential.
+                </p>
+                <p>
+                  To our valued partners and delegates, we extend our heartfelt gratitude. Your unwavering support, commitment, and belief in our vision have played an immeasurable role in our journey and in the success of this conference. Thank you for your dedication to NICArb, and for your continued partnership in the mission to build a stronger, more peaceful, and more prosperous Africa.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <h3 className="text-lg font-semibold">Introduction</h3>
-        <p className="mb-4 text-justify">
-          This Executive Summary presents the key findings, insights, and priority risks arising from the litigation audit conducted for <strong>Ecobank Nigeria Limited (&quot;the Bank&quot;)</strong>. Undertaken pursuant to the Bank&apos;s engagement instructions of 28 July 2025, the audit provides an independent, comprehensive, and data-driven assessment of the Bank&apos;s litigation posture across 348 matters.
-        </p>
-        <p className="mb-4 text-justify">
-          The review cut across multiple courts, subject-matter categories, and timelines, including long-standing commercial disputes, regulatory-related matters, legacy Oceanic Bank cases, and pre-emptory suits instituted to frustrate loan recovery. The findings distill the litigation landscape into a structured, management-level overview, highlighting systemic risks, strategic exposure areas, and opportunities for improved governance and case management.
-        </p>
-        <p className="mb-4 text-justify">
-          This Executive Summary is intended to guide the Bank&apos;s Legal, Risk, Compliance, Remedial, and Executive Management Teams.
-        </p>
+        {/* Opening Remarks */}
+        <section className="prose prose-lg max-w-none bg-indigo-50 rounded-3xl p-8 md:p-12 shadow-inner">
+          <div className="flex flex-col md:flex-row-reverse gap-12 items-start">
+            <div className="md:w-1/3 sticky top-8">
+              <div className="aspect-[3/4] bg-white rounded-2xl shadow-lg overflow-hidden relative">
+                <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Prof. Fabian Ajogwu</span>
+                </div>
+              </div>
+              <div className="mt-6 text-center md:text-right">
+                <h3 className="text-xl font-bold text-indigo-900">Professor Fabian Ajogwu, OFR, SAN</h3>
+                <p className="text-indigo-600 font-medium">President/Chairman, NICArb</p>
+              </div>
+            </div>
+            <div className="md:w-2/3">
+              <h2 className="text-3xl font-bold text-indigo-900 mb-8 border-b-4 border-amber-400 inline-block pb-2">
+                Opening Remarks
+              </h2>
+              <div className="space-y-6 text-gray-700 leading-relaxed">
+                <p className="font-medium text-lg text-indigo-800">
+                  Distinguished colleagues, learned friends, partners in justice, members of the arbitral community, ladies and gentlemen.
+                </p>
+                <p>
+                  It is an honour to welcome you to this year’s Annual Conference of the Nigerian Institute of Chartered Arbitrators.
+                </p>
+                <p>
+                  We gather today under the banner of an idea that is not only relevant, but must also now be sustained: the idea that Africa can, and must, take ownership of its destiny in dispute resolution.
+                </p>
+                <p>
+                  The theme of this year’s conference, <span className="italic font-semibold">“Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path,”</span> is not only aspirational. It is both a challenge and a charge. For decades, arbitration and other ADR methods have been the quiet architecture of global commerce, due to their efficiency, privacy, enforceability, and grounding in party autonomy. Yet, for us in Africa, the next frontier is no longer the mere adoption of arbitration and ADR, but the strengthening of our institutions.
+                </p>
+                <p>
+                  Strong arbitration does not emerge by chance; it is built. It is built on the foundation of trust, forged through consistency, and sustained by principle. It requires institutions that are independent of personal influence, legislation that is clear and coherent, and judiciaries that understand their vital role not as adversaries but as allies and partners in the arbitral process.
+                </p>
+                <p>
+                  Across Africa, progress, though gradual, is visible, from Kigali to Cairo, from Lagos to Nairobi, and from Abidjan to Johannesburg, yet fragmentation persists. The challenge lies in the fact that we have too often built mechanisms without ecosystems, rules without culture, and institutions without the predictable governance that commands global confidence.
+                </p>
+                <div className="bg-white p-6 rounded-xl border-l-4 border-indigo-500 shadow-sm my-6">
+                  <p className="font-bold text-indigo-900 mb-4">If institutional arbitration and ADR in Africa must flourish, we must address five imperatives:</p>
+                  <ul className="list-none space-y-3">
+                    <li className="flex gap-3">
+                      <span className="font-bold text-amber-500 text-xl">1.</span>
+                      <span><strong>Institutional Credibility:</strong> Arbitral centres must be insulated from political or personal influence, and governance must inspire confidence at home and abroad.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="font-bold text-amber-500 text-xl">2.</span>
+                      <span><strong>Judicial Partnership:</strong> Our courts must reinforce, not re-litigate, the arbitral process. The finality of awards and settlement agreements is the foundation of their legitimacy.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="font-bold text-amber-500 text-xl">3.</span>
+                      <span><strong>Ethical Standards:</strong> The integrity of arbitrators, mediators and administrators is the invisible currency of our system, and without it, even the best statutes will fail.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="font-bold text-amber-500 text-xl">4.</span>
+                      <span><strong>Capacity and Inclusion:</strong> The next generation of African arbitrators and ADR practitioners, our young professionals, women practitioners, and regional experts, must be empowered to lead.</span>
+                    </li>
+                    <li className="flex gap-3">
+                      <span className="font-bold text-amber-500 text-xl">5.</span>
+                      <span><strong>Continental Cooperation:</strong> We must connect African arbitral and ADR institutions through collaboration, shared standards, and digital innovation that transcends borders.</span>
+                    </li>
+                  </ul>
+                </div>
+                <p>
+                  Africa does not lack expertise; what it seeks is coherence. We must therefore move from fragmented excellence to institutional cohesion. Arbitration and ADR should not be viewed as an elite instrument of private justice, but rather as a pillar of economic governance, one that is central to investor confidence, trade stability, and the rule of law.
+                </p>
+                <p>
+                  As we chart a new path, let three truths guide us:
+                </p>
+                <ul className="list-disc pl-6 space-y-2">
+                  <li>That the strength of any arbitral system lies in the trust it commands;</li>
+                  <li>That the independence of arbitral institutions is a national asset; and</li>
+                  <li>That the measure of true reform is not by the number of conferences we hold, but by the predictability and confidence we deliver.</li>
+                </ul>
+                <p>
+                  Colleagues, Africa’s future in dispute resolution cannot be outsourced. It must be built by us, through us, and for us. When parties across continents choose to arbitrate in Kigali, Cairo, Abidjan, Cameroun, Johannesburg, Lagos, Accra or any part of Africa, not out of proximity, but out of confidence and credibility, then we will know that we have succeeded.
+                </p>
+                <p>
+                  Let this Conference be a reminder that arbitration is not just a process; it is a promise, a promise of fairness, of efficiency, and of justice that endures beyond jurisdiction.
+                </p>
+                <p className="font-medium text-indigo-800">
+                  May our deliberations over the next two days deepen that promise and strengthen the institutions that will uphold it.
+                </p>
+                <p className="font-bold">Thank you.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        <h3 className="text-lg font-semibold mt-8">Purpose of the Litigation Audit</h3>
-        <p className="mb-4 text-justify">
-          The audit was undertaken to provide the Bank with a clear, independent, and strategic evaluation of its litigation portfolio, consistent with the Bank&apos;s instructions of 14 July 2025. The core objectives were to assess:
-        </p>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li>The strength of the Bank&apos;s defence or claims in each matter.</li>
-          <li>The sufficiency and completeness of supporting documentation.</li>
-          <li>Legal, financial, procedural, operational, and reputational risks across the portfolio.</li>
-          <li>The accuracy of case statuses reported to the Bank.</li>
-          <li>Areas requiring immediate intervention; and</li>
-          <li>Improvements needed in litigation governance, counsel oversight, and documentation management.</li>
-        </ul>
-        <p className="mb-4 text-justify">
-          The audit further sought to evaluate external counsel performance, confirm procedural compliance, and develop recommendations that support a more proactive, structured, and risk-sensitive approach to litigation management.
-        </p>
+        {/* Goodwill Messages & Keynotes Grid */}
+        <section>
+          <h2 className="text-3xl font-bold text-indigo-900 mb-12 text-center">
+            Goodwill Messages & Keynote Addresses
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            
+            {/* Wang Chengjie */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col">
+              <div className="h-64 bg-gray-200 relative">
+                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Wang Chengjie</span>
+                </div>
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold tracking-wide uppercase">Goodwill Message</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Wang Chengjie</h3>
+                <p className="text-indigo-600 mb-4 text-sm font-medium">Vice Chairman/Secretary General, CIETAC</p>
+                <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                  Mr. Wang Chengjie is the Vice Chairman and Secretary-General of the China International Economic and Trade Arbitration Commission (CIETAC). With nearly 30 years of experience, he has played a pivotal role in shaping arbitration and mediation practice in China and beyond.
+                </p>
+              </div>
+            </div>
 
-        <h3 className="text-lg font-semibold mt-8">Scope of Work</h3>
-        <p className="mb-4 text-justify">
-          The scope of the audit encompassed the full breadth of the Bank&apos;s 348 litigation matters, including:
-        </p>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li><strong>190 matters</strong> before the High Court of Lagos State;</li>
-          <li><strong>134 matters</strong> before the Court of Appeal; and</li>
-          <li><strong>24 matters</strong> instituted by the Bank.</li>
-        </ul>
-        <p className="mb-4 text-justify">
-          The review covered active, dormant, legacy, and EndSARS-affected matters. It involved an examination of pleadings, motions, rulings, judgments, appeal records, facility and security documents, internal correspondence, and counsel reports. Particular attention was given to procedural posture, including pending appeals, the need for stays of proceedings, consolidation opportunities, dismissal applications, and reactivation of dormant matters.
-        </p>
-        <p className="mb-4 text-justify">
-          Counsel performance, reporting quality, strategic input, and filings were assessed, and each matter was evaluated for legal, financial, and reputational exposure. Clusters of related disputes, systemic issues, and high-priority cases were identified for focused management attention.
-        </p>
+            {/* Mazi Afam Osigwe */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col">
+              <div className="h-64 bg-gray-200 relative">
+                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Mazi Afam Osigwe</span>
+                </div>
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-xs font-semibold tracking-wide uppercase">Goodwill Message</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Mazi Afam Osigwe, SAN, FCArb</h3>
+                <p className="text-indigo-600 mb-4 text-sm font-medium">President, Nigerian Bar Association</p>
+                <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                  The President of the Nigerian Bar Association delivers a goodwill message, underscoring the critical partnership between the Bar and the arbitration community in advancing justice delivery.
+                </p>
+              </div>
+            </div>
 
-        <h3 className="text-lg font-semibold mt-8">Methodology</h3>
-        <p className="mb-4 text-justify">
-          The audit was executed using a structured framework designed to ensure independence, accuracy, and alignment with the Bank&apos;s strategic objectives. The methodology comprised the following elements:
-        </p>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li><strong>Engagement with the Bank:</strong> Initial engagements with the Legal and Remedial Units provided documentary baselines, clarified expectations, and established reporting protocols.</li>
-          <li><strong>Engagement with External Counsel:</strong> Information was obtained from the Bank&apos;s panel of law firms, including Punuka, F.O. Akinrele, Bayo Osipitan & Co., Kunle Ogunba & Associates, Pinheiro LP, G. Elias, Templars, Aluko & Oyebode, Paul Usoro & Co., among others.</li>
-          <li><strong>Court Verification and Independent Case Status Confirmation:</strong> Where discrepancies or gaps were identified, the audit team undertook court registry verification to obtain certified rulings and confirm case statuses.</li>
-          <li><strong>Consolidation, Case Profiling, and Risk Assessment:</strong> All information was consolidated into a unified database to assess documentary strength, procedural posture, prospects of success, and exposure.</li>
-          <li><strong>Reporting Framework:</strong> Findings were compiled into this Executive Summary, a detailed status report, and recommendations.</li>
-        </ul>
+            {/* Gov. Sanwo-Olu */}
+            <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col md:col-span-2 lg:col-span-1">
+              <div className="h-64 bg-gray-200 relative">
+                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Gov. Babajide Sanwo-Olu</span>
+                </div>
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 bg-green-100 text-green-800 rounded-full text-xs font-semibold tracking-wide uppercase">Chief Host Welcome Address</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">His Excellency, Mr. Babajide Olusola Sanwo-Olu</h3>
+                <p className="text-indigo-600 mb-4 text-sm font-medium">Executive Governor of Lagos State</p>
+                <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                  As the Chief Host, Governor Sanwo-Olu welcomes delegates to Lagos, the commercial nerve centre of Nigeria and a growing hub for international arbitration.
+                </p>
+              </div>
+            </div>
 
-        <hr className="my-8" />
+             {/* Anna Joubin-Bret */}
+             <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col">
+              <div className="h-64 bg-gray-200 relative">
+                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Anna Joubin-Bret</span>
+                </div>
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold tracking-wide uppercase">Keynote Address</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Anna Joubin-Bret</h3>
+                <p className="text-indigo-600 mb-4 text-sm font-medium">Secretary General, UNCITRAL</p>
+                <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                  Ms. Anna Joubin-Bret is the Secretary of the United Nations Commission on International Trade Law (UNCITRAL). She brings over three decades of experience in international investment law and arbitration.
+                </p>
+              </div>
+            </div>
 
-        <h3 className="text-lg font-semibold">Portfolio Overview, Litigation Themes, and Key Statistics</h3>
-        <p className="mb-4 text-justify">
-          The Bank&apos;s litigation portfolio reflects the breadth of its operations and the lasting impact of legacy obligations. While the Bank generally maintains a strong defence position supported by executed facility letters and perfected securities, several matters exhibit structural challenges including documentation gaps, inconsistent external counsel reporting, and dormant cases.
-        </p>
+             {/* Chief Lateef Fagbemi */}
+             <div className="bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 flex flex-col md:col-span-2">
+              <div className="h-64 bg-gray-200 relative">
+                 <div className="absolute inset-0 flex items-center justify-center text-gray-400 bg-gray-100">
+                  <span className="text-sm">Image: Chief Lateef Fagbemi</span>
+                </div>
+              </div>
+              <div className="p-8 flex-1 flex flex-col">
+                <div className="mb-4">
+                  <span className="inline-block px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-semibold tracking-wide uppercase">Keynote Address</span>
+                </div>
+                <h3 className="text-2xl font-bold text-gray-900 mb-2">Chief Lateef Olasunkanmi Fagbemi, SAN</h3>
+                <p className="text-indigo-600 mb-4 text-sm font-medium">Honourable Minister of Justice and Attorney General of the Federation</p>
+                <p className="text-gray-600 text-sm leading-relaxed flex-1">
+                  The Honourable Attorney General delivers a keynote address on the government's commitment to strengthening the legal framework for arbitration and ADR in Nigeria.
+                </p>
+              </div>
+            </div>
 
-        <h4 className="text-md font-semibold mt-6">Key Litigation Themes</h4>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li><strong>Loan Related Claims/Pre-Emptory Actions to Forestall Debt Recovery:</strong> The most common disputes involve suits from defaulting borrowers to restrain recovery efforts.</li>
-          <li><strong>High-Value Commercial Disputes:</strong> A smaller subset of matters involving large corporate facilities and structured finance contribute significantly to total exposure.</li>
-          <li><strong>Legacy Oceanic Bank and AMCON/ESRC-Mapped Matters:</strong> These cases often exhibit prolonged dormancy and missing records.</li>
-          <li><strong>Employment and Ex-Staff Class Actions:</strong> While individual exposure is modest, aggregated liability and reputational sensitivity are high.</li>
-          <li><strong>Operational Negligence and Reputational-Sensitive Claims:</strong> Matters involving regulatory correspondence or collateral handling require carefully managed responses.</li>
-          <li><strong>Real Property and Mortgage Litigation:</strong> Delays and competing title claims create operational complexity.</li>
-        </ul>
+          </div>
+        </section>
 
-        <h4 className="text-md font-semibold mt-6">Key Statistics</h4>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li>A substantial proportion of cases are defensive actions aimed at restraining enforcement.</li>
-          <li>Legacy matters display significant dormancy or procedural stagnation.</li>
-          <li>Many cases include strong Bank counterclaims.</li>
-          <li><strong>14 matters</strong> account for over <strong>₦150 billion</strong> in financial exposure.</li>
-          <li>Several matters present opportunities for discharge due to AMCON/ESRC assignments.</li>
-        </ul>
+        {/* Planning Committee */}
+        <section className="bg-indigo-900 text-white rounded-3xl p-8 md:p-12">
+          <h2 className="text-3xl font-bold text-center mb-12 border-b border-indigo-700 pb-4 inline-block mx-auto">
+            2025 Annual Conference Planning Committee
+          </h2>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+            <div className="bg-indigo-800/50 p-6 rounded-xl backdrop-blur-sm">
+              <h3 className="text-xl font-bold text-amber-300 mb-1">Chief Bolaji Ayorinde, OFR, SAN</h3>
+              <p className="text-indigo-200 text-sm uppercase tracking-wider">Chairman</p>
+            </div>
+            <div className="bg-indigo-800/50 p-6 rounded-xl backdrop-blur-sm">
+              <h3 className="text-xl font-bold text-amber-300 mb-1">Mrs. Shola Oshodi-John</h3>
+              <p className="text-indigo-200 text-sm uppercase tracking-wider">Co-Chair</p>
+            </div>
+            <div className="bg-indigo-800/50 p-6 rounded-xl backdrop-blur-sm">
+              <h3 className="text-xl font-bold text-amber-300 mb-1">Mrs. Obosa Akpata</h3>
+              <p className="text-indigo-200 text-sm uppercase tracking-wider">Co-Chair</p>
+            </div>
+          </div>
 
-        <hr className="my-8" />
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 text-center text-indigo-100 text-sm">
+            <p>Prof. Fabian Ajogwu, OFR, SAN</p>
+            <p>Mr. Olatunde Busari, SAN</p>
+            <p>Mrs. Funmi Roberts</p>
+            <p>Mr. Dele Aloko</p>
+            <p>Mr. Adebayo Adenipekun, SAN</p>
+            <p>Mr. Norrison Quakers, SAN</p>
+            <p>Mrs. Adedoyin Rhodes-Vivour, SAN</p>
+            <p>Prof. Paul Idornigie, SAN</p>
+            <p>Hon. Justice Olufunlola Adekeye (Rtd)</p>
+            <p>Mr. Moyosore Onigbanjo, SAN</p>
+            <p>Mr. Seun Abimbola, SAN</p>
+            <p>Dr. Adeyemi Agbelusi</p>
+          </div>
+        </section>
 
-        <h3 className="text-lg font-semibold">Key Findings and Systemic Risks Identified</h3>
-        <p className="mb-4 text-justify">
-          The audit reveals a generally strong litigation posture. However, systemic risks persist across five dimensions:
-        </p>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li><strong>Borrower Financial Distress and Market Conditions:</strong> Macroeconomic volatility has driven borrower defaults and litigation.</li>
-          <li><strong>Legacy Mergers and Consolidation Effects:</strong> Oceanic Bank-era matters contribute to weak documentation and procedural uncertainty.</li>
-          <li><strong>Litigation as a Negotiation Tool:</strong> Many suits are instituted to gain leverage in restructuring negotiations.</li>
-          <li><strong>Procedural Vulnerabilities:</strong> Risks include appeals without corresponding stay applications and inconsistent counsel reporting.</li>
-          <li><strong>Dormancy and Judicial Delays:</strong> Multiple matters adjourned <em>sine die</em> or awaiting reassignment pose contingent liability risks.</li>
-          <li><strong>High Financial Exposure:</strong> Fourteen matters exceed ₦150 billion in claims; class actions involve reputational sensitivity.</li>
-        </ul>
-
-        <h3 className="text-lg font-semibold mt-8">Strategic Observations</h3>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li>The Bank&apos;s strongest cases are recovery-based and supported by robust documentation.</li>
-          <li>Exposure is heavily concentrated in fourteen matters requiring elevated oversight.</li>
-          <li>A unified litigation governance structure is necessary to mitigate reporting gaps.</li>
-          <li>Several matters are suitable for discharge, settlement, or rationalisation.</li>
-          <li>Employment and class-action matters require sensitive handling due to reputational implications.</li>
-          <li>Related matters require a unified strategy to avoid inconsistency.</li>
-        </ul>
-
-        <h3 className="text-lg font-semibold mt-8">Immediate Priority Themes</h3>
-        <ul className="list-disc pl-6 mb-4 text-justify">
-          <li><strong>High-value matters</strong> exceeding ₦150 billion require bi-weekly reporting.</li>
-          <li><strong>Dormant and EndSARS-affected matters</strong> require reconstitution or dismissal strategies.</li>
-          <li><strong>Appeals without stays</strong> require immediate applications to avoid prejudicial trial court activity.</li>
-          <li><strong>AMCON/ESRC matters</strong> require discharge applications where the Bank is no longer a proper party.</li>
-          <li><strong>Class actions and staff-related claims</strong> require careful oversight.</li>
-          <li><strong>Counsel performance gaps</strong> require immediate escalation or reassignment.</li>
-        </ul>
-
-        <hr className="my-8" />
-
-        <h3 className="text-lg font-semibold">High Priority Matters and Exposure</h3>
-        <p className="mb-4 text-justify">
-          The Bank&apos;s highest financial, procedural, and reputational exposure is concentrated in fourteen matters with combined claims exceeding <strong>₦150 billion</strong>.
-        </p>
-
-        <div className="overflow-x-auto mb-8">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
-              <tr>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No.</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Case Name</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Claim Value (₦)</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Court</th>
-                <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Risk Level</th>
-              </tr>
-            </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Honeywell Flour Mills Plc v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">72,291,990,705</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Loan-related / Damages</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC / CA</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Energy Shield Petrochemical Ltd v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">58,004,533,138</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FX Facility Dispute</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Suru Worldwide Ventures (FHC)</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">36,581,478,352</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Loan / AMCON-linked</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">4</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Broad Communications Ltd v. Ecobank & Ors</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">22,500,000,000</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Corporate / Shares</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC / SC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">5</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Chief Ebi Odeigah v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">17,022,603,940</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Security / Shares</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Suru Worldwide Ventures (Lagos HC)</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">20,000,000,000</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Loan / AMCON</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lagos HC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">7</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Osigwe Foods v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">9,317,006,897</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Excess Charges / AMCON</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">8</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Wellsmart Drilling v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">6,171,000,000</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Recovery / Regulatory</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lagos HC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">9</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Bissados Nigeria Ltd v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,779,129,317</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Excess Charges / AMCON</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">10</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Xath Resources Ltd v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,104,336,250</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Agric Credit Scheme</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">FHC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">11</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Nocids Investment Nigeria Ltd v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3,009,833,876</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Credit / BOI Funds</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Lagos HC</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">12</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Olumayowa Vincent Ayoade v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2,783,112,917</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Employment</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">NICN</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Medium</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">13</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Kingsley Ubani & 221 Ors v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">2,230,000,000</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Staff Class Action</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">NICN</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">High (Reputational)</span>
-                </td>
-              </tr>
-              <tr>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">14</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">Uzoma Ihediohanma & 1,742 Ors v. Ecobank</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">1,146,470,394</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Legacy Staff Action</td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">NICN</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800">Medium–High</span>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <h3 className="text-lg font-semibold mt-8">Strategic Recommendations</h3>
-        <ol className="list-decimal pl-6 mb-4 text-justify">
-          <li className="mb-3">
-            <strong>Establishment of a Central Litigation Governance Framework:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Adopt a unified governance structure with a central Litigation Management Committee.</li>
-              <li>Implement a monthly portfolio review cycle and a centralised litigation dashboard.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Strengthening of External Counsel Management:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Enforce standardised service thresholds and a clear escalation regime for non-performance.</li>
-              <li>Reassign high-value matters to specialist firms where necessary.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Prioritisation and Active Management of High-Value Litigation:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Assign a dedicated case team and document a litigation strategy for each of the fourteen high-value matters.</li>
-              <li>Conduct bi-monthly reviews and scenario planning for these cases.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Rationalisation of the Litigation Portfolio:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Pursue negotiated settlements for low-value claims and file applications to strike out improperly constituted suits.</li>
-              <li>Seek discharge in matters where liabilities have been assigned to AMCON or ESRC.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Strengthened Appellate and Procedural Risk Management:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Adopt a mandatory protocol for immediate applications for stay of proceedings in all appealed matters.</li>
-              <li>Maintain a consolidated appellate tracker to monitor deadlines and progress.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Addressing Dormant, Lost-File, and Sine Die Matters:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Establish a dedicated task team to engage with courts to reconstitute files and relist appropriate matters.</li>
-              <li>Pursue summary or default judgments where claimants have abandoned their suits.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Improved Internal Coordination and Records Management:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Foster stronger coordination between Legal, Remedial, Risk, and Business Units.</li>
-              <li>Implement a unified document-management protocol for centrally stored case records.</li>
-            </ul>
-          </li>
-          <li className="mb-3">
-            <strong>Formal Litigation Risk Framework:</strong>
-            <ul className="list-disc pl-6 mt-1 text-justify">
-              <li>Adopt a formal framework for litigation risk assessment and reporting.</li>
-            </ul>
-          </li>
-        </ol>
       </div>
     </div>
   );
