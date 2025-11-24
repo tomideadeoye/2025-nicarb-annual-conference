@@ -45,26 +45,26 @@ export function ConferenceBrochure() {
             <div className="relative z-10 mb-12">
                 <div className="relative w-[350px] h-[450px]">
                     {/* Hard Shadow / Offset Background */}
-                    <div className="absolute top-5 left-5 w-full h-full bg-nicarb-900 z-0"></div>
+                    <div className="absolute top-5 left-5 w-full h-full bg-[#558b2f] z-0"></div>
                     
                     {/* Image */}
                     <img 
                         src={imageSrc} 
                         alt={name} 
-                        className="relative z-10 w-full h-full object-cover object-top shadow-sm"
+                        className="relative z-10 w-full h-full object-cover object-top shadow-sm border border-[#558b2f]"
                     />
                 </div>
             </div>
 
             {/* Text Information */}
             <div className="relative z-10 w-full max-w-3xl">
-                <div className="bg-nicarb-900 text-white py-8 px-10 rounded-lg shadow-xl border-b-4 border-nicarb-500 text-center">
-                    {honorific && <p className="text-sm uppercase tracking-[0.3em] text-nicarb-300 mb-3 font-medium">{honorific}</p>}
+                <div className="bg-[#558b2f] text-white py-8 px-10 rounded-lg shadow-xl border-b-4 border-[#7cb342] text-center">
+                    {honorific && <p className="text-sm uppercase tracking-[0.3em] text-white/90 mb-3 font-medium">{honorific}</p>}
                     <h2 className="text-3xl md:text-4xl font-bold font-serif mb-4 tracking-wide text-white">
-                        {name} {suffix && <span className="text-xl align-top text-nicarb-400 ml-2">{suffix}</span>}
+                        {name} {suffix && <span className="text-xl align-top text-[#aed581] ml-2">{suffix}</span>}
                     </h2>
-                    <div className="w-32 h-0.5 bg-gradient-to-r from-transparent via-nicarb-400 to-transparent mx-auto my-4"></div>
-                    <div className="text-base md:text-lg font-medium uppercase tracking-widest leading-relaxed text-nicarb-100">
+                    <div className="w-32 h-0.5 bg-gradient-to-r from-transparent via-white to-transparent mx-auto my-4"></div>
+                    <div className="text-base md:text-lg font-medium uppercase tracking-widest leading-relaxed text-white">
                         {title}
                     </div>
                 </div>
@@ -265,64 +265,37 @@ export function ConferenceBrochure() {
         pageNumber="05"
       />
 
-      {/* Page 06: Wang Chengjie & NBA President */}
-      <Page className="bg-white overflow-hidden border-t-8 border-b-8 border-nicarb-900">
-        <div className="flex-1 flex flex-col p-8 relative">
-            {/* Background Flags Effect (Subtle) */}
-            <div className="absolute inset-0 z-0 opacity-5">
-                <div className="absolute inset-0 bg-gradient-to-r from-green-800 via-white to-green-800"></div>
-            </div>
+      {/* Page 06: Wang Chengjie */}
+      <SinglePageProfile
+        imageSrc={wangChengjieProfile?.profilePictureUrl || "/attendee-images/MR. WANG CHENGJIE.png"}
+        name="MR. WANG CHENGJIE"
+        honorific="Keynote Speaker"
+        title="Vice Chairman and Secretary-General, China International Economic and Trade Arbitration Commission (CIETAC)"
+        bio="Mr. Wang Chengjie is the Vice Chairman and Secretary-General of the China International Economic and Trade Arbitration Commission (CIETAC) and the Arbitration Center Across the Straits (ACAS). He also serves as the President of the Asian Domain Name Dispute Resolution Centre (ADNDRC), Vice Chairman of the China Maritime Arbitration Commission (CMAC), and Committee Member of the Asia Pacific Regional Arbitration Group (APRAG). With nearly 30 years of experience in dispute resolution, Mr. Wang has played a pivotal role in shaping arbitration and mediation practice in China and beyond. He has overseen numerous institutional reforms and capacity-building initiatives that have enhanced the credibility and efficiency of international arbitration in Asia. As an arbitrator and mediator, he has presided over and participated in hundreds of domestic and international cases involving trade, investment, maritime, intellectual property, and technology-related disputes. Mr. Wang also represents China in major international arbitration forums, contributing to dialogue on the development of global dispute resolution standards. He frequently lectures at universities and professional conferences on arbitration law, international trade, and cross-border dispute settlement. Through his leadership, CIETAC continues to strengthen its position as a leading arbitral institution in the Asia-Pacific region."
+        pageNumber="06"
+      />
 
-            <div className="relative z-10 flex flex-col h-full justify-center gap-8">
-                
-                {/* Wang Chengjie */}
-                <div className="flex items-center gap-8 bg-white p-6 rounded-xl shadow-lg border border-gray-100">
-                    <div className="w-48 h-56 flex-shrink-0 border-2 border-nicarb-900 p-1 bg-white shadow-md">
-                        <img
-                            src={wangChengjieProfile?.profilePictureUrl || "/attendee-images/Wang Chengjie.jpg"}
-                            alt="Wang Chengjie"
-                            className="w-full h-full object-cover object-top"
-                        />
-                    </div>
-                    <div className="flex-1">
-                        <h2 className="text-2xl font-bold text-nicarb-900 font-serif mb-2">MR. WANG CHENGJIE</h2>
-                        <div className="w-16 h-1 bg-nicarb-500 mb-3"></div>
-                        <p className="text-gray-700 font-medium uppercase tracking-wide text-sm leading-relaxed">
-                            Vice Chairman and Secretary-General<br/>
-                            China International Economic and Trade Arbitration Commission (CIETAC)
-                        </p>
-                        <p className="text-xs text-gray-600 text-justify leading-snug mt-3">
-                            Mr. Wang Chengjie, who is the Vice Chairman and Secretary-General of China International Economic and Trade Arbitration Commission (CIETAC), Vice Chairman and Secretary-General of Arbitration Center Across the Straits (ACAS), President of Asian Domain Name Dispute Resolution Centre (ADNDRC), Committee member of Asia Pacific Regional Arbitration Group (APRAG) and Vice Chairman of China Maritime Arbitration Commission (CMAC). He is also arbitrator of many domestic and international arbitration institutes, mediator of mediation institutes including China Chamber of International Commerce, he has a rich experience in the field of dispute resolution for about 30 years.
-                        </p>
-                    </div>
-                </div>
-
-                {/* NBA President */}
-                <div className="flex items-center gap-8 bg-white p-6 rounded-xl shadow-lg border border-gray-100 flex-row-reverse text-right">
-                    <div className="w-48 h-56 flex-shrink-0 border-2 border-nicarb-900 p-1 bg-white shadow-md">
-                        <img 
-                            src="/attendee-images/NBA-President-Mazi-Afam-Osigwe.jpeg" 
-                            alt="Mazi Afam Osigwe" 
-                            className="w-full h-full object-cover object-top"
-                        />
-                    </div>
-                    <div className="flex-1">
-                        <h2 className="text-2xl font-bold text-nicarb-900 font-serif mb-2">MAZI AFAM OSIGWE <span className="text-lg text-nicarb-600">SAN, FCIArb (UK)</span></h2>
-                        <div className="w-16 h-1 bg-nicarb-500 mb-3 ml-auto"></div>
-                        <p className="text-gray-700 font-medium uppercase tracking-wide text-sm leading-relaxed">
-                            President<br/>
-                            Nigerian Bar Association (NBA)
-                        </p>
-                        <p className="text-xs text-gray-600 text-justify leading-snug mt-3">
-                            Mazi Afam Josiah Osigwe, SAN, is a distinguished legal practitioner, arbitrator, and the 32nd President of the Nigerian Bar Association (NBA), having assumed office in August 2024. A quintessential "Bar Man," he is renowned for his vast experience in legal practice and his longstanding commitment to the advancement of the legal profession in Nigeria. He graduated from the University of Nigeria, Enugu Campus, with a Bachelor of Laws (LL.B) in 1997 and was called to the Nigerian Bar in 1999. Demonstrating a commitment to continuous learning, he holds two Master of Laws (LL.M) degrees: one from the University of Jos (2010) and another in Transnational Commercial Practice from the Centre for International Legal Studies, Austria (in collaboration with Lazarski University, Poland). Mazi Osigwe began his legal career at the chambers of Chike Chigbue & Co. in Abuja. In 2002, he founded Law Forte, a full-service law firm where he serves as Senior Partner. His practice expertise spans Corporate and Commercial Law, Banking, Intellectual Property, Litigation, and Financial Crimes defense. He was appointed a Notary Public in 2006, became a Fellow of the Chartered Institute of Arbitrators (UK) in 2011, and was elevated to the prestigious rank of Senior Advocate of Nigeria (SAN) in December 2020. Prior to his election as President, Mazi Osigwe served the Bar in numerous critical capacities: General Secretary of the NBA (2014–2016), Chairman, NBA Abuja Branch (Unity Bar), and Life Bencher, serving on the Body of Benchers. He is widely recognized for his advocacy regarding the welfare of lawyers, pro bono representation for the indigent, and sports development within the legal community.
-                        </p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-        <Footer pageNumber="06" />
-      </Page>
+      {/* Page 07: NBA President */}
+      <SinglePageProfile
+        imageSrc="/attendee-images/NBA-President-Mazi-Afam-Osigwe.jpeg"
+        name="MAZI AFAM OSIGWE"
+        suffix="SAN, FCIArb (UK)"
+        honorific="Special Guest"
+        title="President, Nigerian Bar Association (NBA)"
+        bio={
+          <>
+            <p className="mb-3">Mazi Afam Josiah Osigwe, SAN, is a distinguished legal practitioner, arbitrator, and the 32nd President of the Nigerian Bar Association (NBA), having assumed office in August 2024. A quintessential "Bar Man," he is renowned for his vast experience in legal practice and his longstanding commitment to the advancement of the legal profession in Nigeria.</p>
+            <p className="mb-3"><strong>Education & Qualifications</strong></p>
+            <p className="mb-3">He graduated from the University of Nigeria, Enugu Campus, with a Bachelor of Laws (LL.B) in 1997 and was called to the Nigerian Bar in 1999. Demonstrating a commitment to continuous learning, he holds two Master of Laws (LL.M) degrees: one from the University of Jos (2010) and another in Transnational Commercial Practice from the Centre for International Legal Studies, Austria (in collaboration with Lazarski University, Poland).</p>
+            <p className="mb-3"><strong>Professional Career</strong></p>
+            <p className="mb-3">Mazi Osigwe began his legal career at the chambers of Chike Chigbue & Co. in Abuja. In 2002, he founded Law Forte, a full-service law firm where he serves as Senior Partner. His practice expertise spans Corporate and Commercial Law, Banking, Intellectual Property, Litigation, and Financial Crimes defense.</p>
+            <p className="mb-3">He was appointed a Notary Public in 2006. He became a Fellow of the Chartered Institute of Arbitrators (UK) in 2011. He was elevated to the prestigious rank of Senior Advocate of Nigeria (SAN) in December 2020.</p>
+            <p className="mb-3"><strong>Service to the Bar</strong></p>
+            <p>Prior to his election as President, Mazi Osigwe served the Bar in numerous critical capacities: General Secretary of the NBA (2014–2016), Chairman, NBA Abuja Branch (Unity Bar), and Life Bencher, serving on the Body of Benchers. He is widely recognized for his advocacy regarding the welfare of lawyers, pro bono representation for the indigent, and sports development within the legal community.</p>
+          </>
+        }
+        pageNumber="07"
+      />
 
       {/* Page 07: Governing Council */}
       <GoverningCouncilPage />

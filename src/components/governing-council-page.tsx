@@ -2,20 +2,35 @@ import React from 'react';
 import { Page } from './page';
 import { Footer } from './ui/footer';
 
-const CouncilMember = ({ name, title, imageSrc }: { name: string; title: string; imageSrc?: string }) => (
-  <div className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
-      {/* Image area - fixed height for consistency */}
-      <div className="w-full h-32 border-b border-gray-200 overflow-hidden">
+const CouncilMember = ({ name, title, imageSrc, imageScale, imagePosition }: { 
+  name: string; 
+  title: string; 
+  imageSrc?: string;
+  imageScale?: number;
+  imagePosition?: string;
+}) => (
+  <div className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
+      {/* Image area - reduced height for print */}
+      <div className="h-32 w-full relative overflow-hidden">
         {imageSrc ? (
-            <img src={imageSrc} alt={name} className="w-full h-full object-cover object-top" />
+            <img 
+              src={imageSrc} 
+              alt={name} 
+              className="w-full h-full object-cover object-top" 
+              style={imageScale ? { 
+                transform: `scale(${imageScale})`, 
+                transformOrigin: imagePosition || 'center top' 
+              } : {}}
+            />
         ) : (
-            <div className="w-full h-full bg-nicarb-50/30"></div>
+            <div className="w-full h-full bg-nicarb-50"></div>
         )}
       </div>
-      {/* Text area - fixed positioning */}
-      <div className="p-2 h-16 flex flex-col justify-start">
-          <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{name}</h3>
-          <p className="text-[7px] text-gray-600 leading-tight">{title}</p>
+      {/* Text sits in the grey area below */}
+      <div className="p-1.5 flex flex-col justify-start flex-grow text-center">
+          <h3 className="font-bold text-[9px] leading-tight mb-0.5 text-nicarb-900 uppercase">{name}</h3>
+          <div className="w-6 h-0.5 bg-nicarb-500 mx-auto mb-0.5"></div>
+          <p className="text-[7px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{title}</p>
       </div>
   </div>
 );
@@ -23,15 +38,15 @@ const CouncilMember = ({ name, title, imageSrc }: { name: string; title: string;
 const GoverningCouncilPage: React.FC = () => {
 
   return (
-    <Page className="p-8">
-      <div className="text-center mb-6">
+    <Page className="p-6">
+      <div className="text-center mb-4">
           <h2 className="text-2xl font-bold text-nicarb-900 mb-1">Governing Council Members</h2>
           <p className="text-nicarb-600 font-medium uppercase tracking-widest text-xs">The Nigerian Institute of Chartered Arbitrators</p>
           <div className="w-20 h-0.5 bg-nicarb-500 mx-auto mt-2"></div>
       </div>
 
-      {/* Cell-like Grid for Council Members */}
-      <div className="grid grid-cols-4 md:grid-cols-5 border-t border-l border-nicarb-200">
+      {/* Modern Grid for Council Members */}
+      <div className="grid grid-cols-4 gap-3">
           <CouncilMember
               name="Prof. Fabian Ajogwu, OFR, SAN, FCArb"
               title="President/Chairman of Council & Senior Partner, KENNA"
@@ -46,6 +61,8 @@ const GoverningCouncilPage: React.FC = () => {
               name="Mr. Mike Igbokwe, SAN, FCArb"
               title="Senior Counsel, Mike Igbokwe (SAN) & Co."
               imageSrc="/attendee-images/Mike-Igbokwe-255x270.jpg"
+              imageScale={0.75}
+              imagePosition="center 20%"
           />
           <CouncilMember
               name="Prof. Taiwo Osipitan, SAN, FCArb"
@@ -66,6 +83,7 @@ const GoverningCouncilPage: React.FC = () => {
               name="Mr. Omoruyi Omonuwa, OFR, SAN, FCArb"
               title="Principal Counsel, O. A. Omonuwa (SAN) & Co."
               imageSrc="/attendee-images/Mr. Omoruyi Omonuwa, OFR, SAN, FCArb.jpg"
+              imageScale={0.8}
           />
           <CouncilMember
               name="Dr. Adebayo Adenipekun, SAN, FCArb"
@@ -81,16 +99,20 @@ const GoverningCouncilPage: React.FC = () => {
               name="Prof. Damilola Olawuyi, SAN, FCArb"
               title="Deputy Vice-Chancellor, Afe Babalola University"
               imageSrc="/attendee-images/Prof. Damilola Olawuyi, SAN, FCArb.webp"
+              imageScale={0.85}
           />
           <CouncilMember
               name="Mr. Rafiu A. Lawal-Rabana, SAN, FCArb"
               title="Principal, R.A. Lawal-Rabana & Co."
               imageSrc="/attendee-images/Mr. Rafiu A. Lawal-Rabana, SAN, FCArb.webp"
+              imageScale={0.8}
           />
           <CouncilMember
               name="Chief Sebastine Tartenger Hon, SAN, FCArb"
               title="Managing Solicitor/Head, S. T. Hon (SAN) & Co."
               imageSrc="/attendee-images/Chief Sebastine Tartenger Hon, SAN, FCArb.webp"
+              imageScale={0.7}
+              imagePosition="center 15%"
           />
           <CouncilMember
               name="Mrs. Priscila Ogwemoh, FCArb"
@@ -101,6 +123,8 @@ const GoverningCouncilPage: React.FC = () => {
               name="Hon. Justice Rita Nosakhare Pemu JCA, FCArb (Rtd)"
               title=""
               imageSrc="/attendee-images/Hon. Justice Rita Nosakhare Pemu JCA, FCArb (Rtd).png"
+              imageScale={0.75}
+              imagePosition="center 25%"
           />
           <CouncilMember
               name="Engr. Kashim Abdul Alli, FCArb"
