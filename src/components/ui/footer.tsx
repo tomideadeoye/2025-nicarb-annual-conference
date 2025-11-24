@@ -9,9 +9,11 @@
         </div>
 
         <div className="flex items-center">
-            <div className="w-10 h-10 rounded-full bg-nicarb-900 text-white flex items-center justify-center font-bold border-2 border-nicarb-500 shadow-sm text-sm">
-                46
-            </div>
+            <img 
+                src="/attendee-images/46th year logog.png" 
+                alt="46th Year Anniversary" 
+                className="h-14 w-auto object-contain"
+            />
         </div>
     </div>
   );

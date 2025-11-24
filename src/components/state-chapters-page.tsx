@@ -25,30 +25,33 @@ export function StateChaptersPage() {
   ];
 
   return (
-    <Page className="bg-white p-10 flex flex-col">
+    <Page className="bg-white p-8 flex flex-col">
       <div className="flex-1">
-        <h2 className="text-2xl font-bold text-center mb-6 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-3 inline-block w-full">
+        <h2 className="text-2xl font-bold text-center mb-4 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
           NICArb State Chapters
         </h2>
-        <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-8">
+        <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-6">
           Chairpersons
         </p>
         
-        {/* Cell-like Grid for State Chapters */}
-        <div className="grid grid-cols-4 md:grid-cols-5 border-t border-l border-nicarb-200">
+        {/* Full Bleed Card Grid for State Chapters */}
+        <div className="grid grid-cols-5 gap-3">
           {stateChapters.map((chapter, idx) => (
-            <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
+            <div key={idx} className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
               {/* Image area - fixed height for consistency */}
-              <div className="w-full h-32 border-b border-gray-200 overflow-hidden">
+              <div className="w-full h-24 relative overflow-hidden">
                 {chapter.imageSrc ? (
                   <img src={chapter.imageSrc} alt={chapter.chairperson} className="w-full h-full object-cover object-top" />
                 ) : (
-                  <div className="w-full h-full bg-nicarb-50/30"></div>
+                  <div className="w-full h-full bg-nicarb-50/30 flex items-center justify-center">
+                      <span className="text-[8px] text-nicarb-300 font-bold uppercase">No Image</span>
+                  </div>
                 )}
               </div>
               {/* Text area - fixed positioning */}
-              <div className="p-2 h-16 flex flex-col justify-start">
+              <div className="p-1.5 flex flex-col justify-start flex-grow text-center">
                 <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{chapter.state}</h3>
+                <div className="w-4 h-0.5 bg-nicarb-500 mx-auto mb-1"></div>
                 <p className="text-[7px] text-gray-600 leading-tight">{chapter.chairperson}</p>
               </div>
             </div>

@@ -84,42 +84,53 @@ export function PlanningCommitteePage() {
     <>
         {/* Page 20: Leadership & Chairs */}
         <Page className="bg-white text-nicarb-900 p-12 flex flex-col">
-            <div className="flex-1 flex flex-col">
-                <h2 className="text-3xl font-bold text-center mb-12 border-b-4 border-nicarb-500 pb-4 inline-block w-full text-nicarb-900 font-serif">
+            <div className="flex-1 flex flex-col justify-center">
+                <h2 className="text-2xl font-bold text-center mb-6 border-b-4 border-nicarb-500 pb-2 inline-block w-full text-nicarb-900 font-serif">
                     2025 ANNUAL CONFERENCE PLANNING COMMITTEE
                 </h2>
                 
-                {/* Leadership - Two main leaders on top */}
-                <div className="mb-12">
-                    <div className="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
-                        {leadership.map((leader, idx) => (
-                            <div key={idx} className="flex flex-col border border-nicarb-200 bg-gray-50">
-                                {/* Image area - fixed height */}
-                                <div className="w-full h-48 border-b border-gray-200 overflow-hidden bg-nicarb-50">
-                                    <img src={leader.imageSrc} alt={leader.name} className="w-full h-full object-contain" />
-                                </div>
-                                {/* Text area */}
-                                <div className="p-4 flex flex-col justify-start min-h-[80px]">
-                                    <h3 className="text-sm font-bold text-nicarb-900 mb-2 leading-tight uppercase">{leader.name}</h3>
-                                    <p className="text-nicarb-600 text-xs uppercase tracking-wider font-bold">{leader.role}</p>
-                                </div>
+                {/* Leadership - Flex Row to constrain width */}
+                <div className="flex justify-center gap-6 mb-6 w-full">
+                    {leadership.map((leader, idx) => (
+                        <div key={idx} className="w-64 bg-gray-50 overflow-hidden flex flex-col shadow-sm border border-gray-100">
+                            {/* Image fits top half perfectly - Fixed Height ~256px */}
+                            <div className="h-64 w-full relative overflow-hidden">
+                                <img 
+                                    src={leader.imageSrc} 
+                                    alt={leader.name} 
+                                    className="w-full h-full object-cover object-top"
+                                    style={leader.name.includes("BOLAJI") ? { transform: 'scale(1.3)', transformOrigin: 'center 30%' } : {}}
+                                />
                             </div>
-                        ))}
-                    </div>
+
+                            {/* Text sits in the grey area below */}
+                            <div className="p-3 flex flex-col justify-start flex-grow text-center">
+                                <h3 className="font-bold text-sm leading-tight mb-2 text-nicarb-900 uppercase">{leader.name}</h3>
+                                <div className="w-12 h-0.5 bg-nicarb-500 mx-auto mb-2"></div>
+                                <p className="text-[9px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{leader.role}</p>
+                            </div>
+                        </div>
+                    ))}
                 </div>
 
                 {/* Sub-Committee Chairs - 3 column grid */}
-                <div className="grid grid-cols-3 border-t border-l border-nicarb-200">
+                <div className="grid grid-cols-3 gap-4">
                     {subCommitteeChairs.map((chair, idx) => (
-                        <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
-                            {/* Image area - fixed height for consistency */}
-                            <div className="w-full h-32 border-b border-gray-200 overflow-hidden bg-nicarb-50">
-                                <img src={chair.imageSrc} alt={chair.name} className="w-full h-full object-contain" />
+                        <div key={idx} className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
+                            {/* Image fits top half perfectly - Fixed Height ~160px */}
+                            <div className="h-40 w-full relative overflow-hidden">
+                                <img 
+                                    src={chair.imageSrc} 
+                                    alt={chair.name} 
+                                    className="w-full h-full object-cover object-top" 
+                                />
                             </div>
-                            {/* Text area - fixed positioning */}
-                            <div className="p-2 h-20 flex flex-col justify-start">
-                                <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{chair.name}</h3>
-                                <p className="text-nicarb-500 text-[7px] uppercase tracking-wider font-medium leading-tight">{chair.role}</p>
+
+                            {/* Text sits in the grey area below */}
+                            <div className="p-2 flex flex-col justify-start flex-grow text-center">
+                                <h3 className="font-bold text-[10px] leading-tight mb-1 text-nicarb-900 uppercase">{chair.name}</h3>
+                                <div className="w-8 h-0.5 bg-nicarb-500 mx-auto mb-1"></div>
+                                <p className="text-[8px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{chair.role}</p>
                             </div>
                         </div>
                     ))}
@@ -129,23 +140,23 @@ export function PlanningCommitteePage() {
         </Page>
 
         {/* Page 21: Members */}
-        <Page className="bg-white text-nicarb-900 p-12 flex flex-col">
+        <Page className="bg-white text-nicarb-900 p-8 flex flex-col">
             <div className="flex-1 flex flex-col">
-                <h2 className="text-2xl font-bold text-center mb-8 border-b-2 border-nicarb-200 pb-4 inline-block w-full text-nicarb-500 uppercase tracking-widest">
+                <h2 className="text-xl font-bold text-center mb-4 border-b-2 border-nicarb-200 pb-2 inline-block w-full text-nicarb-500 uppercase tracking-widest">
                     Committee Members
                 </h2>
                 
-                {/* Cell-like Grid for Members */}
-                <div className="grid grid-cols-4 md:grid-cols-5 border-t border-l border-nicarb-200">
+                {/* Full Bleed Card Grid for Members - 5 Columns */}
+                <div className="grid grid-cols-5 gap-3">
                     {members.map((member, idx) => (
-                        <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
-                            {/* Image area - fixed height for consistency */}
-                            <div className="w-full h-32 border-b border-gray-200 overflow-hidden">
+                        <div key={idx} className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
+                            {/* Image area - Reduced height */}
+                            <div className="w-full h-24 relative overflow-hidden">
                                 <img src={member.imageSrc} alt={member.name} className="w-full h-full object-cover object-top" />
                             </div>
-                            {/* Text area - fixed positioning */}
-                            <div className="p-2 h-16 flex flex-col justify-start">
-                                <p className="text-[8px] font-bold text-nicarb-900 leading-tight uppercase">{member.name}</p>
+                            {/* Text area - Reduced height and padding */}
+                            <div className="p-1.5 flex flex-col justify-start flex-grow text-center">
+                                <p className="text-[7px] font-bold text-nicarb-900 leading-tight uppercase">{member.name}</p>
                             </div>
                         </div>
                     ))}

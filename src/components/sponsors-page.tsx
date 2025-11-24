@@ -100,13 +100,13 @@ export function SponsorsPage() {
       </Page>
 
       {/* Page 25: Other Sponsors & Partners */}
-      <Page className="bg-white p-12 flex flex-col">
+      <Page className="bg-white p-8 flex flex-col">
           <div className="flex-1">
-            <h2 className="text-2xl font-bold text-center mb-12 text-nicarb-500 uppercase tracking-widest">
+            <h2 className="text-2xl font-bold text-center mb-8 text-nicarb-500 uppercase tracking-widest">
                 Our Esteemed Partners
             </h2>
             
-            <div className="grid grid-cols-3 md:grid-cols-4 gap-8 mb-16 items-center justify-items-center">
+            <div className="grid grid-cols-4 md:grid-cols-5 gap-4 mb-8 items-center justify-items-center">
                 {partners.map((partner, i) => (
                     <div 
                         key={i} 

@@ -41,16 +41,18 @@ export function ConferenceBrochure() {
                 <div className="absolute inset-0 bg-gradient-to-r from-green-800 via-white to-green-800"></div>
             </div>
 
-            {/* Portrait Section */}
-            <div className="relative z-10 mb-8">
-                <div className="p-3 bg-white shadow-2xl border-4 border-double border-nicarb-800/50 rounded-sm">
-                    <div className="border-2 border-nicarb-900 p-1">
-                        <img 
-                            src={imageSrc} 
-                            alt={name} 
-                            className="w-[350px] h-[450px] object-cover object-top shadow-inner"
-                        />
-                    </div>
+            {/* Portrait Section - Option B: Architectural Offset */}
+            <div className="relative z-10 mb-12">
+                <div className="relative w-[350px] h-[450px]">
+                    {/* Hard Shadow / Offset Background */}
+                    <div className="absolute top-5 left-5 w-full h-full bg-nicarb-900 z-0"></div>
+                    
+                    {/* Image */}
+                    <img 
+                        src={imageSrc} 
+                        alt={name} 
+                        className="relative z-10 w-full h-full object-cover object-top shadow-sm"
+                    />
                 </div>
             </div>
 
@@ -99,11 +101,14 @@ export function ConferenceBrochure() {
                 <div className="absolute inset-0 bg-gradient-to-b from-nicarb-900/10 to-transparent"></div>
             </div>
             
-            <div className="relative z-10 h-full aspect-[3/4] shadow-2xl border-4 border-white">
+            <div className="relative z-10 h-full aspect-[3/4]">
+                 {/* Hard Shadow / Offset Background */}
+                 <div className="absolute top-4 left-4 w-full h-full bg-nicarb-900 z-0"></div>
+                 
                  <img 
                     src={imageSrc} 
                     alt={name} 
-                    className="w-full h-full object-cover object-top"
+                    className="relative z-10 w-full h-full object-cover object-top shadow-sm"
                 />
             </div>
         </div>
