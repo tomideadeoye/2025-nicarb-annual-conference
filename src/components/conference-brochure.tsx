@@ -167,14 +167,16 @@ export function ConferenceBrochure() {
         </div>
 
         {moderator && (
-            <div className="mt-8 bg-nicarb-50 p-4 rounded-lg border border-nicarb-100">
-                <h3 className="text-xs font-bold text-nicarb-500 uppercase tracking-widest mb-3">Moderator</h3>
+            <div className="mt-6 bg-nicarb-50 p-4 rounded-lg border border-nicarb-100">
                 <div className="flex gap-4 items-start">
                      <div className="w-24 h-32 bg-gray-200 flex-shrink-0 border border-nicarb-200 shadow-sm overflow-hidden">
                         <img src={moderator.imageSrc} alt={moderator.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1">
-                        <h3 className="text-sm font-bold text-nicarb-900 mb-1">{moderator.name}</h3>
+                        <div className="flex items-center gap-2 mb-1">
+                            <h3 className="text-sm font-bold text-nicarb-900">{moderator.name}</h3>
+                            <span className="px-2 py-0.5 bg-nicarb-500 text-white text-[9px] font-bold uppercase tracking-wider rounded-sm">Moderator</span>
+                        </div>
                         <p className="text-xs text-gray-600 text-justify leading-snug">{moderator.bio}</p>
                     </div>
                 </div>

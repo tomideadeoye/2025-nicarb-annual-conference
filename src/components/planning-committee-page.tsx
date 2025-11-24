@@ -95,7 +95,7 @@ export function PlanningCommitteePage() {
                         {leadership.map((leader, idx) => (
                             <div key={idx} className="flex flex-col border border-nicarb-200 bg-gray-50">
                                 {/* Image area - fixed height */}
-                                <div className="w-full h-48 border-b border-gray-200 overflow-hidden bg-white">
+                                <div className="w-full h-48 border-b border-gray-200 overflow-hidden bg-nicarb-50">
                                     <img src={leader.imageSrc} alt={leader.name} className="w-full h-full object-contain" />
                                 </div>
                                 {/* Text area */}
@@ -113,7 +113,7 @@ export function PlanningCommitteePage() {
                     {subCommitteeChairs.map((chair, idx) => (
                         <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
                             {/* Image area - fixed height for consistency */}
-                            <div className="w-full h-32 border-b border-gray-200 overflow-hidden bg-white">
+                            <div className="w-full h-32 border-b border-gray-200 overflow-hidden bg-nicarb-50">
                                 <img src={chair.imageSrc} alt={chair.name} className="w-full h-full object-contain" />
                             </div>
                             {/* Text area - fixed positioning */}

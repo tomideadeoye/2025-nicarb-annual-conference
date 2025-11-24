@@ -3,18 +3,20 @@ import { Page } from './page';
 import { Footer } from './ui/footer';
 
 const CouncilMember = ({ name, title, imageSrc }: { name: string; title: string; imageSrc?: string }) => (
-  <div className="flex flex-col items-center p-2 border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors h-full">
-      <div className="aspect-square w-full mb-2 border border-gray-200">
+  <div className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
+      {/* Image area - fixed height for consistency */}
+      <div className="w-full h-32 border-b border-gray-200 overflow-hidden">
         {imageSrc ? (
-            <img src={imageSrc} alt={name} className="w-full h-full object-cover" />
+            <img src={imageSrc} alt={name} className="w-full h-full object-cover object-top" />
         ) : (
-            <div className="w-full h-full flex items-center justify-center text-nicarb-300 bg-nicarb-50">
-                <span className="text-xs">Photo</span>
-            </div>
+            <div className="w-full h-full bg-nicarb-50/30"></div>
         )}
       </div>
-      <h3 className="text-[9px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{name}</h3>
-      <p className="text-[7px] text-gray-600 leading-tight">{title}</p>
+      {/* Text area - fixed positioning */}
+      <div className="p-2 h-16 flex flex-col justify-start">
+          <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{name}</h3>
+          <p className="text-[7px] text-gray-600 leading-tight">{title}</p>
+      </div>
   </div>
 );
 
