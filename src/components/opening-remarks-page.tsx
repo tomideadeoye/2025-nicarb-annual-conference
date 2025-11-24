@@ -67,7 +67,7 @@ const OpeningRemarksPage: React.FC = () => {
           </p>
           <p className="font-bold mt-2">Thank you.</p>
       </div>
-      <Footer pageNumber="09" />
+      <Footer pageNumber="13" />
     </Page>
   );
 };

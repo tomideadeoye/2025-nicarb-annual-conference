@@ -19,15 +19,15 @@ export const CoverPage = () => {
         <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#064802] via-[#a9ce46] to-[#064802] z-50"></div>
 
         {/* Top Section: Header */}
-        <div className="relative z-10 pt-16 px-12 flex justify-between items-center w-full">
+        <div className="relative z-10 pt-16 px-12 flex justify-center items-center w-full">
             
-            {/* Main Logo */}
-            <div className="w-48 h-auto relative">
-                <img src="/NICARB-LOGO-GREEN-BOLD.webp" alt="NICArb Logo" className="w-full object-contain drop-shadow-sm" />
+            {/* Main Logo - Centered */}
+            <div className="w-64 h-auto relative flex justify-center">
+                <img src="/client-logo/NICARB LOGO Green Text.png" alt="NICArb Logo" className="w-full max-w-xs object-contain drop-shadow-sm" />
             </div>
 
             {/* 46 Years Badge - Refined */}
-            <div className="flex flex-col items-center justify-center">
+            {/* <div className="flex flex-col items-center justify-center">
                 <div className="relative w-28 h-28 flex items-center justify-center bg-white shadow-lg rounded-full border border-gray-100">
                     <div className="absolute inset-2 border border-[#a9ce46] rounded-full"></div>
                     <div className="flex flex-col items-center justify-center leading-none text-[#064802]">
@@ -35,7 +35,7 @@ export const CoverPage = () => {
                         <span className="text-[0.65rem] uppercase tracking-widest font-semibold mt-1 text-gray-500">Years</span>
                     </div>
                 </div>
-            </div>
+            </div> */}
         </div>
 
         {/* Center Section: Hero Typography */}
@@ -62,7 +62,7 @@ export const CoverPage = () => {
 
             {/* Tagline */}
             <h3 className="font-serif italic text-2xl md:text-3xl text-gray-600 text-center">
-                "Charting a New Path"
+                &quot;Charting a New Path&quot;
             </h3>
 
         </div>

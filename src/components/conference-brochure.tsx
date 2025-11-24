@@ -297,7 +297,7 @@ export function ConferenceBrochure() {
         pageNumber="07"
       />
 
-      {/* Page 07: Governing Council */}
+      {/* Page 08: Governing Council */}
       <GoverningCouncilPage />
 
       {/* Page 09: Schedule Day 1 - Part 1 */}
@@ -305,7 +305,7 @@ export function ConferenceBrochure() {
         <div className="text-sm">
             <Day1SchedulePart1 />
         </div>
-        <Footer pageNumber="10" />
+        <Footer pageNumber="09" />
       </Page>
 
       {/* Page 10: Schedule Day 1 - Part 2 */}
@@ -313,7 +313,7 @@ export function ConferenceBrochure() {
         <div className="text-sm">
             <Day1SchedulePart2 />
         </div>
-        <Footer pageNumber="11" />
+        <Footer pageNumber="10" />
       </Page>
 
       {/* Page 11: Schedule Day 2 */}
@@ -321,20 +321,20 @@ export function ConferenceBrochure() {
         <div className="text-sm">
             <Day2Schedule />
         </div>
-        <Footer pageNumber="12" />
+        <Footer pageNumber="11" />
       </Page>
 
-      {/* Page 08: Welcome Address */}
+      {/* Page 12: Welcome Address */}
       <WelcomeAddressPage />
 
-      {/* Page 09: Opening Remarks */}
+      {/* Page 13: Opening Remarks */}
       <OpeningRemarksPage />
 
-      {/* Page 12: Session 1 */}
+      {/* Page 14: Session 1 */}
       <SessionPage 
         number="One"
         title="STRENGTHENING INSTITUTIONAL ARBITRATION AND ADR IN AFRICA: CHARTING A NEW PATH"
-        pageNumber="12"
+        pageNumber="14"
         panelists={[
             {
                 name: "HON. JUSTICE AISHA MOHAMMED USMAN",
@@ -365,11 +365,11 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 13: Session 2 */}
+      {/* Page 15: Session 2 */}
       <SessionPage 
         number="Two"
         title="EFFECTIVE MANAGEMENT AND RESOLUTION OF DISPUTES IN THE ENERGY, OIL & GAS SECTORS"
-        pageNumber="13"
+        pageNumber="15"
         panelists={[
             {
                 name: "PROF. YINKA OMOROGBE, SAN",
@@ -399,11 +399,11 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 14: Session 3 */}
+      {/* Page 16: Session 3 */}
       <SessionPage 
         number="Three"
         title="CONSTRUCTION AND INFRASTRUCTURE INVESTMENT DISPUTES"
-        pageNumber="14"
+        pageNumber="16"
         panelists={[
             {
                 name: "AHMED ABDEL-HAKAM",
@@ -438,11 +438,11 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 15: Session 4 */}
+      {/* Page 17: Session 4 */}
       <SessionPage 
         number="Four"
         title="CROSS-BORDER LENDING AND DEBT RECOVERY: INSTITUTIONAL ARBITRATION IN BANKING, FINANCE, AND FINTECH DISPUTES"
-        pageNumber="15"
+        pageNumber="17"
         panelists={[
             {
                 name: "NOSAKHARE AGUEBOR",
@@ -472,11 +472,11 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 16: Young NICArb */}
+      {/* Page 18: Young NICArb */}
       <SessionPage 
         number="Young NICArb"
         title="EARLY RISER SESSION: THE ROLE OF YOUNG ARBITRATORS IN PROMOTING ADR AWARENESS"
-        pageNumber="16"
+        pageNumber="18"
         panelists={[
             {
                 name: "TOHEEB AMUDA",
@@ -506,11 +506,11 @@ export function ConferenceBrochure() {
         }}
       />
       
-      {/* Page 17: Session 5 */}
+      {/* Page 19: Session 5 */}
       <SessionPage 
         number="Five"
         title="THE CASE FOR INSTITUTIONAL MEDIATION AND COLLABORATION BETWEEN INSTITUTES IN DISPUTE RESOLUTION"
-        pageNumber="17"
+        pageNumber="19"
         panelists={[
             {
                 name: "TAT LIM",
@@ -540,11 +540,11 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 18: Session 6 */}
+      {/* Page 20: Session 6 */}
       <SessionPage 
         number="Six"
         title="ARBITRATION AND THE COURTS: ENHANCING DOMESTIC AND INTERNATIONAL ARBITRATION/ADR IN AFRICA"
-        pageNumber="18"
+        pageNumber="20"
         panelists={[
             {
                 name: "HON. JUSTICE JUMOKE PEDRO",
@@ -569,11 +569,11 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 19: Session 7 (Ethics) */}
+      {/* Page 21: Session 7 (Ethics) */}
       <SessionPage 
         number="Seven"
         title="ETHICS, AND EVERYTHING IN-BETWEEN IN DOMESTIC, INTERNATIONAL ARBITRATION AND ADR"
-        pageNumber="19"
+        pageNumber="21"
         panelists={[
             {
                 name: "HON. JUSTICE HADIZA SHAGARI",
@@ -603,13 +603,13 @@ export function ConferenceBrochure() {
         }}
       />
 
-      {/* Page 20-21: Planning Committee */}
+      {/* Page 22-23: Planning Committee */}
       <PlanningCommitteePage />
 
-      {/* Page 22: State Chapters */}
+      {/* Page 24: State Chapters */}
       <StateChaptersPage />
 
-      {/* Pages 23-25: Sponsors */}
+      {/* Pages 25-27: Sponsors */}
       <SponsorsPage />
 
     </div>

@@ -142,9 +142,11 @@ export function PlanningCommitteePage() {
         {/* Page 21: Members */}
         <Page className="bg-white text-nicarb-900 p-8 flex flex-col">
             <div className="flex-1 flex flex-col">
-                <h2 className="text-xl font-bold text-center mb-4 border-b-2 border-nicarb-200 pb-2 inline-block w-full text-nicarb-500 uppercase tracking-widest">
-                    Committee Members
-                </h2>
+                <div className="flex justify-center mb-12">
+                  <h2 className="text-3xl font-bold text-center text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-4">
+                      COMMITTEE MEMBERS
+                  </h2>
+                </div>
                 
                 {/* Full Bleed Card Grid for Members - 5 Columns */}
                 <div className="grid grid-cols-5 gap-3">

@@ -142,7 +142,7 @@ const GoverningCouncilPage: React.FC = () => {
               imageSrc="/attendee-images/Mrs. Shola Oshodi-John, LLB,.jpeg"
           />
       </div>
-      <Footer pageNumber="06" />
+      <Footer pageNumber="08" />
     </Page>
   );
 };

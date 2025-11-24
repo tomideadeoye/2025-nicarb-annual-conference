@@ -50,7 +50,7 @@ const WelcomeAddressPage: React.FC = () => {
           To our valued partners and delegates, we extend our heartfelt gratitude. Your unwavering support, commitment, and belief in our vision have played an immeasurable role in our journey and in the success of this conference. Thank you for your dedication to NICArb, and for your continued partnership in the mission to build a stronger, more peaceful, and more prosperous Africa.
         </p>
       </div>
-      <Footer pageNumber="08" />
+      <Footer pageNumber="12" />
     </Page>
   );
 };
