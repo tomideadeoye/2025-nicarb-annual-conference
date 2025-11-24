@@ -129,7 +129,7 @@ export const CoverPage = () => {
                 {/* Venue */}
                 <div className="flex items-center gap-2 text-gray-600 font-medium z-20">
                     <MapPin className="w-5 h-5 text-[#559203]" />
-                    <span>Eko Hotels & Suites, Victoria Island, Lagos</span>
+                    <span>CIVIC CENTRE, Victoria Island, Lagos</span>
                 </div>
 
                 {/* Contact Bar */}

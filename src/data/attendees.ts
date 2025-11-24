@@ -14,9 +14,9 @@ export interface AttendeeProfile {
   };
 }
 
-export const attendeeProfiles: AttendeeProfile[] = [
+export const attendeeProfiles: Record<string, AttendeeProfile> = {
   // Planning Committee
-  {
+  'bolaji-ayorinde': {
     id: 'bolaji-ayorinde',
     name: 'Chief Bolaji Ayorinde, OFR, SAN, FCArb',
     title: 'Chairman, 2025 Annual Conference Planning Committee',
@@ -29,7 +29,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
       linkedin: 'https://www.linkedin.com/in/bolaji-ayorinde-2a9911275'
     }
   },
-  {
+  'shola-oshodi-john': {
     id: 'shola-oshodi-john',
     name: 'Mrs. Shola Oshodi-John',
     title: 'Co-Chair',
@@ -38,7 +38,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'obosa-akpata': {
     id: 'obosa-akpata',
     name: 'Mrs. Obosa Akpata',
     title: 'Co-Chair',
@@ -49,7 +49,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
   },
   
   // Keynote Speakers
-  {
+  'fabian-ajogwu': {
     id: 'fabian-ajogwu',
     name: 'Professor Fabian Ajogwu, OFR, SAN',
     title: 'President/Chairman, NICArb',
@@ -62,27 +62,27 @@ export const attendeeProfiles: AttendeeProfile[] = [
       linkedin: 'https://www.linkedin.com/in/prof-fabian-ajogwu-san-40909475/?originalSubdomain=ng'
     }
   },
-  {
+  'wang-chengjie': {
     id: 'wang-chengjie',
     name: 'Wang Chengjie',
     title: 'Vice Chairman/Secretary General',
     organization: 'CIETAC',
-    bio: 'Vice Chairman and Secretary-General of the China International Economic and Trade Arbitration Commission (CIETAC). With nearly 30 years of experience, he has played a pivotal role in shaping arbitration and mediation practice in China and beyond.',
-    profilePictureUrl: '/attendee-images/WANG CHENGJIE.jpg',
+    bio: 'Mr. Wang Chengjie is the Vice Chairman and Secretary-General of the China International Economic and Trade Arbitration Commission (CIETAC) and the Arbitration Center Across the Straits (ACAS). He also serves as the President of the Asian Domain Name Dispute Resolution Centre (ADNDRC), Vice Chairman of the China Maritime Arbitration Commission (CMAC), and Committee Member of the Asia Pacific Regional Arbitration Group (APRAG). With nearly 30 years of experience in dispute resolution, Mr. Wang has played a pivotal role in shaping arbitration and mediation practice in China and beyond. He has overseen numerous institutional reforms and capacity-building initiatives that have enhanced the credibility and efficiency of international arbitration in Asia. As an arbitrator and mediator, he has presided over and participated in hundreds of domestic and international cases involving trade, investment, maritime, intellectual property, and technology-related disputes. Mr. Wang also represents China in major international arbitration forums, contributing to dialogue on the development of global dispute resolution standards. He frequently lectures at universities and professional conferences on arbitration law, international trade, and cross-border dispute settlement. Through his leadership, CIETAC continues to strengthen its position as a leading arbitral institution in the Asia-Pacific region.',
+    profilePictureUrl: '/attendee-images/MR. WANG CHENGJIE.png',
     type: 'individual',
     role: 'speaker'
   },
-  {
+  'afam-osigwe': {
     id: 'afam-osigwe',
-    name: 'Mazi Afam Osigwe, SAN, FCArb',
+    name: 'Mazi Afam Osigwe, SAN, FCIArb (UK)',
     title: 'President',
     organization: 'Nigerian Bar Association',
-    bio: 'President of the Nigerian Bar Association delivers a goodwill message, underscoring the critical partnership between the Bar and the arbitration community in advancing justice delivery.',
+    bio: 'Mazi Afam Josiah Osigwe, SAN, is a distinguished legal practitioner, arbitrator, and the 32nd President of the Nigerian Bar Association (NBA), having assumed office in August 2024. A quintessential "Bar Man," he is renowned for his vast experience in legal practice and his longstanding commitment to the advancement of the legal profession in Nigeria.\n\nEducation & Qualifications\n\nHe graduated from the University of Nigeria, Enugu Campus, with a Bachelor of Laws (LL.B) in 1997 and was called to the Nigerian Bar in 1999. Demonstrating a commitment to continuous learning, he holds two Master of Laws (LL.M) degrees: one from the University of Jos (2010) and another in Transnational Commercial Practice from the Centre for International Legal Studies, Austria (in collaboration with Lazarski University, Poland).\n\nProfessional Career\n\nMazi Osigwe began his legal career at the chambers of Chike Chigbue & Co. in Abuja. In 2002, he founded Law Forte, a full-service law firm where he serves as Senior Partner. His practice expertise spans Corporate and Commercial Law, Banking, Intellectual Property, Litigation, and Financial Crimes defense.\n\nHe was appointed a Notary Public in 2006.\nHe became a Fellow of the Chartered Institute of Arbitrators (UK) in 2011.\nHe was elevated to the prestigious rank of Senior Advocate of Nigeria (SAN) in December 2020.\n\nService to the Bar\n\nPrior to his election as President, Mazi Osigwe served the Bar in numerous critical capacities:\n\nGeneral Secretary of the NBA (2014–2016).\nChairman, NBA Abuja Branch (Unity Bar).\nLife Bencher, serving on the Body of Benchers.\n\nHe is widely recognized for his advocacy regarding the welfare of lawyers, pro bono representation for the indigent, and sports development within the legal community.',
     profilePictureUrl: '/attendee-images/afam-osigwe.jpg',
     type: 'individual',
     role: 'speaker'
   },
-  {
+  'sanwo-olu': {
     id: 'sanwo-olu',
     name: 'His Excellency, Mr. Babajide Olusola Sanwo-Olu',
     title: 'Executive Governor',
@@ -92,17 +92,17 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'speaker'
   },
-  {
+  'anna-joubin-bret': {
     id: 'anna-joubin-bret',
     name: 'Anna Joubin-Bret',
     title: 'Secretary General',
     organization: 'UNCITRAL',
     bio: 'Secretary of the United Nations Commission on International Trade Law (UNCITRAL). She brings over three decades of experience in international investment law and arbitration.',
-    profilePictureUrl: '/attendee-images/anna-joubin-bret.jpg',
+    profilePictureUrl: '/attendee-images/ANNA JOUBIN-BRET.png',
     type: 'individual',
     role: 'speaker'
   },
-  {
+  'lateef-fagbemi': {
     id: 'lateef-fagbemi',
     name: 'Chief Lateef Olasunkanmi Fagbemi, SAN',
     title: 'Honourable Minister of Justice and Attorney General of the Federation',
@@ -114,7 +114,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
   },
   
   // Other Committee Members
-  {
+  'olatunde-busari': {
     id: 'olatunde-busari',
     name: 'Mr. Olatunde Busari, SAN',
     title: 'Committee Member',
@@ -123,7 +123,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'funmi-roberts': {
     id: 'funmi-roberts',
     name: 'Mrs. Funmi Roberts',
     title: 'Committee Member',
@@ -132,7 +132,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'dele-aloko': {
     id: 'dele-aloko',
     name: 'Mr. Dele Aloko',
     title: 'Committee Member',
@@ -141,7 +141,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'adebayo-adenipekun': {
     id: 'adebayo-adenipekun',
     name: 'Mr. Adebayo Adenipekun, SAN',
     title: 'Committee Member',
@@ -150,7 +150,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'norrison-quakers': {
     id: 'norrison-quakers',
     name: 'Mr. Norrison Quakers, SAN',
     title: 'Committee Member',
@@ -159,7 +159,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'adedoyin-rhodes-vivour': {
     id: 'adedoyin-rhodes-vivour',
     name: 'Mrs. Adedoyin Rhodes-Vivour, SAN',
     title: 'Committee Member',
@@ -168,7 +168,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'paul-idornigie': {
     id: 'paul-idornigie',
     name: 'Prof. Paul Idornigie, SAN',
     title: 'Committee Member',
@@ -177,7 +177,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'olufunlola-adekeye': {
     id: 'olufunlola-adekeye',
     name: 'Hon. Justice Olufunlola Adekeye (Rtd)',
     title: 'Committee Member',
@@ -186,7 +186,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'moyosore-onigbanjo': {
     id: 'moyosore-onigbanjo',
     name: 'Mr. Moyosore Onigbanjo, SAN',
     title: 'Committee Member',
@@ -195,7 +195,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'seun-abimbola': {
     id: 'seun-abimbola',
     name: 'Mr. Seun Abimbola, SAN',
     title: 'Committee Member',
@@ -204,7 +204,7 @@ export const attendeeProfiles: AttendeeProfile[] = [
     type: 'individual',
     role: 'organizer'
   },
-  {
+  'adeyemi-agbelusi': {
     id: 'adeyemi-agbelusi',
     name: 'Dr. Adeyemi Agbelusi',
     title: 'Committee Member',
@@ -212,5 +212,15 @@ export const attendeeProfiles: AttendeeProfile[] = [
     profilePictureUrl: '/attendee-images/adeyemi-agbelusi.jpg',
     type: 'individual',
     role: 'organizer'
+  },
+  'festus-ogun': {
+    id: 'festus-ogun',
+    name: 'Festus Ogun',
+    title: 'Partner',
+    organization: 'FOLEGAL',
+    bio: 'Festus Ogun is a Partner at FOLEGAL, a premier Nigerian disputes resolution Law Firm based in Lagos and he heads the litigation, arbitration and alternative dispute resolution team of the firm.\n\nHe routinely appears before high courts, industrial courts, appellate courts, and arbitral tribunals. He handles courtroom disputes and arbitration work related to labour and employment, banking and finance, energy and oil and gas, shipping and maritime, electoral and constitutional matters, and general contracts.\n\nThe Firm, under is leadership, recently launched FOLEGAL Mediation Centre which serves as a hub for fast, amicable and efficient resolution of commercial disputes.\n\nBeyond his dispute resolution work, Festus is the co-founder of Campaign for Justice Reform Initiative, a nonprofit advocating for justice system reforms, access to justice, and sustainable development in Nigeria.',
+    profilePictureUrl: '/attendee-images/Festus Ogun.jpeg',
+    type: 'individual',
+    role: 'speaker'
   }
-];
+};

@@ -2,34 +2,24 @@
 
 import React from 'react';
 import { Day1SchedulePart1, Day1SchedulePart2 } from './schedule/day1';
-import { Day2SchedulePart1, Day2SchedulePart2 } from './schedule/day2';
+import { Day2Schedule } from './schedule/day2';
 import { attendeeProfiles } from '@/data/attendees';
 import { Page } from './page';
 import { CoverPage } from './cover-page';
+import { Footer } from './ui/footer';
+import WelcomeAddressPage from './welcome-address-page';
+import GoverningCouncilPage from './governing-council-page';
+import OpeningRemarksPage from './opening-remarks-page';
+import { PlanningCommitteePage } from './planning-committee-page';
+import { SponsorsPage } from './sponsors-page';
+import { StateChaptersPage } from './state-chapters-page';
 
 export function ConferenceBrochure() {
-  
 
+   // Find Wang Chengjie profile for dynamic image sourcing
+   const wangChengjieProfile = attendeeProfiles['wang-chengjie'];
 
-  const Footer = ({ pageNumber }: { pageNumber: string }) => (
-    <div className="h-20 bg-white border-t-4 border-nicarb-800 flex items-center justify-between px-8 relative mt-auto">
-        <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-green-600 via-white to-green-600 opacity-50"></div>
-        
-        <div className="text-3xl font-bold text-nicarb-900/20 font-serif">{pageNumber}</div>
-        
-        <div className="text-center">
-            <p className="text-nicarb-900 font-bold uppercase tracking-[0.2em] text-xs md:text-sm">2025 Annual Investiture / Awards Ceremony</p>
-        </div>
-
-        <div className="flex items-center">
-            <div className="w-10 h-10 rounded-full bg-nicarb-900 text-white flex items-center justify-center font-bold border-2 border-nicarb-500 shadow-sm text-sm">
-                46
-            </div>
-        </div>
-    </div>
-  );
-
-  const PortraitPage = ({ 
+   const PortraitPage = ({
     imageSrc, 
     name, 
     title, 
@@ -82,21 +72,66 @@ export function ConferenceBrochure() {
     </Page>
   );
 
-  const CouncilMember = ({ name, title, imageSrc }: { name: string; title: string; imageSrc?: string }) => (
-    <div className="flex flex-col items-center text-center">
-        <div className="w-24 h-24 mb-2 bg-gray-200 rounded-full overflow-hidden border-2 border-nicarb-200 shadow-sm">
-            {imageSrc ? (
-                <img src={imageSrc} alt={name} className="w-full h-full object-cover" />
-            ) : (
-                <div className="w-full h-full flex items-center justify-center text-nicarb-300 bg-nicarb-50">
-                    <span className="text-xs">Photo</span>
-                </div>
-            )}
+  const SinglePageProfile = ({
+    imageSrc, 
+    name, 
+    title, 
+    bio,
+    pageNumber,
+    honorific = "Keynote Speaker",
+    suffix = ""
+  }: { 
+    imageSrc: string; 
+    name: string; 
+    title: React.ReactNode; 
+    bio: React.ReactNode;
+    pageNumber: string;
+    honorific?: string;
+    suffix?: string;
+  }) => {
+    // Safety valve logic for font size
+    // We'll use a slightly smaller base size to ensure fit, as requested
+    return (
+    <Page className="bg-white overflow-hidden border-t-8 border-b-8 border-nicarb-900 flex flex-col h-full">
+        {/* Top 35%: Photo */}
+        <div className="h-[35%] w-full relative bg-nicarb-50 flex items-center justify-center p-4 border-b-4 border-nicarb-500">
+             <div className="absolute inset-0 z-0 opacity-10">
+                <div className="absolute inset-0 bg-gradient-to-b from-nicarb-900/10 to-transparent"></div>
+            </div>
+            
+            <div className="relative z-10 h-full aspect-[3/4] shadow-2xl border-4 border-white">
+                 <img 
+                    src={imageSrc} 
+                    alt={name} 
+                    className="w-full h-full object-cover object-top"
+                />
+            </div>
         </div>
-        <h3 className="text-sm font-bold text-nicarb-900 leading-tight mb-1">{name}</h3>
-        <p className="text-[10px] text-gray-600 leading-tight max-w-[180px]">{title}</p>
-    </div>
-  );
+
+        {/* Middle 10%: Name & Title */}
+        <div className="min-h-[10%] w-full bg-nicarb-900 text-white flex flex-col items-center justify-center py-4 px-8 text-center relative z-20 shadow-lg shrink-0">
+             {honorific && <p className="text-[10px] uppercase tracking-[0.3em] text-nicarb-300 mb-1 font-medium">{honorific}</p>}
+             <h2 className="text-2xl md:text-3xl font-bold font-serif tracking-wide text-white mb-1">
+                {name} {suffix && <span className="text-lg text-nicarb-400 ml-1">{suffix}</span>}
+             </h2>
+             <div className="w-16 h-0.5 bg-nicarb-400 my-1"></div>
+             <div className="text-sm font-medium uppercase tracking-widest text-nicarb-100 leading-tight">
+                {title}
+             </div>
+        </div>
+
+        {/* Bottom 55%: Biography */}
+        <div className="flex-1 w-full bg-white p-8 text-[11px] text-justify text-gray-800 leading-relaxed overflow-hidden flex flex-col">
+             <div className="h-full overflow-y-auto">
+                {bio}
+             </div>
+        </div>
+        
+        <Footer pageNumber={pageNumber} />
+    </Page>
+    );
+  };
+
 
   const SessionPage = ({ 
     number, 
@@ -125,7 +160,7 @@ export function ConferenceBrochure() {
                     </div>
                     <div className="flex-1 min-w-0">
                         <h3 className="text-sm font-bold text-nicarb-900 mb-1 leading-tight">{p.name}</h3>
-                        <p className="text-[10px] text-gray-600 text-justify leading-snug">{p.bio}</p>
+                        <p className="text-xs text-gray-600 text-justify leading-snug">{p.bio}</p>
                     </div>
                 </div>
             ))}
@@ -140,7 +175,7 @@ export function ConferenceBrochure() {
                     </div>
                     <div className="flex-1">
                         <h3 className="text-sm font-bold text-nicarb-900 mb-1">{moderator.name}</h3>
-                        <p className="text-[10px] text-gray-600 text-justify leading-snug">{moderator.bio}</p>
+                        <p className="text-xs text-gray-600 text-justify leading-snug">{moderator.bio}</p>
                     </div>
                 </div>
             </div>
@@ -182,24 +217,48 @@ export function ConferenceBrochure() {
       />
 
       {/* Page 03: UNCITRAL Secretary General */}
-      <PortraitPage
-        imageSrc="/attendee-images/Joubin-Bret_photo_2.jpg"
+      <SinglePageProfile
+        imageSrc="/attendee-images/ANNA JOUBIN-BRET.png"
         name="ANNA JOUBIN-BRET"
-        honorific=""
-        title={<>Secretary, United Nations Commission on International Trade Law (UNCITRAL)</>}
+        honorific="Keynote Speaker"
+        title="Secretary, United Nations Commission on International Trade Law (UNCITRAL)"
+        bio="Ms. Anna Joubin-Bret is the Secretary of the United Nations Commission on International Trade Law (UNCITRAL) and Director of the International Trade Law Division in the UN Office of Legal Affairs. Appointed in 2017, she brings over three decades of experience in international investment law, arbitration, and dispute resolution. Before joining UNCITRAL, Ms. Joubin-Bret practised law in Paris, where she specialised in investment treaty law and investor–state dispute settlement (ISDS), acting as counsel, arbitrator, mediator, and conciliator in numerous proceedings under ICSID, UNCITRAL, and ICC rules. From 1996 to 2011, she served as Senior Legal Adviser at the United Nations Conference on Trade and Development (UNCTAD), where she advised governments on international investment agreements and sustainable development policy. She has authored and edited several leading publications, including Reform of Investor-State Dispute Settlement: In Search of a Roadmap (2015), and has been a key voice in the global dialogue on ISDS reform, transparency, and balancing investor protection with State sovereignty. Under her leadership, UNCITRAL has advanced initiatives to modernise international trade law frameworks and strengthen multilateral cooperation. Ms. Joubin-Bret is widely regarded as one of the foremost authorities on investment arbitration and trade law reform worldwide."
         pageNumber="03"
       />
 
       {/* Page 04: Attorney General */}
-      <PortraitPage 
-        imageSrc="/attendee-images/lateef fagbemi agf.jpg"
+      <SinglePageProfile
+        imageSrc="/attendee-images/PRINCE LATEEF FAGBEMI SAN.jpeg"
         name="PRINCE LATEEF FAGBEMI"
         suffix="SAN"
+        honorific="Keynote Speaker"
         title="Attorney-General of the Federation and Minister of Justice"
+        bio={
+            <>
+                <p className="mb-3">Lateef Olasunkanmi Fagbemi, Senior Advocate of Nigeria (SAN), is a distinguished legal practitioner with an illustrious career spanning over three decades. He began his academic journey at the University of Jos, where he earned his LL.B degree between 1981 and 1984. Following his mandatory one-year legal training at the Nigerian Law School in Lagos (1984-1985), he was called to the Nigerian Bar in August 1985.</p>
+                <p className="mb-3">Pursuing further education, Mr. Fagbemi obtained a Master’s Degree in Law from Obafemi Awolowo University in 1987. His professional career was launched at the esteemed Emmanuel Chambers (Afe Babalola & Co.) in Ibadan, where he served as a Youth Corp member and subsequently as a pupil counsel under the mentorship of Aare Afe Babalola SAN.</p>
+                <p className="mb-3">In 1996, at just 10 years at the Bar, Mr. Fagbemi attained the prestigious rank of Senior Advocate of Nigeria, a remarkable achievement that set him apart as a trailblazer in the legal field. In 2000, he founded his law firm, Temitope Chambers (Lateef Fagbemi & Co.), which has since grown to be recognized as one of Nigeria’s leading law firms.</p>
+                <p className="mb-3">As both an advocate and arbitrator, Mr. Fagbemi has made significant contributions to the legal profession. He is a Fellow of several esteemed institutions, including the Chartered Institute of Arbitrators (UK), the Chartered Institute of Arbitrators (Nigeria), and the Nigerian Institute of Advanced Legal Studies (FNIALS). Additionally, he is a respected member of the London Court of International Arbitration.</p>
+                <p className="mb-3">Mr. Fagbemi’s literary contributions include his role as a contributor to “Law of Evidence in Nigeria” by Aare Afe Babalola and as an editor of “A Diamond at the Bar: A Chronicle of Lessons and Values from the Life of Aare Babalola.”</p>
+                <p className="mb-3">As a staunch advocate for Justice Sector Reforms, Mr. Fagbemi has significantly advanced Nigerian jurisprudence, with numerous landmark decisions to his credit. He also served as a prosecutor for the Independent Corrupt Practices and Other Related Offenses Commission (ICPC) and was the Chairman of the Governing Council of Yaba College of Technology (Yabatech) from 2017 to 2023.</p>
+                <p className="mb-3">On August 21, 2023, Mr. Fagbemi was appointed as the 24th Attorney-General of the Federation and Minister of Justice by President Bola Ahmed Tinubu.</p>
+                <p>Beyond his professional achievements, Mr. Fagbemi is a devoted family man who cherishes spending quality time with his loved ones.</p>
+            </>
+        }
         pageNumber="04"
       />
 
-      {/* Page 05: Wang Chengjie & NBA President */}
+      {/* Page 05: Keynote Speaker (African Series) */}
+      <SinglePageProfile
+        imageSrc="/attendee-images/image87.jpg"
+        name="HON. DORCAS ODUOR"
+        honorific="Keynote Speaker (African Series)"
+        title="Attorney-General of the Republic of Kenya"
+        bio="Dorcas Oduor, the Attorney General of the Republic of Kenya, is a distinguished legal professional with over three decades of experience in public service and criminal justice reform. Prior to her appointment as Attorney General, she served as Secretary, Public Prosecutions, and Principal Deputy to the Director of Public Prosecutions (DPP), where she played a pivotal role in shaping Kenya’s prosecutorial and justice systems. A graduate of the University of Nairobi with a Master’s degree in International Conflict Management and an LL.B in Law, Dorcas Oduor has been instrumental in designing and implementing key prosecutorial and institutional reforms. She led the development of the Decision to Charge Guidelines, a landmark framework that enhanced transparency, accountability, and prosecutorial discretion in Kenya. Throughout her career, she has chaired and participated in numerous national task forces and law reform committees, contributing to the development of critical legislation, including the Proceeds of Crime and Anti-Money Laundering Act (POCAMLA). Her commitment to justice, integrity, and institutional strengthening has earned her several national honours, including the Elder of the Order of the Burning Spear (EBS) and the prestigious title of Senior Counsel (SC). Dorcas continues to inspire as a transformative leader in Kenya’s legal and governance landscape."
+        pageNumber="05"
+      />
+
+      {/* Page 06: Wang Chengjie & NBA President */}
       <Page className="bg-white overflow-hidden border-t-8 border-b-8 border-nicarb-900">
         <div className="flex-1 flex flex-col p-8 relative">
             {/* Background Flags Effect (Subtle) */}
@@ -212,9 +271,9 @@ export function ConferenceBrochure() {
                 {/* Wang Chengjie */}
                 <div className="flex items-center gap-8 bg-white p-6 rounded-xl shadow-lg border border-gray-100">
                     <div className="w-48 h-56 flex-shrink-0 border-2 border-nicarb-900 p-1 bg-white shadow-md">
-                        <img 
-                            src="/attendee-images/Wang Chengjie.jpg" 
-                            alt="Wang Chengjie" 
+                        <img
+                            src={wangChengjieProfile?.profilePictureUrl || "/attendee-images/Wang Chengjie.jpg"}
+                            alt="Wang Chengjie"
                             className="w-full h-full object-cover object-top"
                         />
                     </div>
@@ -224,6 +283,9 @@ export function ConferenceBrochure() {
                         <p className="text-gray-700 font-medium uppercase tracking-wide text-sm leading-relaxed">
                             Vice Chairman and Secretary-General<br/>
                             China International Economic and Trade Arbitration Commission (CIETAC)
+                        </p>
+                        <p className="text-xs text-gray-600 text-justify leading-snug mt-3">
+                            Mr. Wang Chengjie, who is the Vice Chairman and Secretary-General of China International Economic and Trade Arbitration Commission (CIETAC), Vice Chairman and Secretary-General of Arbitration Center Across the Straits (ACAS), President of Asian Domain Name Dispute Resolution Centre (ADNDRC), Committee member of Asia Pacific Regional Arbitration Group (APRAG) and Vice Chairman of China Maritime Arbitration Commission (CMAC). He is also arbitrator of many domestic and international arbitration institutes, mediator of mediation institutes including China Chamber of International Commerce, he has a rich experience in the field of dispute resolution for about 30 years.
                         </p>
                     </div>
                 </div>
@@ -238,272 +300,55 @@ export function ConferenceBrochure() {
                         />
                     </div>
                     <div className="flex-1">
-                        <h2 className="text-2xl font-bold text-nicarb-900 font-serif mb-2">MAZI AFAM OSIGWE <span className="text-lg text-nicarb-600">SAN</span></h2>
+                        <h2 className="text-2xl font-bold text-nicarb-900 font-serif mb-2">MAZI AFAM OSIGWE <span className="text-lg text-nicarb-600">SAN, FCIArb (UK)</span></h2>
                         <div className="w-16 h-1 bg-nicarb-500 mb-3 ml-auto"></div>
                         <p className="text-gray-700 font-medium uppercase tracking-wide text-sm leading-relaxed">
                             President<br/>
                             Nigerian Bar Association (NBA)
+                        </p>
+                        <p className="text-xs text-gray-600 text-justify leading-snug mt-3">
+                            Mazi Afam Josiah Osigwe, SAN, is a distinguished legal practitioner, arbitrator, and the 32nd President of the Nigerian Bar Association (NBA), having assumed office in August 2024. A quintessential "Bar Man," he is renowned for his vast experience in legal practice and his longstanding commitment to the advancement of the legal profession in Nigeria. He graduated from the University of Nigeria, Enugu Campus, with a Bachelor of Laws (LL.B) in 1997 and was called to the Nigerian Bar in 1999. Demonstrating a commitment to continuous learning, he holds two Master of Laws (LL.M) degrees: one from the University of Jos (2010) and another in Transnational Commercial Practice from the Centre for International Legal Studies, Austria (in collaboration with Lazarski University, Poland). Mazi Osigwe began his legal career at the chambers of Chike Chigbue & Co. in Abuja. In 2002, he founded Law Forte, a full-service law firm where he serves as Senior Partner. His practice expertise spans Corporate and Commercial Law, Banking, Intellectual Property, Litigation, and Financial Crimes defense. He was appointed a Notary Public in 2006, became a Fellow of the Chartered Institute of Arbitrators (UK) in 2011, and was elevated to the prestigious rank of Senior Advocate of Nigeria (SAN) in December 2020. Prior to his election as President, Mazi Osigwe served the Bar in numerous critical capacities: General Secretary of the NBA (2014–2016), Chairman, NBA Abuja Branch (Unity Bar), and Life Bencher, serving on the Body of Benchers. He is widely recognized for his advocacy regarding the welfare of lawyers, pro bono representation for the indigent, and sports development within the legal community.
                         </p>
                     </div>
                 </div>
 
             </div>
         </div>
-        <Footer pageNumber="05" />
-      </Page>
-
-      {/* Page 06: Governing Council */}
-      <Page className="p-12">
-        <div className="text-center mb-10">
-            <h2 className="text-3xl font-bold text-nicarb-900 mb-2">Governing Council Members</h2>
-            <p className="text-nicarb-600 font-medium uppercase tracking-widest text-sm">The Nigerian Institute of Chartered Arbitrators</p>
-            <div className="w-24 h-1 bg-nicarb-500 mx-auto mt-4"></div>
-        </div>
-
-        <div className="grid grid-cols-3 gap-x-4 gap-y-8">
-            <CouncilMember 
-                name="Prof. Fabian Ajogwu, OFR, SAN, FCArb" 
-                title="President/Chairman of Council & Senior Partner, KENNA"
-                imageSrc="/attendee-images/fabian ajogwu.jpeg"
-            />
-            <CouncilMember 
-                name="Mr. D. D. Dodo, OFR, SAN, FNIALS, FCArb" 
-                title="Principal Partner, D. D. Dodo & Co"
-                imageSrc="/attendee-images/Dodo-D.D.jpg"
-            />
-            <CouncilMember 
-                name="Mr. Mike Igbokwe, SAN, FCArb" 
-                title="Senior Counsel, Mike Igbokwe (SAN) & Co."
-                imageSrc="/attendee-images/Mike-Igbokwe-255x270.jpg"
-            />
-            <CouncilMember 
-                name="Prof. Taiwo Osipitan, SAN, FCArb" 
-                title="Bayo Osipitan & Co"
-                imageSrc="/attendee-images/Prof. Taiwo Osipitan, SAN,.jpeg"
-            />
-            <CouncilMember 
-                name="Mr. Jude Nnodum, OFR, SAN, FCArb" 
-                title="Principal Partner, J. T. Nnodum SAN & Co"
-                imageSrc="/attendee-images/Mr. Jude Nnodum, OFR, SAN, FCArb.webp"
-            />
-            <CouncilMember 
-                name="Mr. Uche Val Obi, SAN, FCArb" 
-                title="Founding Principal and Managing Partner, Alliance Law Firm"
-                imageSrc="/attendee-images/Uche_Val_Obi.jpg"
-            />
-            <CouncilMember 
-                name="Mr. Omoruyi Omonuwa, OFR, SAN, FCArb" 
-                title="Principal Counsel, O. A. Omonuwa (SAN) & Co."
-                imageSrc="/attendee-images/Mr. Omoruyi Omonuwa, OFR, SAN, FCArb.jpg"
-            />
-            <CouncilMember 
-                name="Dr. Adebayo Adenipekun, SAN, FCArb" 
-                title="Managing Partner, Afe Babalola & Co."
-                imageSrc="/attendee-images/Dr. Adebayo Adenipekun, SAN, FCArb.jpg"
-            />
-            <CouncilMember 
-                name="Mrs. Rosecana Galadinma Ankamu, FCArb" 
-                title="Principal Partner, R.G Ankam & Co Cecore Services"
-                imageSrc="/attendee-images/Mrs. Rosecana Galadinma Ankamu, FCArb.png"
-            />
-            <CouncilMember 
-                name="Prof. Damilola Olawuyi, SAN, FCArb" 
-                title="Deputy Vice-Chancellor, Afe Babalola University"
-                imageSrc="/attendee-images/Prof. Damilola Olawuyi, SAN, FCArb.webp"
-            />
-            <CouncilMember 
-                name="Mr. Rafiu A. Lawal-Rabana, SAN, FCArb" 
-                title="Principal, R.A. Lawal-Rabana & Co."
-                imageSrc="/attendee-images/Mr. Rafiu A. Lawal-Rabana, SAN, FCArb.webp"
-            />
-            <CouncilMember 
-                name="Chief Sebastine Tartenger Hon, SAN, FCArb" 
-                title="Managing Solicitor/Head, S. T. Hon (SAN) & Co."
-                imageSrc="/attendee-images/Chief Sebastine Tartenger Hon, SAN, FCArb.webp"
-            />
-            <CouncilMember 
-                name="Mrs. Priscila Ogwemoh, FCArb" 
-                title="Managing Partner, Kevin Martin Ogwemoh Legal"
-                imageSrc="/attendee-images/Mrs. Priscila Ogwemoh, FCArb.jpg"
-            />
-            <CouncilMember 
-                name="Hon. Justice Rita Nosakhare Pemu JCA, FCArb (Rtd)" 
-                title=""
-                imageSrc="/attendee-images/Hon. Justice Rita Nosakhare Pemu JCA, FCArb (Rtd).png"
-            />
-            <CouncilMember 
-                name="Engr. Kashim Abdul Alli, FCArb" 
-                title="Partner Impact Engineering Limited"
-                imageSrc="/attendee-images/Engr. Kashim Abdul Alli, FCArb.png"
-            />
-            <CouncilMember 
-                name="Dr. Francis Ohiwere Oleghe, FCArb" 
-                title="General Sectary, Senior Counsel & Arbitrator, F. O. Oleghe Law Firm"
-                imageSrc="/attendee-images/Dr. Francis Ohiwere Oleghe, FCArb .png"
-            />
-            <CouncilMember 
-                name="Mrs. Shola Oshodi-John, LLB, BL, MPPM, ChMC, FCArb" 
-                title="Registrar/Chief Executive Officer, NICArb"
-                imageSrc="/attendee-images/Mrs. Shola Oshodi-John, LLB,.jpeg"
-            />
-        </div>
         <Footer pageNumber="06" />
       </Page>
 
-      {/* Page 07: Welcome Address */}
-      <Page className="p-12">
-        <div className="h-full flex flex-col">
-            <div className="flex items-center gap-6 mb-8 border-b-2 border-nicarb-100 pb-6">
-                <div className="w-32 h-40 bg-gray-200 rounded-xl shadow-md overflow-hidden flex-shrink-0">
-                    <img 
-                        src="/attendee-images/Bolaji-Ayorinde-SAN-1200x725.jpg" 
-                        alt="Chief Bolaji Ayorinde" 
-                        className="w-full h-full object-cover"
-                    />
-                </div>
-                <div>
-                    <h2 className="text-3xl font-bold text-nicarb-900 mb-2">Welcome Address</h2>
-                    <h3 className="text-xl font-semibold text-nicarb-700">Chief Bolaji Ayorinde, OFR, SAN, FCArb</h3>
-                    <p className="text-gray-500 text-sm uppercase tracking-wide">Chairman, 2025 Annual Conference Planning Committee</p>
-                </div>
-            </div>
-            
-            <div className="prose prose-sm max-w-none text-justify leading-relaxed text-gray-700 flex-1 overflow-y-auto pr-4">
-                <p className="font-medium text-nicarb-800">
-                  Distinguished Guests, Esteemed Colleagues, and Honourable Delegates,
-                </p>
-                <p>
-                  It is a profound honour to welcome you to this year’s conference, held under the compelling theme: 
-                  <span className="font-semibold text-nicarb-700"> “Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path.”</span> 
-                  Today, we gather not only as professionals, but as custodians of justice, architects of peace, and visionaries committed to shaping a more prosperous Africa.
-                </p>
-                <p>
-                  Across our continent, the importance of effective dispute resolution cannot be overstated. It is the quiet engine that fuels economic growth, sustains stability, and builds trust in our institutions. As Africa accelerates toward deeper integration with the global economy, the demand for credible, efficient, and forward-looking mechanisms for resolving disputes becomes ever more urgent.
-                </p>
-                <p>
-                  The Nigerian Institute of Chartered Arbitrators (NICArb), founded in 1979, stands at the heart of this transformation. For over four decades, NICArb has remained a beacon of excellence—championing the domestication, advancement, and practical application of arbitration and alternative dispute resolution in Nigeria.
-                </p>
-                <p>
-                  With a thriving membership of more than 7,000 professionals drawn from diverse disciplines, NICArb’s reach extends far beyond our borders. Our members proudly represent us across Africa and around the world—from Cameroon to Canada, from the United Kingdom to Tanzania, Liberia, Sierra Leone, Côte d’Ivoire, Ghana, Japan, and the United States. This global footprint reflects not only our growth, but the rising confidence in Africa’s capacity to lead in the fields of arbitration and ADR.
-                </p>
-                <p>
-                  Through world-class training, forward-thinking policies, and dependable dispute resolution services, NICArb continues to strengthen our justice ecosystem. Our work alleviates the burden on the courts, supports economic productivity, and promotes harmony within society.
-                </p>
-                <p>
-                  This year’s conference invites us to envision the future of dispute resolution in Africa. It calls us to deepen our collaboration, embrace innovation, and build institutions that can stand with confidence on the global stage. Over the next few days, we will explore critical themes—from institutional strengthening and the power of technology to the importance of developing the next generation of ADR practitioners.
-                </p>
-                <p>
-                  I warmly invite you to join NICArb, to become part of a community dedicated to advancing justice through dialogue, expertise, and integrity. Together, we can forge a more effective, inclusive, and resilient dispute resolution landscape—one that nurtures prosperity and enables Africa to realise its boundless potential.
-                </p>
-                <p>
-                  To our valued partners and delegates, we extend our heartfelt gratitude. Your unwavering support, commitment, and belief in our vision have played an immeasurable role in our journey and in the success of this conference. Thank you for your dedication to NICArb, and for your continued partnership in the mission to build a stronger, more peaceful, and more prosperous Africa.
-                </p>
-            </div>
-        </div>
-      </Page>
-
-      {/* Page 08: Opening Remarks */}
-      <Page className="p-12">
-        <div className="h-full flex flex-col">
-            <div className="flex items-center gap-6 mb-8 border-b-2 border-nicarb-100 pb-6 flex-row-reverse text-right">
-                <div className="w-32 h-40 bg-gray-200 rounded-xl shadow-md overflow-hidden flex-shrink-0">
-                    <img 
-                        src="/attendee-images/fabian ajogwu.jpeg" 
-                        alt="Professor Fabian Ajogwu" 
-                        className="w-full h-full object-cover"
-                    />
-                </div>
-                <div>
-                    <h2 className="text-3xl font-bold text-nicarb-900 mb-2">Opening Remarks</h2>
-                    <h3 className="text-xl font-semibold text-nicarb-700">Professor Fabian Ajogwu, OFR, SAN</h3>
-                    <p className="text-gray-500 text-sm uppercase tracking-wide">President/Chairman, NICArb</p>
-                </div>
-            </div>
-
-            <div className="prose prose-sm max-w-none text-justify leading-relaxed text-gray-700 flex-1 overflow-y-auto pr-4">
-                <p className="font-medium text-nicarb-800">
-                  Distinguished colleagues, learned friends, partners in justice, members of the arbitral community, ladies and gentlemen.
-                </p>
-                <p>
-                  It is an honour to welcome you to this year’s Annual Conference of the Nigerian Institute of Chartered Arbitrators.
-                </p>
-                <p>
-                  We gather today under the banner of an idea that is not only relevant, but must also now be sustained: the idea that Africa can, and must, take ownership of its destiny in dispute resolution.
-                </p>
-                <p>
-                  The theme of this year’s conference, <span className="italic font-semibold">“Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path,”</span> is not only aspirational. It is both a challenge and a charge. For decades, arbitration and other ADR methods have been the quiet architecture of global commerce, due to their efficiency, privacy, enforceability, and grounding in party autonomy. Yet, for us in Africa, the next frontier is no longer the mere adoption of arbitration and ADR, but the strengthening of our institutions.
-                </p>
-                <p>
-                  Strong arbitration does not emerge by chance; it is built. It is built on the foundation of trust, forged through consistency, and sustained by principle. It requires institutions that are independent of personal influence, legislation that is clear and coherent, and judiciaries that understand their vital role not as adversaries but as allies and partners in the arbitral process.
-                </p>
-                <div className="bg-nicarb-50 p-4 rounded-lg border-l-4 border-nicarb-500 my-4 text-xs">
-                  <p className="font-bold text-nicarb-900 mb-2">Five Imperatives for African Arbitration:</p>
-                  <ul className="space-y-1">
-                    <li><strong>1. Institutional Credibility:</strong> Insulation from influence.</li>
-                    <li><strong>2. Judicial Partnership:</strong> Courts as allies.</li>
-                    <li><strong>3. Ethical Standards:</strong> Integrity of practitioners.</li>
-                    <li><strong>4. Capacity and Inclusion:</strong> Empowering the next generation.</li>
-                    <li><strong>5. Continental Cooperation:</strong> Collaboration across borders.</li>
-                  </ul>
-                </div>
-                <p>
-                  Africa does not lack expertise; what it seeks is coherence. We must therefore move from fragmented excellence to institutional cohesion. Arbitration and ADR should not be viewed as an elite instrument of private justice, but rather as a pillar of economic governance, one that is central to investor confidence, trade stability, and the rule of law.
-                </p>
-                <p>
-                  As we chart a new path, let three truths guide us: That the strength of any arbitral system lies in the trust it commands; That the independence of arbitral institutions is a national asset; and That the measure of true reform is not by the number of conferences we hold, but by the predictability and confidence we deliver.
-                </p>
-                <p>
-                  Colleagues, Africa’s future in dispute resolution cannot be outsourced. It must be built by us, through us, and for us. When parties across continents choose to arbitrate in Kigali, Cairo, Abidjan, Cameroun, Johannesburg, Lagos, Accra or any part of Africa, not out of proximity, but out of confidence and credibility, then we will know that we have succeeded.
-                </p>
-                <p className="font-bold mt-4">Thank you.</p>
-            </div>
-        </div>
-      </Page>
+      {/* Page 07: Governing Council */}
+      <GoverningCouncilPage />
 
       {/* Page 09: Schedule Day 1 - Part 1 */}
       <Page className="p-12">
-        <h2 className="text-3xl font-bold text-nicarb-900 mb-8 border-b-4 border-nicarb-500 inline-block">Day 1 Schedule (Morning)</h2>
         <div className="text-sm">
             <Day1SchedulePart1 />
-        </div>
-        <Footer pageNumber="09" />
-      </Page>
-
-      {/* Page 10: Schedule Day 1 - Part 2 */}
-      <Page className="p-12">
-        <h2 className="text-3xl font-bold text-nicarb-900 mb-8 border-b-4 border-nicarb-500 inline-block">Day 1 Schedule (Afternoon)</h2>
-        <div className="text-sm">
-            <Day1SchedulePart2 />
         </div>
         <Footer pageNumber="10" />
       </Page>
 
-      {/* Page 11: Schedule Day 2 - Part 1 */}
+      {/* Page 10: Schedule Day 1 - Part 2 */}
       <Page className="p-12">
-        <h2 className="text-3xl font-bold text-nicarb-900 mb-8 border-b-4 border-nicarb-500 inline-block">Day 2 Schedule (Morning)</h2>
         <div className="text-sm">
-            <Day2SchedulePart1 />
+            <Day1SchedulePart2 />
         </div>
         <Footer pageNumber="11" />
       </Page>
 
-      {/* Page 12: Schedule Day 2 - Part 2 */}
+      {/* Page 11: Schedule Day 2 */}
       <Page className="p-12">
-        <h2 className="text-3xl font-bold text-nicarb-900 mb-8 border-b-4 border-nicarb-500 inline-block">Day 2 Schedule (Afternoon)</h2>
         <div className="text-sm">
-            <Day2SchedulePart2 />
+            <Day2Schedule />
         </div>
         <Footer pageNumber="12" />
       </Page>
 
-      {/* Page 11: Keynote Speaker (African Series) */}
-      <PortraitPage 
-        imageSrc="/attendee-images/image87.jpg"
-        name="HON. DORCAS ODUOR"
-        honorific="Keynote Speaker (African Series)"
-        title={<>Attorney-General of the Republic of Kenya<br/><span className="text-sm normal-case font-normal block mt-4 text-justify px-4">Dorcas Oduor, the Attorney General of the Republic of Kenya, is a distinguished legal professional with over three decades of experience in public service and criminal justice reform. Prior to her appointment as Attorney General, she served as Secretary, Public Prosecutions, and Principal Deputy to the Director of Public Prosecutions (DPP), where she played a pivotal role in shaping Kenya’s prosecutorial and justice systems. A graduate of the University of Nairobi with a Master’s degree in International Conflict Management and an LL.B in Law, Dorcas Oduor has been instrumental in designing and implementing key prosecutorial and institutional reforms. She led the development of the Decision to Charge Guidelines, a landmark framework that enhanced transparency, accountability, and prosecutorial discretion in Kenya. Throughout her career, she has chaired and participated in numerous national task forces and law reform committees, contributing to the development of critical legislation, including the Proceeds of Crime and Anti-Money Laundering Act (POCAMLA). Her commitment to justice, integrity, and institutional strengthening has earned her several national honours, including the Elder of the Order of the Burning Spear (EBS) and the prestigious title of Senior Counsel (SC). Dorcas continues to inspire as a transformative leader in Kenya’s legal and governance landscape.</span></>}
-        pageNumber="11"
-      />
+      {/* Page 08: Welcome Address */}
+      <WelcomeAddressPage />
+
+      {/* Page 09: Opening Remarks */}
+      <OpeningRemarksPage />
 
       {/* Page 12: Session 1 */}
       <SessionPage 
@@ -530,12 +375,8 @@ export function ConferenceBrochure() {
                 name: "ISHAKA MUDI DIKKO, SAN",
                 imageSrc: "/attendee-images/image109.png",
                 bio: "Ishaka Mudi Dikko, SAN, is the Principal Partner at M.I. Dikko & Associates. He has appeared in numerous cases before Nigeria's Superior Courts of Record, with several reported judgments to his credit. He holds an LL.B from Ahmadu Bello University, an LL.M, and a B.L from the Nigerian Law School. Elevated to the rank of Senior Advocate of Nigeria in 2018, he achieved this distinction within 12 years of call. His practice areas include corporate law, constitutional law, election petitions, and criminal litigation. He is a member of the NBA, AFBA, IBA, and CILRM, and has held leadership roles in the NBA Lafia Branch."
-            },
-            {
-                name: "ANNA JOUBIN-BRET",
-                imageSrc: "/attendee-images/Joubin-Bret_photo_2.jpg",
-                bio: "Ms. Anna Joubin-Bret is the Secretary of the United Nations Commission on International Trade Law (UNCITRAL) and Director of the International Trade Law Division in the UN Office of Legal Affairs. Appointed in 2017, she brings over three decades of experience in international investment law, arbitration, and dispute resolution. Before joining UNCITRAL, Ms. Joubin-Bret practised law in Paris, where she specialised in investment treaty law and investor–state dispute settlement (ISDS), acting as counsel, arbitrator, mediator, and conciliator in numerous proceedings under ICSID, UNCITRAL, and ICC rules. From 1996 to 2011, she served as Senior Legal Adviser at the United Nations Conference on Trade and Development (UNCTAD), where she advised governments on international investment agreements and sustainable development policy. She has authored and edited several leading publications, including *Reform of Investor-State Dispute Settlement: In Search of a Roadmap* (2015), and has been a key voice in the global dialogue on ISDS reform, transparency, and balancing investor protection with State sovereignty. Under her leadership, UNCITRAL has advanced initiatives to modernise international trade law frameworks and strengthen multilateral cooperation. Ms. Joubin-Bret is widely regarded as one of the foremost authorities on investment arbitration and trade law reform worldwide."
             }
+          
         ]}
         moderator={{
             name: "PROF. IKE EHIRIBE",
@@ -665,12 +506,17 @@ export function ConferenceBrochure() {
             {
                 name: "LATIFAT HAMDALAT HASSAN",
                 imageSrc: "/attendee-images/image90.png",
-                bio: "Latifat Hamdalat Hassan is a legal practitioner and Chartered Arbitrator with diverse experience in litigation, compliance, and dispute resolution. A graduate of Ahmadu Bello University, Zaria, she was called to the Nigerian Bar in 2017. She has worked with Falana & Falana’s Chambers, Abuja, and St. Christopher’s Chambers (Oyiboka & Co.), Port Harcourt, handling complex legal matters with precision. Latifat also served as Control and Compliance Officer at Addy Finance and Investment Ltd. A seasoned writer and editor, she is the former Young NICArb Representative of the Abuja Branch, and is passionate about excellence, ethics, leadership, and continuous professional development."
+                bio: "Latifat Hamdalat Hassan is a legal practitioner and Chartered Arbitrator with diverse experience in litigation, compliance, and dispute resolution. A graduate of Ahmadu Bello University, Zaria, she was called to the Nigerian Bar in 2017. She has worked with Falana & Falana's Chambers, Abuja, and St. Christopher's Chambers (Oyiboka & Co.), Port Harcourt, handling complex legal matters with precision. Latifat also served as Control and Compliance Officer at Addy Finance and Investment Ltd. A seasoned writer and editor, she is the former Young NICArb Representative of the Abuja Branch, and is passionate about excellence, ethics, leadership, and continuous professional development."
             },
             {
                 name: "ABASIEMEDIONG ETUK, MCArb",
                 imageSrc: "/attendee-images/image91.png",
                 bio: "Abasiemediong Etuk, MCArb, is a Senior Associate at KENNA, specialising in Dispute Resolution and ADR, Capital Markets, and Corporate Governance & Regulatory Compliance. Her dispute resolution experience spans oil spill litigation, contract breaches, labour disputes, shareholder actions, cross-border arbitration, and enforcement of fundamental rights. She has served as a tribunal secretary in both international and domestic arbitrations. With a strong record in managing complex legal matters, she brings deep insight into industry-specific challenges and negotiation dynamics. Abasiemediong also advises public and private sector clients, both local and international, on corporate governance, regulatory compliance, and best practice implementation."
+            },
+            {
+                name: "FESTUS OGUN",
+                imageSrc: "/attendee-images/Festus Ogun.jpeg",
+                bio: "Festus Ogun is a Partner at FOLEGAL, a premier Nigerian disputes resolution Law Firm based in Lagos and he heads the litigation, arbitration and alternative dispute resolution team of the firm. He routinely appears before high courts, industrial courts, appellate courts, and arbitral tribunals. He handles courtroom disputes and arbitration work related to labour and employment, banking and finance, energy and oil and gas, shipping and maritime, electoral and constitutional matters, and general contracts. The Firm, under is leadership, recently launched FOLEGAL Mediation Centre which serves as a hub for fast, amicable and efficient resolution of commercial disputes. Beyond his dispute resolution work, Festus is the co-founder of Campaign for Justice Reform Initiative, a nonprofit advocating for justice system reforms, access to justice, and sustainable development in Nigeria."
             }
         ]}
         moderator={{
@@ -705,11 +551,6 @@ export function ConferenceBrochure() {
                 name: "ACHERE IBIFURO COLE, FCIArb (UK)",
                 imageSrc: "/attendee-images/image95.png",
                 bio: "Achere Ibifuro Cole, FCIArb (UK), is the Chief Executive Officer and Director of the Lagos Multi-Door Courthouse (LMDC), Africa's first court-connected ADR Centre. A Barrister and Solicitor of the Supreme Court of Nigeria with over 22 years' experience, she is a leading ADR specialist in mediation, arbitration, restorative justice, and justice reform. She has led judicial transformation projects with IDLO, IDEA, EU, and the British Council across Africa, co-authored Nigeria's first Restorative Justice Manual, and expanded Multi-Door Courthouses nationwide. A Fellow of CIArb (UK) and CEDR Mediator, she sits on several ADR boards and speaks globally on dispute resolution."
-            },
-            {
-                name: "MR. WANG CHENGJIE",
-                imageSrc: "/attendee-images/Wang Chengjie.jpg",
-                bio: "Mr. Wang Chengjie is the Vice Chairman and Secretary-General of the China International Economic and Trade Arbitration Commission (CIETAC) and the Arbitration Center Across the Straits (ACAS). He also serves as the President of the Asian Domain Name Dispute Resolution Centre (ADNDRC), Vice Chairman of the China Maritime Arbitration Commission (CMAC), and Committee Member of the Asia Pacific Regional Arbitration Group (APRAG). With nearly 30 years of experience in dispute resolution, Mr. Wang has played a pivotal role in shaping arbitration and mediation practice in China and beyond. He has overseen numerous institutional reforms and capacity-building initiatives that have enhanced the credibility and efficiency of international arbitration in Asia. As an arbitrator and mediator, he has presided over and participated in hundreds of domestic and international cases involving trade, investment, maritime, intellectual property, and technology-related disputes. Mr. Wang also represents China in major international arbitration forums, contributing to dialogue on the development of global dispute resolution standards. He frequently lectures at universities and professional conferences on arbitration law, international trade, and cross-border dispute settlement. Through his leadership, CIETAC continues to strengthen its position as a leading arbitral institution in the Asia-Pacific region."
             }
         ]}
         moderator={{
@@ -777,48 +618,19 @@ export function ConferenceBrochure() {
         ]}
         moderator={{
             name: "DR. JUDE NNODUM, JNR",
-            imageSrc: "/attendee-images/image3.png",
+            imageSrc: "/committee-images/Mr. Jude Nnodum, OFR, SAN, FCArb.png",
             bio: "Dr. Jude Nnodum, Jnr, is a Partner at KENNA, a full-service law firm with offices in Lagos, Abuja, and Enugu, Nigeria. A core member of the firm’s Dispute Resolution Practice, he represents corporations, government institutions, and high-net-worth individuals in complex arbitration and litigation matters. His practice spans banking, energy, environmental law, labour, and capital markets. Dr. Nnodum holds master’s and doctoral degrees from the University of Sussex, UK, with research interests in international investment law, investment arbitration, and commercial arbitration. He has published extensively on these subjects and continues to contribute to the development of arbitration practice in Nigeria."
         }}
       />
 
-      {/* Page 20: Planning Committee */}
-      <Page className="bg-nicarb-900 text-white p-12 flex flex-col justify-center">
-          <h2 className="text-3xl font-bold text-center mb-12 border-b border-nicarb-700 pb-4 inline-block mx-auto">
-            2025 Annual Conference Planning Committee
-          </h2>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mb-12">
-            <div className="bg-nicarb-800/50 p-6 rounded-xl backdrop-blur-sm border border-nicarb-700">
-              <h3 className="text-lg font-bold text-nicarb-300 mb-1">Chief Bolaji Ayorinde, OFR, SAN</h3>
-              <p className="text-nicarb-500 text-xs uppercase tracking-wider">Chairman</p>
-            </div>
-            <div className="bg-nicarb-800/50 p-6 rounded-xl backdrop-blur-sm border border-nicarb-700">
-              <h3 className="text-lg font-bold text-nicarb-300 mb-1">Mrs. Shola Oshodi-John</h3>
-              <p className="text-nicarb-500 text-xs uppercase tracking-wider">Co-Chair</p>
-            </div>
-            <div className="bg-nicarb-800/50 p-6 rounded-xl backdrop-blur-sm border border-nicarb-700">
-              <h3 className="text-lg font-bold text-nicarb-300 mb-1">Mrs. Obosa Akpata</h3>
-              <p className="text-nicarb-500 text-xs uppercase tracking-wider">Co-Chair</p>
-            </div>
-          </div>
+      {/* Page 20-21: Planning Committee */}
+      <PlanningCommitteePage />
 
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-x-4 gap-y-8 text-center text-nicarb-400 text-sm">
-            <p>Prof. Fabian Ajogwu, OFR, SAN</p>
-            <p>Mr. Olatunde Busari, SAN</p>
-            <p>Mrs. Funmi Roberts</p>
-            <p>Mr. Dele Aloko</p>
-            <p>Mr. Adebayo Adenipekun, SAN</p>
-            <p>Mr. Norrison Quakers, SAN</p>
-            <p>Mrs. Adedoyin Rhodes-Vivour, SAN</p>
-            <p>Prof. Paul Idornigie, SAN</p>
-            <p>Hon. Justice Olufunlola Adekeye (Rtd)</p>
-            <p>Mr. Moyosore Onigbanjo, SAN</p>
-            <p>Mr. Seun Abimbola, SAN</p>
-            <p>Dr. Adeyemi Agbelusi</p>
-          </div>
-          <Footer pageNumber="20" />
-      </Page>
+      {/* Page 22: State Chapters */}
+      <StateChaptersPage />
+
+      {/* Pages 23-25: Sponsors */}
+      <SponsorsPage />
 
     </div>
   );
