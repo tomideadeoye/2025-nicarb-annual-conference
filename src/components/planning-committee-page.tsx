@@ -89,28 +89,38 @@ export function PlanningCommitteePage() {
                     2025 ANNUAL CONFERENCE PLANNING COMMITTEE
                 </h2>
                 
-                {/* Leadership */}
-                <div className="flex justify-center gap-8 mb-16">
-                    {leadership.map((leader, idx) => (
-                        <div key={idx} className="flex flex-col items-center text-center max-w-xs border border-nicarb-200 p-4 bg-gray-50">
-                            <div className="w-48 h-48 mb-4">
-                                <img src={leader.imageSrc} alt={leader.name} className="w-full h-full object-cover" />
+                {/* Leadership - Two main leaders on top */}
+                <div className="mb-12">
+                    <div className="grid grid-cols-2 gap-8 max-w-4xl mx-auto">
+                        {leadership.map((leader, idx) => (
+                            <div key={idx} className="flex flex-col border border-nicarb-200 bg-gray-50">
+                                {/* Image area - fixed height */}
+                                <div className="w-full h-48 border-b border-gray-200 overflow-hidden bg-white">
+                                    <img src={leader.imageSrc} alt={leader.name} className="w-full h-full object-contain" />
+                                </div>
+                                {/* Text area */}
+                                <div className="p-4 flex flex-col justify-start min-h-[80px]">
+                                    <h3 className="text-sm font-bold text-nicarb-900 mb-2 leading-tight uppercase">{leader.name}</h3>
+                                    <p className="text-nicarb-600 text-xs uppercase tracking-wider font-bold">{leader.role}</p>
+                                </div>
                             </div>
-                            <h3 className="text-lg font-bold text-nicarb-900 mb-1 leading-tight uppercase">{leader.name}</h3>
-                            <p className="text-nicarb-600 text-xs uppercase tracking-wider font-bold">{leader.role}</p>
-                        </div>
-                    ))}
+                        ))}
+                    </div>
                 </div>
 
-                {/* Sub-Committee Chairs */}
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                {/* Sub-Committee Chairs - 3 column grid */}
+                <div className="grid grid-cols-3 border-t border-l border-nicarb-200">
                     {subCommitteeChairs.map((chair, idx) => (
-                        <div key={idx} className="flex flex-col items-center text-center border border-nicarb-200 p-3 bg-white hover:bg-gray-50 transition-colors">
-                            <div className="w-32 h-32 mb-3">
-                                <img src={chair.imageSrc} alt={chair.name} className="w-full h-full object-cover" />
+                        <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
+                            {/* Image area - fixed height for consistency */}
+                            <div className="w-full h-32 border-b border-gray-200 overflow-hidden bg-white">
+                                <img src={chair.imageSrc} alt={chair.name} className="w-full h-full object-contain" />
                             </div>
-                            <h3 className="text-sm font-bold text-nicarb-900 mb-1 leading-tight uppercase">{chair.name}</h3>
-                            <p className="text-nicarb-500 text-[10px] uppercase tracking-wider font-medium">{chair.role}</p>
+                            {/* Text area - fixed positioning */}
+                            <div className="p-2 h-20 flex flex-col justify-start">
+                                <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{chair.name}</h3>
+                                <p className="text-nicarb-500 text-[7px] uppercase tracking-wider font-medium leading-tight">{chair.role}</p>
+                            </div>
                         </div>
                     ))}
                 </div>
@@ -126,13 +136,17 @@ export function PlanningCommitteePage() {
                 </h2>
                 
                 {/* Cell-like Grid for Members */}
-                <div className="grid grid-cols-5 border-t border-l border-nicarb-200">
+                <div className="grid grid-cols-4 md:grid-cols-5 border-t border-l border-nicarb-200">
                     {members.map((member, idx) => (
-                        <div key={idx} className="flex flex-col items-center p-2 border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors h-full">
-                            <div className="aspect-square w-full mb-2 border border-gray-200">
-                                <img src={member.imageSrc} alt={member.name} className="w-full h-full object-cover" />
+                        <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
+                            {/* Image area - fixed height for consistency */}
+                            <div className="w-full h-32 border-b border-gray-200 overflow-hidden">
+                                <img src={member.imageSrc} alt={member.name} className="w-full h-full object-cover object-top" />
                             </div>
-                            <p className="text-[8px] font-bold leading-tight text-nicarb-900 text-center uppercase">{member.name}</p>
+                            {/* Text area - fixed positioning */}
+                            <div className="p-2 h-16 flex flex-col justify-start">
+                                <p className="text-[8px] font-bold text-nicarb-900 leading-tight uppercase">{member.name}</p>
+                            </div>
                         </div>
                     ))}
                 </div>

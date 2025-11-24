@@ -38,16 +38,16 @@ export function StateChaptersPage() {
         <div className="grid grid-cols-4 md:grid-cols-5 border-t border-l border-nicarb-200">
           {stateChapters.map((chapter, idx) => (
             <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
-              {/* Image area - always rendered to maintain consistent height */}
-              <div className="aspect-square w-full border-b border-gray-200">
+              {/* Image area - fixed height for consistency */}
+              <div className="w-full h-32 border-b border-gray-200 overflow-hidden">
                 {chapter.imageSrc ? (
-                  <img src={chapter.imageSrc} alt={chapter.chairperson} className="w-full h-full object-cover" />
+                  <img src={chapter.imageSrc} alt={chapter.chairperson} className="w-full h-full object-cover object-top" />
                 ) : (
                   <div className="w-full h-full bg-nicarb-50/30"></div>
                 )}
               </div>
-              {/* Text area - consistent positioning */}
-              <div className="p-2 flex flex-col justify-start min-h-[60px]">
+              {/* Text area - fixed positioning */}
+              <div className="p-2 h-16 flex flex-col justify-start">
                 <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{chapter.state}</h3>
                 <p className="text-[7px] text-gray-600 leading-tight">{chapter.chairperson}</p>
               </div>
