@@ -3,7 +3,7 @@ import { Page } from './page';
 import { Footer } from './ui/footer';
 
 export function StateChaptersPage() {
-  const stateChapters = [
+  const stateChapters: Array<{ state: string; chairperson: string; imageSrc: string | null }> = [
     { state: "Lagos State", chairperson: "Aanuoluwapo Omoloju, FCArb", imageSrc: "/committee-images/Lagos State Chairperson Aanuoluwapo Omoloju, Fcarb,.jpg" },
     { state: "Imo State", chairperson: "Barr. (Nze) Jude Ikechukwu Ogamba, ACArb", imageSrc: "/committee-images/Imo State Chairman Barr. (Nze) Jude Ikechukwu Ogamba ACArb.jpg" },
     { state: "FCT Abuja", chairperson: "Erimma Gloria Orie, FCArb", imageSrc: "/committee-images/DR. ERIMMA GLORIA ORIE, FCArb..png" },
@@ -20,8 +20,8 @@ export function StateChaptersPage() {
     { state: "Adamawa State", chairperson: "Isuwa Kskbiya – Misali, MCArb", imageSrc: "/committee-images/ADAMAWA STATE Chairman Isuwa Kskbiya – Misali, MCArb.jpg" },
     { state: "Niger State", chairperson: "Lafene Idrees Abdulkareem", imageSrc: "/committee-images/Niger State Chairman  LAFENE IDREES ABDULKAREEM.jpg" },
     { state: "Ondo State", chairperson: "Hon. Justice Folashade Aguda-Taiwo (Rtd)", imageSrc: "/committee-images/ONDO STATE Chairperson  Hon. Justice Folashade Aguda-Taiwo Rtd..jpg" },
-    { state: "Abia State", chairperson: "Mr. Eze Chukwuemeka Obinna, FCArb", imageSrc: "/committee-images/image1.png" },
-    { state: "Rivers State", chairperson: "Mr. Okechukwu Emmanuel Wali, SAN", imageSrc: "/committee-images/image1.png" },
+    { state: "Abia State", chairperson: "Mr. Eze Chukwuemeka Obinna, FCArb", imageSrc: null },
+    { state: "Rivers State", chairperson: "Mr. Okechukwu Emmanuel Wali, SAN", imageSrc: null },
   ];
 
   return (
@@ -38,18 +38,16 @@ export function StateChaptersPage() {
         <div className="grid grid-cols-4 md:grid-cols-5 border-t border-l border-nicarb-200">
           {stateChapters.map((chapter, idx) => (
             <div key={idx} className="flex flex-col border-b border-r border-nicarb-200 bg-white hover:bg-gray-50 transition-colors">
+              {/* Image area - always rendered to maintain consistent height */}
               <div className="aspect-square w-full border-b border-gray-200">
-                {chapter.imageSrc && !chapter.imageSrc.includes('image1.png') ? (
+                {chapter.imageSrc ? (
                   <img src={chapter.imageSrc} alt={chapter.chairperson} className="w-full h-full object-cover" />
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-nicarb-50 text-nicarb-300">
-                    <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-                    </svg>
-                  </div>
+                  <div className="w-full h-full bg-nicarb-50/30"></div>
                 )}
               </div>
-              <div className="p-2 flex flex-col justify-end min-h-[60px]">
+              {/* Text area - consistent positioning */}
+              <div className="p-2 flex flex-col justify-start min-h-[60px]">
                 <h3 className="text-[8px] font-bold text-nicarb-900 leading-tight mb-0.5 uppercase">{chapter.state}</h3>
                 <p className="text-[7px] text-gray-600 leading-tight">{chapter.chairperson}</p>
               </div>
