@@ -107,7 +107,7 @@ export function PlanningCommitteePage() {
                             </div>
                             {/* Text outside the bordered box */}
                             <div className="mt-2 flex flex-col items-center text-center w-full">
-                                <h3 className="font-bold text-[10px] leading-tight mb-1 text-nicarb-900 uppercase">{leader.name}</h3>
+                                <h3 className="font-bold text-[10px] leading-tight mb-1 text-nicarb-900">{leader.name}</h3>
                                 <p className="text-[8px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{leader.role}</p>
                             </div>
                         </div>
@@ -133,7 +133,7 @@ export function PlanningCommitteePage() {
                             </div>
                             {/* Text outside the bordered box */}
                             <div className="mt-1.5 flex flex-col items-center text-center w-full">
-                                <h3 className="font-bold text-[9px] leading-tight mb-0.5 text-nicarb-900 uppercase">{chair.name}</h3>
+                                <h3 className="font-bold text-[9px] leading-tight mb-0.5 text-nicarb-900">{chair.name}</h3>
                                 <p className="text-[7.5px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{chair.role}</p>
                             </div>
                         </div>
@@ -165,7 +165,7 @@ export function PlanningCommitteePage() {
                             </div>
                             {/* Text area - outside the bordered box */}
                             <div className="mt-1 flex flex-col items-center text-center w-full">
-                                <p className="text-[6.5px] font-bold text-nicarb-700 leading-tight uppercase">{member.name}</p>
+                                <p className="text-[6.5px] font-bold text-nicarb-700 leading-tight">{member.name}</p>
                             </div>
                         </div>
                     ))}

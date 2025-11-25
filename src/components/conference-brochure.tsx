@@ -13,6 +13,7 @@ import OpeningRemarksPage from './opening-remarks-page';
 import { PlanningCommitteePage } from './planning-committee-page';
 import { SponsorsPage } from './sponsors-page';
 import { StateChaptersPage } from './state-chapters-page';
+import { StateBranchesContactPage } from './state-branches-contact-page';
 
 export function ConferenceBrochure() {
 
@@ -688,6 +689,9 @@ export function ConferenceBrochure() {
 
       {/* Pages 25-27: Sponsors */}
       <SponsorsPage />
+
+      {/* Page 28: State Branches Contact (Back Cover) */}
+      <StateBranchesContactPage />
 
     </div>
   );

@@ -33,29 +33,13 @@ export function StateChaptersPage() {
           Chairpersons
         </p>
         
-        {/* Full Bleed Card Grid for State Chapters */}
-        <div className="grid grid-cols-4 gap-3">
-          {stateChapters.map((chapter, idx) => (
-            <div key={idx} className="flex flex-col items-center max-w-[90px] mx-auto">
-              {/* Image area with green border - portrait orientation */}
-              <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
-                {/* Decorative L-shaped corner accent */}
-                <div className="absolute -top-2 -left-2 w-6 h-6 border-t-4 border-l-4 border-nicarb-700"></div>
-                {chapter.imageSrc ? (
-                  <img src={chapter.imageSrc} alt={chapter.chairperson} className="w-full h-full object-cover object-center" />
-                ) : (
-                  <div className="w-full h-full bg-nicarb-50/30 flex items-center justify-center">
-                      <span className="text-xs text-nicarb-300 font-bold uppercase">No Image</span>
-                  </div>
-                )}
-              </div>
-              {/* Text area - outside the bordered box */}
-              <div className="mt-1 flex flex-col items-center text-center w-full">
-                <h3 className="text-[8px] font-bold text-nicarb-700 leading-tight">{chapter.chairperson}</h3>
-                <p className="text-[7px] text-gray-600 leading-tight uppercase mt-0.5">{chapter.state}</p>
-              </div>
-            </div>
-          ))}
+        {/* Single Image Content */}
+        <div className="flex-1 flex items-center justify-center">
+            <img 
+                src="/attendee-images/state-council-nicarb.png" 
+                alt="NICArb State Chapters Chairpersons" 
+                className="w-full h-auto object-contain rounded-3xl shadow-xl border border-gray-200"
+            />
         </div>
       </div>
       <Footer pageNumber="22" />

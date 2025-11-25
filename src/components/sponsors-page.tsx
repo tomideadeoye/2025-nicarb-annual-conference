@@ -94,10 +94,10 @@ export function SponsorsPage() {
       </Page>
 
       {/* Page 24: OLUJINMI & AKEREDOLU */}
-      <Page className="bg-white p-12 flex flex-col">
+      <Page className="bg-white p-12 flex flex-col print:bg-white">
         <div className="flex-1 flex flex-col justify-center">
              {/* OLUJINMI & AKEREDOLU */}
-            <div className="bg-white p-10 rounded-xl border-4 border-nicarb-900 shadow-2xl flex-1 flex flex-col justify-center">
+            <div className="bg-white p-10 rounded-xl flex-1 flex flex-col justify-center print:bg-white print:border-none print:shadow-none">
                 <div className="flex flex-col items-center mb-10">
                     <div className="w-80 h-auto bg-white flex items-center justify-center mb-6">
                          <img src="/OLUJINMI & AKEREDOLU law.png" alt="OLUJINMI & AKEREDOLU Logo" className="w-full h-auto object-contain" />
@@ -196,35 +196,12 @@ export function SponsorsPage() {
               </h2>
             </div>
             
-            <div className="grid grid-cols-4 md:grid-cols-5 gap-4 mb-8 items-center justify-items-center">
-                {partners.map((partner, i) => (
-                    <div 
-                        key={i} 
-                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-2 shadow-sm hover:shadow-md transition-all"
-                    >
-                        {partner.logo ? (
-                            partner.name === "Chief Chris Uche (SAN) & Co" ? (
-                                <div className="bg-nicarb-900 p-2 rounded-lg flex items-center justify-center w-full h-full">
-                                    <img 
-                                        src={partner.logo} 
-                                        alt={partner.name} 
-                                        className="max-w-full max-h-full object-contain"
-                                    />
-                                </div>
-                            ) : (
-                                <img 
-                                    src={partner.logo} 
-                                    alt={partner.name} 
-                                    className="max-w-full max-h-full object-contain"
-                                />
-                            )
-                        ) : (
-                            <div className="text-center flex flex-col items-center justify-center h-full w-full">
-                                <span className="font-bold text-nicarb-900 text-sm uppercase tracking-wide leading-tight">{partner.name}</span>
-                            </div>
-                        )}
-                    </div>
-                ))}
+            <div className="w-full flex justify-center mb-8">
+                <img 
+                    src="/attendee-images/ESTEEMED PARTNERS.png" 
+                    alt="Our Esteemed Partners" 
+                    className="w-full h-auto object-contain"
+                />
             </div>
           </div>
           <Footer pageNumber="26" />
@@ -234,17 +211,17 @@ export function SponsorsPage() {
       <Page className="bg-white p-8 flex flex-col">
           <div className="flex-1">
             <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
-                Media Partners
+                Supporting Organisations
             </h2>
-             <div className="grid grid-cols-4 md:grid-cols-5 gap-4 items-center justify-items-center mb-12">
-                {mediaPartners.map((partner, i) => (
-                    <div 
-                        key={i} 
-                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-2 shadow-sm hover:shadow-md transition-all"
+             <div className="flex flex-wrap justify-center items-center gap-4 mb-12">
+                {supportingOrganisations.map((partner, i) => (
+                    <div
+                        key={i}
+                        className="w-48 aspect-[3/2] bg-white rounded-xl flex items-center justify-center p-2"
                     >
-                        <img 
-                            src={partner.logo} 
-                            alt={partner.name} 
+                        <img
+                            src={partner.logo}
+                            alt={partner.name}
                             className="max-w-full max-h-full object-contain"
                         />
                     </div>
@@ -252,17 +229,17 @@ export function SponsorsPage() {
             </div>
 
             <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
-                Supporting Organisations
+                Media Partners
             </h2>
-             <div className="grid grid-cols-4 md:grid-cols-5 gap-4 items-center justify-items-center">
-                {supportingOrganisations.map((partner, i) => (
-                    <div 
-                        key={i} 
-                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-2 shadow-sm hover:shadow-md transition-all"
+             <div className="flex flex-wrap justify-center items-center gap-4">
+                {mediaPartners.map((partner, i) => (
+                    <div
+                        key={i}
+                        className="w-48 aspect-[3/2] bg-white rounded-xl flex items-center justify-center p-2"
                     >
-                        <img 
-                            src={partner.logo} 
-                            alt={partner.name} 
+                        <img
+                            src={partner.logo}
+                            alt={partner.name}
                             className="max-w-full max-h-full object-contain"
                         />
                     </div>
