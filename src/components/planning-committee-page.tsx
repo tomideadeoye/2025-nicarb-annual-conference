@@ -7,7 +7,7 @@ export function PlanningCommitteePage() {
     { 
         name: "CHIEF BOLAJI AYORINDE, OFR, SAN, FCArb.", 
         role: "Chair, Annual Conference Planning Committee",
-        imageSrc: "/committee-images/CHIEF BOLAJI AYORINDE, OFR, SAN, FCArb..png"
+        imageSrc: "/committee-images/Chief bolaji ayorinde.jpg"
     },
     { 
         name: "LADY DEBBIE OBODOUKWU, FCArb", 
@@ -25,7 +25,7 @@ export function PlanningCommitteePage() {
     { 
         name: "TAIWO OGBARA, MCArb", 
         role: "Co-Chair, Content and Programme Committee",
-        imageSrc: "/committee-images/TAIWO OGBARA, MCArb.png"
+        imageSrc: "/attendee-images/image29.png"
     },
     { 
         name: "PROF. FOLUKE DADA-LAWANSON, MCArb.", 
@@ -83,54 +83,58 @@ export function PlanningCommitteePage() {
   return (
     <>
         {/* Page 20: Leadership & Chairs */}
-        <Page className="bg-white text-nicarb-900 p-12 flex flex-col">
-            <div className="flex-1 flex flex-col justify-center">
-                <h2 className="text-2xl font-bold text-center mb-6 border-b-4 border-nicarb-500 pb-2 inline-block w-full text-nicarb-900 font-serif">
+        <Page className="bg-white text-nicarb-900 p-8 flex flex-col">
+            <div className="flex-1 flex flex-col">
+                <h2 className="text-2xl font-bold text-center mb-3 border-b-4 border-nicarb-500 pb-2 inline-block w-full text-nicarb-900 font-serif">
                     2025 ANNUAL CONFERENCE PLANNING COMMITTEE
                 </h2>
+                <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-5">
+                    Leadership
+                </p>
                 
-                {/* Leadership - Flex Row to constrain width */}
-                <div className="flex justify-center gap-6 mb-6 w-full">
+                {/* Leadership - Flex Row */}
+                <div className="flex justify-center items-start gap-6 mb-6 w-full">
                     {leadership.map((leader, idx) => (
-                        <div key={idx} className="w-64 bg-gray-50 overflow-hidden flex flex-col shadow-sm border border-gray-100">
-                            {/* Image fits top half perfectly - Fixed Height ~256px */}
-                            <div className="h-64 w-full relative overflow-hidden">
+                        <div key={idx} className="flex flex-col items-center max-w-[180px]">
+                            {/* Image with green border and corner accent */}
+                            <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
+                                <div className="absolute -top-2 -left-2 w-7 h-7 border-t-4 border-l-4 border-nicarb-700"></div>
                                 <img 
                                     src={leader.imageSrc} 
                                     alt={leader.name} 
-                                    className="w-full h-full object-cover object-top"
-                                    style={leader.name.includes("BOLAJI") ? { transform: 'scale(1.3)', transformOrigin: 'center 30%' } : {}}
+                                    className="w-full h-full object-cover object-center"
                                 />
                             </div>
-
-                            {/* Text sits in the grey area below */}
-                            <div className="p-3 flex flex-col justify-start flex-grow text-center">
-                                <h3 className="font-bold text-sm leading-tight mb-2 text-nicarb-900 uppercase">{leader.name}</h3>
-                                <div className="w-12 h-0.5 bg-nicarb-500 mx-auto mb-2"></div>
-                                <p className="text-[9px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{leader.role}</p>
+                            {/* Text outside the bordered box */}
+                            <div className="mt-2 flex flex-col items-center text-center w-full">
+                                <h3 className="font-bold text-[10px] leading-tight mb-1 text-nicarb-900 uppercase">{leader.name}</h3>
+                                <p className="text-[8px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{leader.role}</p>
                             </div>
                         </div>
                     ))}
                 </div>
 
+                <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-4">
+                    Sub-Committee Chairs
+                </p>
+                
                 {/* Sub-Committee Chairs - 3 column grid */}
                 <div className="grid grid-cols-3 gap-4">
                     {subCommitteeChairs.map((chair, idx) => (
-                        <div key={idx} className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
-                            {/* Image fits top half perfectly - Fixed Height ~160px */}
-                            <div className="h-40 w-full relative overflow-hidden">
+                        <div key={idx} className="flex flex-col items-center max-w-[160px] mx-auto">
+                            {/* Image with green border and corner accent */}
+                            <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
+                                <div className="absolute -top-1.5 -left-1.5 w-6 h-6 border-t-3 border-l-3 border-nicarb-700"></div>
                                 <img 
                                     src={chair.imageSrc} 
                                     alt={chair.name} 
-                                    className="w-full h-full object-cover object-top" 
+                                    className="w-full h-full object-cover object-center" 
                                 />
                             </div>
-
-                            {/* Text sits in the grey area below */}
-                            <div className="p-2 flex flex-col justify-start flex-grow text-center">
-                                <h3 className="font-bold text-[10px] leading-tight mb-1 text-nicarb-900 uppercase">{chair.name}</h3>
-                                <div className="w-8 h-0.5 bg-nicarb-500 mx-auto mb-1"></div>
-                                <p className="text-[8px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{chair.role}</p>
+                            {/* Text outside the bordered box */}
+                            <div className="mt-1.5 flex flex-col items-center text-center w-full">
+                                <h3 className="font-bold text-[9px] leading-tight mb-0.5 text-nicarb-900 uppercase">{chair.name}</h3>
+                                <p className="text-[7.5px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{chair.role}</p>
                             </div>
                         </div>
                     ))}
@@ -140,25 +144,28 @@ export function PlanningCommitteePage() {
         </Page>
 
         {/* Page 21: Members */}
-        <Page className="bg-white text-nicarb-900 p-8 flex flex-col">
+        <Page className="bg-white text-nicarb-900 p-6 flex flex-col">
             <div className="flex-1 flex flex-col">
-                <div className="flex justify-center mb-12">
-                  <h2 className="text-3xl font-bold text-center text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-4">
-                      COMMITTEE MEMBERS
-                  </h2>
-                </div>
+                <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
+                    COMMITTEE MEMBERS
+                </h2>
+                <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-4">
+                    2025 Annual Conference Planning Committee
+                </p>
                 
-                {/* Full Bleed Card Grid for Members - 5 Columns */}
-                <div className="grid grid-cols-5 gap-3">
+                {/* Dense Grid for Members - 5 Columns */}
+                <div className="grid grid-cols-5 gap-2">
                     {members.map((member, idx) => (
-                        <div key={idx} className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
-                            {/* Image area - Reduced height */}
-                            <div className="w-full h-24 relative overflow-hidden">
-                                <img src={member.imageSrc} alt={member.name} className="w-full h-full object-cover object-top" />
+                        <div key={idx} className="flex flex-col items-center max-w-[105px] mx-auto">
+                            {/* Image area with green border - portrait orientation */}
+                            <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
+                                {/* Decorative L-shaped corner accent */}
+                                <div className="absolute -top-1.5 -left-1.5 w-5 h-5 border-t-3 border-l-3 border-nicarb-700"></div>
+                                <img src={member.imageSrc} alt={member.name} className="w-full h-full object-cover object-center" />
                             </div>
-                            {/* Text area - Reduced height and padding */}
-                            <div className="p-1.5 flex flex-col justify-start flex-grow text-center">
-                                <p className="text-[7px] font-bold text-nicarb-900 leading-tight uppercase">{member.name}</p>
+                            {/* Text area - outside the bordered box */}
+                            <div className="mt-1 flex flex-col items-center text-center w-full">
+                                <p className="text-[6.5px] font-bold text-nicarb-700 leading-tight uppercase">{member.name}</p>
                             </div>
                         </div>
                     ))}

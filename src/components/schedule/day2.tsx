@@ -85,7 +85,7 @@ export const Day2Schedule = () => {
             title="Plenary Session 6: ARBITRATION AND THE COURTS: ENHANCING DOMESTIC AND INTERNATIONAL ARBITRATION/ADR IN AFRICA"
             isPlenary={true}
             description="This essential session delves into the crucial and often complex interplay between arbitration and national courts as two key pillars for strengthening the continent’s appeal as a centre for trade and investment. The discussion will examine the court’s role throughout the arbitral process—from supporting interim relief and evidence gathering to the critical stage of enforcement and set-aside of awards."
-            panelists="Hon. Justice Jumoke Pedro; Hon. Justice François Xavier Mbono (OHADA); Momoh Kadiri"
+            panelists="Hon. Justice Jumoke Pedro; Hon. Justice François Xavier Mbono (OHADA); Momoh Kadiri; CUI Jun"
             moderator="Nze Atulomah"
           />
            <Row 

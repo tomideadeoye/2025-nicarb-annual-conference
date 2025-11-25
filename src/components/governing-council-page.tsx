@@ -9,28 +9,31 @@ const CouncilMember = ({ name, title, imageSrc, imageScale, imagePosition }: {
   imageScale?: number;
   imagePosition?: string;
 }) => (
-  <div className="bg-gray-50 overflow-hidden flex flex-col h-full shadow-sm border border-gray-100">
-      {/* Image area - reduced height for print */}
-      <div className="h-32 w-full relative overflow-hidden">
+  <div className="flex flex-col items-center max-w-[100px] mx-auto">
+      {/* Image area with green border and corner accent */}
+      <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
+        {/* Decorative L-shaped corner accent */}
+        <div className="absolute -top-1 -left-1 w-4 h-4 border-t-3 border-l-3 border-nicarb-700"></div>
         {imageSrc ? (
             <img 
               src={imageSrc} 
               alt={name} 
-              className="w-full h-full object-cover object-top" 
+              className="w-full h-full object-cover object-center" 
               style={imageScale ? { 
                 transform: `scale(${imageScale})`, 
-                transformOrigin: imagePosition || 'center top' 
+                transformOrigin: imagePosition || 'center center' 
               } : {}}
             />
         ) : (
-            <div className="w-full h-full bg-nicarb-50"></div>
+            <div className="w-full h-full bg-nicarb-50/30 flex items-center justify-center">
+              <span className="text-xs text-nicarb-300 font-bold uppercase">No Image</span>
+            </div>
         )}
       </div>
-      {/* Text sits in the grey area below */}
-      <div className="p-1.5 flex flex-col justify-start flex-grow text-center">
-          <h3 className="font-bold text-[9px] leading-tight mb-0.5 text-nicarb-900 uppercase">{name}</h3>
-          <div className="w-6 h-0.5 bg-nicarb-500 mx-auto mb-0.5"></div>
-          <p className="text-[7px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{title}</p>
+      {/* Text area - outside the bordered box */}
+      <div className="mt-0.5 flex flex-col items-center text-center w-full min-h-[28px]">
+          <h3 className="font-bold text-[6.5px] leading-tight mb-0.5 text-nicarb-700 uppercase">{name}</h3>
+          {title && <p className="text-[5.5px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{title}</p>}
       </div>
   </div>
 );
@@ -38,15 +41,17 @@ const CouncilMember = ({ name, title, imageSrc, imageScale, imagePosition }: {
 const GoverningCouncilPage: React.FC = () => {
 
   return (
-    <Page className="p-6">
-      <div className="text-center mb-4">
-          <h2 className="text-2xl font-bold text-nicarb-900 mb-1">Governing Council Members</h2>
-          <p className="text-nicarb-600 font-medium uppercase tracking-widest text-xs">The Nigerian Institute of Chartered Arbitrators</p>
-          <div className="w-20 h-0.5 bg-nicarb-500 mx-auto mt-2"></div>
-      </div>
+    <Page className="p-6 flex flex-col">
+      <div className="flex-1 flex flex-col">
+          <h2 className="text-2xl font-bold text-center mb-1 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
+              Governing Council Members
+          </h2>
+          <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-3">
+              The Nigerian Institute of Chartered Arbitrators
+          </p>
 
-      {/* Modern Grid for Council Members */}
-      <div className="grid grid-cols-4 gap-3">
+          {/* Modern Grid for Council Members */}
+          <div className="grid grid-cols-5 gap-2">
           <CouncilMember
               name="Prof. Fabian Ajogwu, OFR, SAN, FCArb"
               title="President/Chairman of Council & Senior Partner, KENNA"
@@ -141,6 +146,7 @@ const GoverningCouncilPage: React.FC = () => {
               title="Registrar/Chief Executive Officer, NICArb"
               imageSrc="/attendee-images/Mrs. Shola Oshodi-John, LLB,.jpeg"
           />
+      </div>
       </div>
       <Footer pageNumber="08" />
     </Page>

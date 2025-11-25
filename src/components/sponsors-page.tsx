@@ -27,6 +27,38 @@ export function SponsorsPage() {
     { name: "KBC (Kegana Bakura Insurance Brokers Ltd)", logo: "/client-logo/KBC (Kegana Bakura Insurance Brokers Ltd).png" },
     { name: "F.O Oleghe Law Firm", logo: null },
     { name: "DAC Legal Practitioners", logo: "/client-logo/dac legal practitioners.png" },
+    { name: "Partner 1", logo: "/partner-logos/Screenshot 2025-11-25 at 05.34.49.png" },
+    { name: "Partner 2", logo: "/partner-logos/Screenshot 2025-11-25 at 05.38.51.png" },
+    { name: "Partner 3", logo: "/partner-logos/Screenshot 2025-11-25 at 05.40.44.png" },
+    { name: "Partner 4", logo: "/partner-logos/Screenshot 2025-11-25 at 05.40.51.png" },
+    { name: "Partner 5", logo: "/partner-logos/Screenshot 2025-11-25 at 05.43.12.png" },
+    { name: "Partner 6", logo: "/partner-logos/Screenshot 2025-11-25 at 05.08.34.png" },
+  ];
+
+  const mediaPartners = [
+    { name: "AIT News", logo: "/media partners logos/AIT_News_Logo.jpg" },
+    { name: "BusinessDay", logo: "/media partners logos/BusinessDay-Media-Limited.png" },
+    { name: "Channels TV", logo: "/media partners logos/Channels_TV.jpg" },
+    { name: "Daily Trust", logo: "/media partners logos/Daily-Trust-Logo-scaled-1.jpeg" },
+    { name: "TVC News", logo: "/media partners logos/New-TVC.jpg" },
+    { name: "Punch", logo: "/media partners logos/Punch_logo.svg.png" },
+    { name: "Media Partner 1", logo: "/media partners logos/Screenshot 2025-11-25 at 05.08.34.png" },
+    { name: "Media Partner 2", logo: "/media partners logos/Screenshot 2025-11-25 at 05.10.21.png" },
+    { name: "Media Partner 3", logo: "/media partners logos/Screenshot 2025-11-25 at 05.11.37.png" },
+    { name: "Media Partner 4", logo: "/media partners logos/Screenshot 2025-11-25 at 05.12.44.png" },
+    { name: "Media Partner 5", logo: "/media partners logos/Screenshot 2025-11-25 at 05.14.50.png" },
+    { name: "Media Partner 6", logo: "/media partners logos/Screenshot 2025-11-25 at 05.16.42.png" },
+    { name: "Media Partner 7", logo: "/media partners logos/Screenshot 2025-11-25 at 05.17.32.png" },
+    { name: "Media Partner 8", logo: "/media partners logos/images (1).jpeg" },
+    { name: "Media Partner 9", logo: "/media partners logos/images.jpeg" },
+  ];
+
+  const supportingOrganisations = [
+    { name: "IMI", logo: "/supporting organisations/IMI-Full-logo-with-name1.jpeg" },
+    { name: "UNCITRAL", logo: "/supporting organisations/LOGO UNCITRAL 09-82218_logo_E_blue.png" },
+    { name: "CIETAC", logo: "/supporting organisations/cietac.png" },
+    { name: "Supporting Organisation 4", logo: "/supporting organisations/Screenshot 2025-11-25 at 05.24.11.png" },
+    { name: "Supporting Organisation 5", logo: "/supporting organisations/Screenshot 2025-11-25 at 05.30.02.png" },
   ];
 
   return (
@@ -99,7 +131,63 @@ export function SponsorsPage() {
         <Footer pageNumber="24" />
       </Page>
 
-      {/* Page 25: Other Sponsors & Partners */}
+      {/* Page 25: KENNA Congratulatory Message */}
+      <Page className="!bg-[#001f3f] p-12 flex flex-col relative overflow-hidden">
+        {/* Watermark/Graphic - Bottom Left */}
+        <div className="absolute bottom-[-100px] left-[-100px] opacity-5 pointer-events-none">
+            <svg width="400" height="400" viewBox="0 0 100 100" fill="white">
+                <path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
+            </svg>
+        </div>
+        
+        {/* Faint Watermark behind text */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+             <img src="/client-logo/kenna partners logo.png" className="w-[80%] h-auto grayscale" />
+        </div>
+
+        <div className="flex-1 flex flex-col items-center justify-center text-center z-10 relative">
+            {/* Logo */}
+            <div className="mb-16 w-48">
+                 <img src="/client-logo/kenna partners logo.png" alt="KENNA Logo" className="w-full h-auto brightness-0 invert" />
+            </div>
+
+            {/* Content */}
+            <div className="max-w-3xl space-y-8 font-serif">
+                <p className="text-white text-2xl leading-relaxed">
+                    KENNA congratulates the President, Fellows, and Members of the Nigerian Institute of Chartered Arbitrators (NICArb)
+                </p>
+                
+                <p className="text-white text-xl italic">
+                    on its
+                </p>
+                
+                <p className="text-cyan-300 text-3xl font-bold">
+                    46th Annual Conference, 2025.
+                </p>
+                
+                <p className="text-white text-xl">
+                    With the theme,
+                </p>
+                
+                <p className="text-cyan-300 text-3xl font-bold leading-normal">
+                    “Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path.”
+                </p>
+                
+                <p className="text-white text-xl leading-relaxed pt-4">
+                    We wish you a successful event filled with insightful deliberations that elevate arbitration practice.
+                </p>
+                
+                <div className="pt-12">
+                    <p className="text-white text-xl">
+                        <span className="italic">Signed:</span> <span className="font-bold">Management, KENNA</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        <Footer pageNumber="25" />
+      </Page>
+
+      {/* Page 26: Other Sponsors & Partners */}
       <Page className="bg-white p-8 flex flex-col">
           <div className="flex-1">
             <div className="flex justify-center mb-12">
@@ -112,11 +200,11 @@ export function SponsorsPage() {
                 {partners.map((partner, i) => (
                     <div 
                         key={i} 
-                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-4 shadow-sm hover:shadow-md transition-all"
+                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-2 shadow-sm hover:shadow-md transition-all"
                     >
                         {partner.logo ? (
                             partner.name === "Chief Chris Uche (SAN) & Co" ? (
-                                <div className="bg-nicarb-900 p-3 rounded-lg flex items-center justify-center w-full h-full">
+                                <div className="bg-nicarb-900 p-2 rounded-lg flex items-center justify-center w-full h-full">
                                     <img 
                                         src={partner.logo} 
                                         alt={partner.name} 
@@ -138,19 +226,50 @@ export function SponsorsPage() {
                     </div>
                 ))}
             </div>
+          </div>
+          <Footer pageNumber="26" />
+      </Page>
 
-            {/* <h2 className="text-2xl font-bold text-center mb-8 text-nicarb-500 uppercase tracking-widest border-t border-gray-200 pt-12">
+      {/* Page 27: Media Partners & Supporting Organisations */}
+      <Page className="bg-white p-8 flex flex-col">
+          <div className="flex-1">
+            <h2 className="text-2xl font-bold text-center mb-8 text-nicarb-500 uppercase tracking-widest border-b-4 border-nicarb-500 pb-4 inline-block mx-auto w-full">
                 Media Partners
             </h2>
-             <div className="grid grid-cols-3 md:grid-cols-4 gap-8">
-                {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="aspect-video bg-gray-50 border border-gray-200 rounded-lg flex items-center justify-center p-4 grayscale hover:grayscale-0 transition-all opacity-70 hover:opacity-100">
-                        <span className="text-xs text-gray-300 font-bold text-center">Media Partner {i + 1}</span>
+             <div className="grid grid-cols-4 md:grid-cols-5 gap-4 items-center justify-items-center mb-12">
+                {mediaPartners.map((partner, i) => (
+                    <div 
+                        key={i} 
+                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-2 shadow-sm hover:shadow-md transition-all"
+                    >
+                        <img 
+                            src={partner.logo} 
+                            alt={partner.name} 
+                            className="max-w-full max-h-full object-contain"
+                        />
                     </div>
                 ))}
-            </div> */}
+            </div>
+
+            <h2 className="text-2xl font-bold text-center mb-8 text-nicarb-500 uppercase tracking-widest border-b-4 border-nicarb-500 pb-4 inline-block mx-auto w-full">
+                Supporting Organisations
+            </h2>
+             <div className="grid grid-cols-4 md:grid-cols-5 gap-4 items-center justify-items-center">
+                {supportingOrganisations.map((partner, i) => (
+                    <div 
+                        key={i} 
+                        className="w-full aspect-[3/2] bg-white border border-gray-100 rounded-xl flex items-center justify-center p-2 shadow-sm hover:shadow-md transition-all"
+                    >
+                        <img 
+                            src={partner.logo} 
+                            alt={partner.name} 
+                            className="max-w-full max-h-full object-contain"
+                        />
+                    </div>
+                ))}
+            </div>
           </div>
-          <Footer pageNumber="25" />
+          <Footer pageNumber="27" />
       </Page>
     </>
   );

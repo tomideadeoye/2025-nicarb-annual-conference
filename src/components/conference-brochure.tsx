@@ -91,45 +91,77 @@ export function ConferenceBrochure() {
     honorific?: string;
     suffix?: string;
   }) => {
-    // Safety valve logic for font size
-    // We'll use a slightly smaller base size to ensure fit, as requested
     return (
-    <Page className="bg-white overflow-hidden border-t-8 border-b-8 border-nicarb-900 flex flex-col h-full">
-        {/* Top 35%: Photo */}
-        <div className="h-[35%] w-full relative bg-nicarb-50 flex items-center justify-center p-4 border-b-4 border-nicarb-500">
-             <div className="absolute inset-0 z-0 opacity-10">
-                <div className="absolute inset-0 bg-gradient-to-b from-nicarb-900/10 to-transparent"></div>
+    <Page className="bg-gradient-to-br from-gray-50 to-white overflow-hidden border-t-8 border-b-8 border-nicarb-900 flex flex-col h-full relative">
+        {/* Main Content Container */}
+        <div className="flex-1 flex relative p-8">
+            
+            {/* LEFT SIDE: Curved Geometric Element + Circular Portrait */}
+            <div className="absolute left-0 top-0 h-full w-[42%] overflow-hidden">
+                {/* Curved Background Arc */}
+                <div 
+                    className="absolute inset-0 bg-gradient-to-br from-nicarb-700 via-nicarb-500 to-nicarb-700 opacity-90"
+                    style={{
+                        clipPath: 'ellipse(85% 100% at 0% 50%)',
+                    }}
+                />
+                
+                {/* Circular Portrait Container - Centered in the arc */}
+                <div className="absolute top-1/2 left-[55%] transform -translate-x-1/2 -translate-y-1/2 z-10">
+                    <div className="relative w-72 h-72">
+                        {/* White circular border */}
+                        <div className="absolute inset-0 rounded-full bg-white p-3 shadow-2xl">
+                            <div className="w-full h-full rounded-full overflow-hidden border-4 border-nicarb-100">
+                                <img 
+                                    src={imageSrc} 
+                                    alt={name} 
+                                    className="w-full h-full object-cover object-top"
+                                />
+                            </div>
+                        </div>
+                        
+                        {/* Label Overlay */}
+                        <div className="absolute bottom-6 left-6 bg-nicarb-900/95 backdrop-blur-sm px-4 py-2 rounded-md shadow-lg">
+                            <span className="text-white text-xs font-bold uppercase tracking-[0.2em]">
+                                {honorific}
+                            </span>
+                        </div>
+                    </div>
+                </div>
             </div>
             
-            <div className="relative z-10 h-full aspect-[3/4]">
-                 {/* Hard Shadow / Offset Background */}
-                 <div className="absolute top-4 left-4 w-full h-full bg-nicarb-900 z-0"></div>
-                 
-                 <img 
-                    src={imageSrc} 
-                    alt={name} 
-                    className="relative z-10 w-full h-full object-cover object-top shadow-sm"
-                />
+            {/* RIGHT SIDE: Text Content */}
+            <div className="ml-[44%] flex flex-col justify-center flex-1 pr-4 relative z-20">
+                {/* Name */}
+                <h2 className="text-4xl font-bold text-nicarb-900 mb-3 font-serif leading-tight">
+                    {name}
+                    {suffix && <span className="text-2xl text-nicarb-700 ml-2">{suffix}</span>}
+                </h2>
+                
+                {/* Decorative Line */}
+                <div className="w-20 h-1 bg-nicarb-500 mb-4 rounded-full"></div>
+                
+                {/* Title */}
+                <div className="text-base text-nicarb-700 font-semibold mb-6 uppercase tracking-wide leading-relaxed">
+                    {title}
+                </div>
+                
+                {/* Biography with Drop Cap */}
+                <div className="text-gray-700 text-sm leading-relaxed text-justify max-h-[400px] overflow-y-auto pr-2 bio-content">
+                    <style jsx>{`
+                        .bio-content :global(p:first-child)::first-letter {
+                            font-size: 3.5rem;
+                            font-weight: bold;
+                            float: left;
+                            line-height: 0.85;
+                            margin: 0.05em 0.1em 0 0;
+                            color: #064802;
+                            font-family: serif;
+                        }
+                    `}</style>
+                    {bio}
+                </div>
             </div>
-        </div>
-
-        {/* Middle 10%: Name & Title */}
-        <div className="min-h-[10%] w-full bg-nicarb-900 text-white flex flex-col items-center justify-center py-4 px-8 text-center relative z-20 shadow-lg shrink-0">
-             {honorific && <p className="text-[10px] uppercase tracking-[0.3em] text-nicarb-300 mb-1 font-medium">{honorific}</p>}
-             <h2 className="text-2xl md:text-3xl font-bold font-serif tracking-wide text-white mb-1">
-                {name} {suffix && <span className="text-lg text-nicarb-400 ml-1">{suffix}</span>}
-             </h2>
-             <div className="w-16 h-0.5 bg-nicarb-400 my-1"></div>
-             <div className="text-sm font-medium uppercase tracking-widest text-nicarb-100 leading-tight">
-                {title}
-             </div>
-        </div>
-
-        {/* Bottom 55%: Biography */}
-        <div className="flex-1 w-full bg-white p-8 text-[11px] text-justify text-gray-800 leading-relaxed overflow-hidden flex flex-col">
-             <div className="h-full overflow-y-auto">
-                {bio}
-             </div>
         </div>
         
         <Footer pageNumber={pageNumber} />
@@ -270,8 +302,17 @@ export function ConferenceBrochure() {
         imageSrc={wangChengjieProfile?.profilePictureUrl || "/attendee-images/MR. WANG CHENGJIE.png"}
         name="MR. WANG CHENGJIE"
         honorific="Keynote Speaker"
-        title="Vice Chairman and Secretary-General, China International Economic and Trade Arbitration Commission (CIETAC)"
-        bio="Mr. Wang Chengjie is the Vice Chairman and Secretary-General of the China International Economic and Trade Arbitration Commission (CIETAC) and the Arbitration Center Across the Straits (ACAS). He also serves as the President of the Asian Domain Name Dispute Resolution Centre (ADNDRC), Vice Chairman of the China Maritime Arbitration Commission (CMAC), and Committee Member of the Asia Pacific Regional Arbitration Group (APRAG). With nearly 30 years of experience in dispute resolution, Mr. Wang has played a pivotal role in shaping arbitration and mediation practice in China and beyond. He has overseen numerous institutional reforms and capacity-building initiatives that have enhanced the credibility and efficiency of international arbitration in Asia. As an arbitrator and mediator, he has presided over and participated in hundreds of domestic and international cases involving trade, investment, maritime, intellectual property, and technology-related disputes. Mr. Wang also represents China in major international arbitration forums, contributing to dialogue on the development of global dispute resolution standards. He frequently lectures at universities and professional conferences on arbitration law, international trade, and cross-border dispute settlement. Through his leadership, CIETAC continues to strengthen its position as a leading arbitral institution in the Asia-Pacific region."
+        title={<>
+          Vice Chairman and Secretary-General, China International Economic and Trade Arbitration Commission (CIETAC)
+          <br/><br/>
+          <span className="text-sm">王承杰</span>
+          <br/>
+          <span className="text-xs">中国国际经济贸易仲裁委员会（CIETAC）副主任兼秘书长</span>
+        </>}
+        bio={<>
+          <p className="mb-3">王承杰先生担任中国国际经济贸易仲裁委员会（CIETAC）副主任兼秘书长，同时兼任海峡两岸仲裁中心（ACAS）副主任兼秘书长、亚洲域名争议解决中心（ADNDRC）主席、亚太区域仲裁组织（APRAG）主席团成员和中国海事仲裁委员会（CMAC）副主任。王承杰先生是国内外多家仲裁机构的仲裁员，同时也是中国国际商会等调解机构的调解员，在争议解决领域拥有近30年的经验。</p>
+          <p>Mr. Wang Chengjie, who is the Vice Chairman and Secretary-General of China International Economic and Trade Arbitration Commission (CIETAC), Vice Chairman and Secretary-General of Arbitration Center Across the Straits (ACAS), President of Asian Domain Name Dispute Resolution Centre (ADNDRC), Committee member of Asia Pacific Regional Arbitration Group (APRAG) and Vice Chairman of China Maritime Arbitration Commission (CMAC). He is also arbitrator of many domestic and international arbitration institutes, mediator of mediation institutes including China Chamber of International Commerce, he has a rich experience in the field of dispute resolution for about 30 years.</p>
+        </>}
         pageNumber="06"
       />
 
@@ -481,28 +522,28 @@ export function ConferenceBrochure() {
             {
                 name: "TOHEEB AMUDA",
                 imageSrc: "/attendee-images/image88.png",
-                bio: "Toheeb is an Associate at Aluko & Oyebode and an experienced dispute resolution lawyer with a focus on litigation, international, domestic, and investor-state arbitration. He holds an LL.M in International Business Law (Distinction) from The University of Law, London. He has participated in numerous commercial and investment arbitrations under leading institutional rules, including ICSID, LCIA, ICC, DIAC, AAA/ICDR, and RCICAL, serving as counsel and tribunal secretary. A passionate mentor, Toheeb coaches university teams in international arbitration moots and serves on the Executive Committee of the Lagos Court of Arbitration - Young Arbitrators Network (LCA-YAN). He was named Young Arbitration Practitioner of the Year at the 2024 Africa Arbitration Awards."
+                bio: "Toheeb is an Associate at Aluko & Oyebode and an experienced dispute resolution lawyer with a focus on litigation, international, domestic, and investor-state arbitration. He holds an LL.M in International Business Law (Distinction) from The University of Law, London. He has participated in numerous commercial and investment arbitrations under leading institutional rules, including ICSID, LCIA, ICC, DIAC, AAA/ICDR, and RCICAL, serving as counsel and tribunal secretary. He was named Young Arbitration Practitioner of the Year at the 2024 Africa Arbitration Awards."
             },
             {
                 name: "LATIFAT HAMDALAT HASSAN",
                 imageSrc: "/attendee-images/image90.png",
-                bio: "Latifat Hamdalat Hassan is a legal practitioner and Chartered Arbitrator with diverse experience in litigation, compliance, and dispute resolution. A graduate of Ahmadu Bello University, Zaria, she was called to the Nigerian Bar in 2017. She has worked with Falana & Falana's Chambers, Abuja, and St. Christopher's Chambers (Oyiboka & Co.), Port Harcourt, handling complex legal matters with precision. Latifat also served as Control and Compliance Officer at Addy Finance and Investment Ltd. A seasoned writer and editor, she is the former Young NICArb Representative of the Abuja Branch, and is passionate about excellence, ethics, leadership, and continuous professional development."
+                bio: "Latifat Hamdalat Hassan is a legal practitioner and Chartered Arbitrator with diverse experience in litigation, compliance, and dispute resolution. A graduate of Ahmadu Bello University, Zaria, she was called to the Nigerian Bar in 2017. She has worked with Falana & Falana's Chambers, Abuja, and St. Christopher's Chambers (Oyiboka & Co.), Port Harcourt, handling complex legal matters with precision. She is the former Young NICArb Representative of the Abuja Branch."
             },
             {
                 name: "ABASIEMEDIONG ETUK, MCArb",
                 imageSrc: "/attendee-images/image91.png",
-                bio: "Abasiemediong Etuk, MCArb, is a Senior Associate at KENNA, specialising in Dispute Resolution and ADR, Capital Markets, and Corporate Governance & Regulatory Compliance. Her dispute resolution experience spans oil spill litigation, contract breaches, labour disputes, shareholder actions, cross-border arbitration, and enforcement of fundamental rights. She has served as a tribunal secretary in both international and domestic arbitrations. With a strong record in managing complex legal matters, she brings deep insight into industry-specific challenges and negotiation dynamics. Abasiemediong also advises public and private sector clients, both local and international, on corporate governance, regulatory compliance, and best practice implementation."
+                bio: "Abasiemediong Etuk, MCArb, is a Senior Associate at KENNA, specialising in Dispute Resolution and ADR, Capital Markets, and Corporate Governance & Regulatory Compliance. Her dispute resolution experience spans oil spill litigation, contract breaches, labour disputes, shareholder actions, cross-border arbitration, and enforcement of fundamental rights. She has served as a tribunal secretary in both international and domestic arbitrations."
             },
             {
                 name: "FESTUS OGUN",
                 imageSrc: "/attendee-images/Festus Ogun.jpeg",
-                bio: "Festus Ogun is a Partner at FOLEGAL, a premier Nigerian disputes resolution Law Firm based in Lagos and he heads the litigation, arbitration and alternative dispute resolution team of the firm. He routinely appears before high courts, industrial courts, appellate courts, and arbitral tribunals. He handles courtroom disputes and arbitration work related to labour and employment, banking and finance, energy and oil and gas, shipping and maritime, electoral and constitutional matters, and general contracts. The Firm, under is leadership, recently launched FOLEGAL Mediation Centre which serves as a hub for fast, amicable and efficient resolution of commercial disputes. Beyond his dispute resolution work, Festus is the co-founder of Campaign for Justice Reform Initiative, a nonprofit advocating for justice system reforms, access to justice, and sustainable development in Nigeria."
+                bio: "Festus Ogun is a Partner at FOLEGAL, a premier Nigerian disputes resolution Law Firm based in Lagos and he heads the litigation, arbitration and alternative dispute resolution team of the firm. He routinely appears before high courts, industrial courts, appellate courts, and arbitral tribunals. He handles courtroom disputes and arbitration work related to labour and employment, banking and finance, energy and oil and gas, shipping and maritime, electoral and constitutional matters, and general contracts."
             }
         ]}
         moderator={{
             name: "GIDEON EDEM",
             imageSrc: "/attendee-images/image30.png",
-            bio: "Gideon is an Associate in the Governance, Risk, and Compliance team at Aluko & Oyebode and Chairman of the Young Lawyers Forum, NBA Lagos Branch. His practice covers corporate governance, regulatory compliance, ESG, and data protection. He advises multinational clients on compliance frameworks, investigations, and dispute resolution strategies, including regulatory and arbitral proceedings. With experience in white-collar crimes, employee misconduct, and corporate investigations, Gideon provides strategic insight into how compliance breaches evolve into disputes. A Designate Compliance Professional with the Compliance Institute of Nigeria, he also sits on the boards of e-Lawyer and LawsanAid, promoting innovation in legal practice."
+            bio: "Gideon is an Associate in the Governance, Risk, and Compliance team at Aluko & Oyebode and Chairman of the Young Lawyers Forum, NBA Lagos Branch. His practice covers corporate governance, regulatory compliance, ESG, and data protection. He advises multinational clients on compliance frameworks, investigations, and dispute resolution strategies, including regulatory and arbitral proceedings. With experience in white-collar crimes, employee misconduct, and corporate investigations, Gideon provides strategic insight into how compliance breaches evolve into disputes."
         }}
       />
       
@@ -560,6 +601,11 @@ export function ConferenceBrochure() {
                 name: "MOMOH KADIRI",
                 imageSrc: "/attendee-images/image22.png",
                 bio: "Momoh Kadiri is a dual-qualified lawyer in England & Wales and Nigeria, and the Managing Partner of Mitchell Simmonds, a commercial dispute resolution firm based in Canary Wharf, London. A Fellow of the Chartered Institute of Arbitrators (UK), his international practice spans arbitration, litigation, and commercial law across sectors such as oil and gas, energy, mining, construction, infrastructure, and maritime. Momoh accepts appointments as an arbitrator and is conversant with major institutional rules, including ICC, LCIA, LMAA, UNCITRAL, ICSID, and LCA. He is also an accredited mediator and serves on the Court of Arbitration of the Lusaka International Arbitration Centre (LIAC)."
+            },
+            {
+                name: "CUI JUN",
+                imageSrc: "/client-logo/CUI Jun.png",
+                bio: "CUI Jun: LLB, LLM, Managing Director of Frontier and Partners, a practice specializing in international construction law and international construction projects. He is Arbitrator of China International Economic and Trade Arbitration Commission. His experience includes contract drafting for international construction contract, contract negotiation, and construction claim for international projects as well as domestic and international arbitration and disputes settlement such as DAB/DB for international construction dispute. He regularly advises some of the China’s international major contractors and his current caseload involves projects in Asia, Africa, Middle East, Latin America and Europe. Since 1989, he has worked abroad for more than 20 years in Middle East, Asia, Africa and Europe. He is the author of 14 books including Principle and Practice of FIDIC Contract, Principle and Practice of FIDIC Subcontract and the others and more than 100 articles and papers dealing with aspects of international construction contracts."
             }
         ]}
         moderator={{
@@ -577,8 +623,8 @@ export function ConferenceBrochure() {
         panelists={[
             {
                 name: "HON. JUSTICE HADIZA SHAGARI",
-                imageSrc: "/attendee-images/HON. JUSTICE HADIZA SHAGARI.jpg",
-                bio: "Justice, Court of Appeal."
+                imageSrc: "/attendee-images/Justice Hadiza Rabi'u Shagari (JCA).jpeg",
+                bio: "Profile of Justice Hadiza Rabi'u Shagari (JCA)\nJustice, Court of Appeal\n\nHon. Justice Hadiza Rabi'u Shagari (JCA) had gained considerable experience in adjudication of civil and criminal matters, and settlement of cases and administration of Justice. She was appointed to the higher bench of the Court of Appeal in 2023. Prior to that,  she was a Judge of the Federal High Court, appointed in 2015. Justice Shgari  started her career in the Judiciary as a Senior Magistrate in 2006 and rose to the position of Chief Magistrate II, before her appointment to the Federal High Court.\n \nJustice Shagari started her working career at the Nigerian Ports Authority (NPA) in 1994 and rose to the position of Manager before joining the FCT Judiciary in 2006.  While at the NPA, she was involved in Legal Drafting, Legal Advisory Services, preparing and perusing Contract Agreements as well as the Secretary to many high level Committees.  She served as a member of the Federal Government Committee on the Incorporation of Bonny Channel Plc for the dredging of the Port Harcourt Ports and Calabar High Sea. Also, she was a member of the Federal Government Committee on the legal drafting of the Bilateral Agreement on Maritime Business Forum between Nigeria and the Government of Greece between 2003 and 2006.\n\nShe always believed in the effective and expeditious disposal of cases as it is trite law 'Justice delayed is Justice denied.'  Incidentally, as a young lady and  the first born in her family, she had the task and a natural disposition in ensuring justice and fairness. This was supported by her late father, who encouraged her to study Law even before she realized it was what suited her best.\n\nJustice Shagari has interest in marine and commercial law and consistently strives to institutionalize values of transparency, integrity and respect for rules.\n\nJustice Shagari graduated from the Usman Danfodiyo University with Bachelor of Law (LLB) Common Law & Sharia (Combined Honors) in1991. She was called to the Bar in 1992 and had attended several seminars and workshops in Nigeria and abroad. \n\nIn 2021, Justice Shagari was admitted into and awarded the Fellow of the Nigerian Institute of Chartered Arbitrators."
             },
             {
                 name: "REMY GERBAY",
