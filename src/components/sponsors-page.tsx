@@ -107,7 +107,7 @@ export function SponsorsPage() {
                 </div>
 
                 <div className="text-center max-w-3xl mx-auto mb-10">
-                    <p className="font-serif italic text-2xl text-nicarb-800 leading-relaxed">"Wishing all the delegates an inspirational and uplifting conference."</p>
+                    <p className="font-serif italic text-2xl text-nicarb-800 leading-relaxed">&quot;Wishing all the delegates an inspirational and uplifting conference.&quot;</p>
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-sm max-w-4xl mx-auto w-full mb-10">
@@ -233,7 +233,7 @@ export function SponsorsPage() {
       {/* Page 27: Media Partners & Supporting Organisations */}
       <Page className="bg-white p-8 flex flex-col">
           <div className="flex-1">
-            <h2 className="text-2xl font-bold text-center mb-8 text-nicarb-500 uppercase tracking-widest border-b-4 border-nicarb-500 pb-4 inline-block mx-auto w-full">
+            <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
                 Media Partners
             </h2>
              <div className="grid grid-cols-4 md:grid-cols-5 gap-4 items-center justify-items-center mb-12">
@@ -251,7 +251,7 @@ export function SponsorsPage() {
                 ))}
             </div>
 
-            <h2 className="text-2xl font-bold text-center mb-8 text-nicarb-500 uppercase tracking-widest border-b-4 border-nicarb-500 pb-4 inline-block mx-auto w-full">
+            <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
                 Supporting Organisations
             </h2>
              <div className="grid grid-cols-4 md:grid-cols-5 gap-4 items-center justify-items-center">

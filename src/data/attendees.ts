@@ -222,5 +222,14 @@ export const attendeeProfiles: Record<string, AttendeeProfile> = {
     profilePictureUrl: '/attendee-images/Festus Ogun.jpeg',
     type: 'individual',
     role: 'speaker'
-  }
-};
+  },
+  'hadiza-shagari': {
+    id: 'hadiza-shagari',
+    name: 'Hon. Justice Hadiza Shagari, JCA',
+    title: 'Justice of the Court of Appeal',
+    organization: 'Federal Republic of Nigeria',
+    bio: "Hon. Justice Hadiza Rabi'u Shagari (JCA) was appointed to the Court of Appeal in 2023, after serving as a Judge of the Federal High Court since 2015. She began her judicial career as a Senior Magistrate in 2006, rising to Chief Magistrate II before her federal appointment. Prior to joining the judiciary, she worked at the Nigerian Ports Authority from 1994 to 2006, where she was involved in legal drafting, advisory services, and contract agreements. She served on federal government committees for maritime business forums and port development. A 1991 graduate of Usman Danfodiyo University with a combined LLB in Common Law & Sharia, she was called to the Bar in 1992. In 2021, she became a Fellow of the Nigerian Institute of Chartered Arbitrators. She has interests in marine and commercial law and advocates for transparency, integrity, and timely justice delivery.",
+    profilePictureUrl: '/attendee-images/Justice Hadiza Rabiu Shagari.jpeg',
+    type: 'individual',
+    role: 'speaker'
+  }};

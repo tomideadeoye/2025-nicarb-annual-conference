@@ -121,11 +121,7 @@ export function ConferenceBrochure() {
                     <div className="relative w-72 h-72">
                         {/* Enhanced Shadow Base */}
                         <div className="absolute inset-0 rounded-full bg-black/10 blur-xl translate-y-2"></div>
-                        
-                        {/* Decorative Corner Accents - GREEN ONLY */}
-                        <div className="absolute -top-2 -right-2 w-10 h-10 border-t-4 border-r-4 border-nicarb-300 rounded-tr-lg z-20"></div>
-                        <div className="absolute -bottom-2 -left-2 w-10 h-10 border-b-4 border-l-4 border-nicarb-300 rounded-bl-lg z-20"></div>
-                        
+
                         {/* White circular border with enhanced styling */}
                         <div className="absolute inset-0 rounded-full bg-white p-2.5 shadow-2xl ring-2 ring-nicarb-100/50">
                             <div className="w-full h-full rounded-full overflow-hidden border-[5px] border-nicarb-100 relative">
@@ -210,34 +206,40 @@ export function ConferenceBrochure() {
   }: { 
     number: string; 
     title: string; 
-    panelists: { name: string; bio: string; imageSrc: string }[]; 
+    panelists: { name: string; bio: string; imageSrc: string; isModerator?: boolean }[];
     moderator?: { name: string; bio: string; imageSrc: string };
     pageNumber: string;
   }) => (
     <Page className="p-8">
         <div className="border-b-4 border-nicarb-500 mb-8 pb-2">
-            <h2 className="text-xl font-bold text-nicarb-400 uppercase tracking-widest mb-1">Plenary Session {number}</h2>
-            <h1 className="text-2xl font-bold text-nicarb-900 font-serif leading-tight">{title}</h1>
+            <h1 className="text-xl font-bold text-nicarb-900 font-serif leading-tight">
+                <span className="text-lg font-bold text-nicarb-400 uppercase tracking-widest">Plenary Session {number}:</span> {title}
+            </h1>
         </div>
 
         <div className="grid grid-cols-2 gap-x-6 gap-y-8">
             {panelists.map((p, i) => (
-                <div key={i} className="flex gap-4 items-start">
+                <div key={i} className={`flex gap-4 items-start ${p.isModerator ? 'bg-nicarb-50 p-4 rounded-lg border border-nicarb-100' : ''}`}>
                     <div className="w-24 h-32 bg-gray-200 flex-shrink-0 border border-nicarb-200 shadow-sm overflow-hidden">
                         <img src={p.imageSrc} alt={p.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1 min-w-0">
-                        <h3 className="text-sm font-bold text-nicarb-900 mb-1 leading-tight">{p.name}</h3>
+                        <div className="flex items-center gap-2 mb-1">
+                            <h3 className="text-sm font-bold text-nicarb-900 leading-tight">{p.name}</h3>
+                            {p.isModerator && (
+                                <span className="px-2 py-0.5 bg-nicarb-500 text-white text-[9px] font-bold uppercase tracking-wider rounded-sm">Moderator</span>
+                            )}
+                        </div>
                         <p className="text-xs text-gray-600 text-justify leading-snug">{p.bio}</p>
                     </div>
                 </div>
             ))}
         </div>
 
-        {moderator && (
+        {moderator && !panelists.some(p => p.isModerator) && (
             <div className="mt-6 bg-nicarb-50 p-4 rounded-lg border border-nicarb-100">
                 <div className="flex gap-4 items-start">
-                     <div className="w-24 h-32 bg-gray-200 flex-shrink-0 border border-nicarb-200 shadow-sm overflow-hidden">
+                      <div className="w-24 h-32 bg-gray-200 flex-shrink-0 border border-nicarb-200 shadow-sm overflow-hidden">
                         <img src={moderator.imageSrc} alt={moderator.name} className="w-full h-full object-cover" />
                     </div>
                     <div className="flex-1">
@@ -469,7 +471,7 @@ export function ConferenceBrochure() {
       />
 
       {/* Page 16: Session 3 */}
-      <SessionPage 
+      <SessionPage
         number="Three"
         title="CONSTRUCTION AND INFRASTRUCTURE INVESTMENT DISPUTES"
         pageNumber="16"
@@ -498,13 +500,14 @@ export function ConferenceBrochure() {
                 name: "NGO-MARTINS OKONMAH",
                 imageSrc: "/attendee-images/image122.png",
                 bio: "Ngo-Martins is a Partner in the Dispute Resolution practice at Aluko & Oyebode and heads the firm’s Construction and Engineering Practice. A skilled litigator and arbitration lawyer, he has expertise in construction, energy, oil & gas, shipping, and aviation law. He has acted as counsel and arbitrator in LCIA, UNCITRAL, and ICC arbitrations seated in Nigeria, London, Zurich, and Miami. He advises on FIDIC, NEC, JCT, and bespoke EPC/EPCM contracts across various sectors. Founder and Executive Director of the Africa Construction Law initiative, he is recognised by The Legal 500 (EMEA) for his expertise and leadership in arbitration and construction law."
+            },
+            {
+                name: "WINNIFRED OLANIPEKUN",
+                imageSrc: "/attendee-images/image28.png",
+                bio: "Winnifred is the Managing Partner at Esher & Makarios and a member of the firm’s Policy Advisory and Dispute Resolution Groups. Her expertise spans Arbitration, Human Rights, Environmental Law, and Commercial Litigation. She holds an LL.B from Igbinedion University, a Postgraduate Diploma in Law from the University of London, and is called to the Nigerian Bar. Winnifred edits The Pivot, a newsletter on family rights and professional development for young lawyers. She is a Fellow of the Chartered Institute of Management Consultants and a Certified Management Consultant, and a member of the NBA, NICArb, IBA, and BIICL.",
+                isModerator: true
             }
         ]}
-        moderator={{
-            name: "WINNIFRED OLANIPEKUN",
-            imageSrc: "/attendee-images/image28.png",
-            bio: "Winnifred is the Managing Partner at Esher & Makarios and a member of the firm’s Policy Advisory and Dispute Resolution Groups. Her expertise spans Arbitration, Human Rights, Environmental Law, and Commercial Litigation. She holds an LL.B from Igbinedion University, a Postgraduate Diploma in Law from the University of London, and is called to the Nigerian Bar. Winnifred edits The Pivot, a newsletter on family rights and professional development for young lawyers. She is a Fellow of the Chartered Institute of Management Consultants and a Certified Management Consultant, and a member of the NBA, NICArb, IBA, and BIICL."
-        }}
       />
 
       {/* Page 17: Session 4 */}
@@ -651,7 +654,7 @@ export function ConferenceBrochure() {
         panelists={[
             {
                 name: "HON. JUSTICE HADIZA SHAGARI",
-                imageSrc: "/attendee-images/image66.png",
+                imageSrc: "/attendee-images/Justice Hadiza Rabiu Shagari.jpeg",
                 bio: "Hon. Justice Hadiza Rabi'u Shagari (JCA) was appointed to the Court of Appeal in 2023, after serving as a Judge of the Federal High Court since 2015. She began her judicial career as a Senior Magistrate in 2006, rising to Chief Magistrate II before her federal appointment. Prior to joining the judiciary, she worked at the Nigerian Ports Authority from 1994 to 2006, where she was involved in legal drafting, advisory services, and contract agreements. She served on federal government committees for maritime business forums and port development. A 1991 graduate of Usman Danfodiyo University with a combined LLB in Common Law & Sharia, she was called to the Bar in 1992. In 2021, she became a Fellow of the Nigerian Institute of Chartered Arbitrators. She has interests in marine and commercial law and advocates for transparency, integrity, and timely justice delivery."
             },
             {
