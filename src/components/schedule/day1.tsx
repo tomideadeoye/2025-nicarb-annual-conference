@@ -152,10 +152,10 @@ export const Day1SchedulePart2 = () => {
             title="The PR of Private Justice: How Media Narratives Shape Public Acceptance of Arbitration as a Dispute Resolution Tool"
             speaker="Rosemary Egabor-Afolahan, Director of Commercial & Communications, News Central"
           />
-          <Row time="13.35 – 14.00" title="LUNCH" isBreak={true} />
+          <Row time="13.35 – 14.30" title="LUNCH" isBreak={true} />
           
           <Row 
-            time="14.00 – 15.30" 
+            time="14.30 – 16.00" 
             title="Plenary Session 3: CONSTRUCTION AND INFRASTRUCTURE INVESTMENT DISPUTES: ANALYSING INFRASTRUCTURE ARBITRATION IN AFRICA"
             isPlenary={true}
             description="Infrastructure remains central to Africa’s economic growth and regional connectivity, yet it is also one of the most dispute-prone sectors. Issues such as delayed payments, contractual breaches, project financing challenges, regulatory inconsistencies, political risk, and investor-state disagreements frequently give rise to high-stakes disputes. Arbitration and ADR have increasingly been adopted across the continent to address these disputes, but significant gaps still exist in institutional capacity, enforcement mechanisms, cost-effectiveness, and access to technical expertise. This session will evaluate the progress made so far and identify practical reforms required to strengthen infrastructure arbitration in Africa, drawing lessons from global and regional experiences."
@@ -163,7 +163,7 @@ export const Day1SchedulePart2 = () => {
             moderator="Winnifred Olanipekun, MCArb"
           />
            <Row 
-            time="15.30 – 17.00" 
+            time="16.00 – 17.30" 
             title="Plenary Session 4: CROSS-BORDER LENDING AND DEBT RECOVERY: INSTITUTIONAL ARBITRATION IN BANKING, FINANCE, AND FINTECH DISPUTES"
             isPlenary={true}
             description="The expansion of cross-border lending, digital finance, and fintech innovations across Africa has increased economic opportunities but has also resulted in complex disputes involving debt recovery, syndicated loans, sovereign guarantees, insolvency, and regulatory breaches. Traditional court processes are often slow and jurisdictionally restrictive, making arbitration a preferred mechanism due to its neutrality, flexibility, and enforceability under instruments such as the New York Convention. This session will explore how Africa can strengthen its institutional arbitration capacity in the financial and fintech sectors, retain disputes within the continent, build investor confidence, and reduce reliance on foreign jurisdictions for financial dispute resolution."

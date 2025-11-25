@@ -43,15 +43,12 @@ export function ConferenceBrochure() {
 
             {/* Portrait Section - Option B: Architectural Offset */}
             <div className="relative z-10 mb-12">
-                <div className="relative w-[350px] h-[450px]">
-                    {/* Hard Shadow / Offset Background */}
-                    <div className="absolute top-5 left-5 w-full h-full bg-[#558b2f] z-0"></div>
-                    
+                <div className="relative w-[350px] h-[450px] border-16 border-t-[#7cb342] border-l-[#7cb342] border-b-[#2e7d32] border-r-[#2e7d32]">
                     {/* Image */}
-                    <img 
-                        src={imageSrc} 
-                        alt={name} 
-                        className="relative z-10 w-full h-full object-cover object-top shadow-sm border border-[#558b2f]"
+                    <img
+                        src={imageSrc}
+                        alt={name}
+                        className="w-full h-full object-cover object-top border-2 border-white"
                     />
                 </div>
             </div>
@@ -92,37 +89,59 @@ export function ConferenceBrochure() {
     suffix?: string;
   }) => {
     return (
-    <Page className="bg-gradient-to-br from-gray-50 to-white overflow-hidden border-t-8 border-b-8 border-nicarb-900 flex flex-col h-full relative">
+    <Page className="bg-gradient-to-br from-gray-50 via-white to-gray-50 overflow-hidden border-t-8 border-b-8 border-nicarb-900 flex flex-col h-full relative">
+        {/* Subtle Background Texture */}
+        <div className="absolute inset-0 opacity-[0.02] pointer-events-none z-0">
+            <div className="absolute inset-0" style={{
+                backgroundImage: `repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(0,0,0,.03) 10px, rgba(0,0,0,.03) 20px)`
+            }}></div>
+        </div>
+
         {/* Main Content Container */}
-        <div className="flex-1 flex relative p-8">
+        <div className="flex-1 flex relative p-6">
             
             {/* LEFT SIDE: Curved Geometric Element + Circular Portrait */}
-            <div className="absolute left-0 top-0 h-full w-[42%] overflow-hidden">
-                {/* Curved Background Arc */}
-                <div 
-                    className="absolute inset-0 bg-gradient-to-br from-nicarb-700 via-nicarb-500 to-nicarb-700 opacity-90"
+            <div className="absolute left-0 top-0 h-full w-[38%] overflow-visible">
+                {/* Curved Background Arc - PURE GREEN GRADIENT ONLY */}
+                <div
+                    className="absolute inset-0 bg-gradient-to-br from-nicarb-700 via-nicarb-500 to-nicarb-700 opacity-92"
                     style={{
-                        clipPath: 'ellipse(85% 100% at 0% 50%)',
+                        clipPath: 'ellipse(95% 100% at 0% 50%)',
+                        transform: 'translateX(-20px)',
                     }}
                 />
                 
-                {/* Circular Portrait Container - Centered in the arc */}
+                {/* Decorative Pattern Overlay */}
+                <div className="absolute inset-0 opacity-10" style={{
+                    backgroundImage: `radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%)`
+                }}></div>
+                
+                {/* Circular Portrait Container - Positioned to avoid text overlap */}
                 <div className="absolute top-1/2 left-[55%] transform -translate-x-1/2 -translate-y-1/2 z-10">
                     <div className="relative w-72 h-72">
-                        {/* White circular border */}
-                        <div className="absolute inset-0 rounded-full bg-white p-3 shadow-2xl">
-                            <div className="w-full h-full rounded-full overflow-hidden border-4 border-nicarb-100">
+                        {/* Enhanced Shadow Base */}
+                        <div className="absolute inset-0 rounded-full bg-black/10 blur-xl translate-y-2"></div>
+                        
+                        {/* Decorative Corner Accents - GREEN ONLY */}
+                        <div className="absolute -top-2 -right-2 w-10 h-10 border-t-4 border-r-4 border-nicarb-300 rounded-tr-lg z-20"></div>
+                        <div className="absolute -bottom-2 -left-2 w-10 h-10 border-b-4 border-l-4 border-nicarb-300 rounded-bl-lg z-20"></div>
+                        
+                        {/* White circular border with enhanced styling */}
+                        <div className="absolute inset-0 rounded-full bg-white p-2.5 shadow-2xl ring-2 ring-nicarb-100/50">
+                            <div className="w-full h-full rounded-full overflow-hidden border-[5px] border-nicarb-100 relative">
                                 <img 
                                     src={imageSrc} 
                                     alt={name} 
                                     className="w-full h-full object-cover object-top"
                                 />
+                                {/* Subtle inner glow */}
+                                <div className="absolute inset-0 rounded-full ring-1 ring-inset ring-white/20"></div>
                             </div>
                         </div>
                         
-                        {/* Label Overlay */}
-                        <div className="absolute bottom-6 left-6 bg-nicarb-900/95 backdrop-blur-sm px-4 py-2 rounded-md shadow-lg">
-                            <span className="text-white text-xs font-bold uppercase tracking-[0.2em]">
+                        {/* Enhanced Label Overlay - GREEN BORDER */}
+                        <div className="absolute -bottom-1 -right-1 bg-gradient-to-r from-nicarb-900 to-nicarb-800 backdrop-blur-sm px-4 py-2 rounded-lg shadow-xl border border-nicarb-300/30 z-30">
+                            <span className="text-white text-[10px] font-bold uppercase tracking-[0.2em]">
                                 {honorific}
                             </span>
                         </div>
@@ -130,33 +149,45 @@ export function ConferenceBrochure() {
                 </div>
             </div>
             
-            {/* RIGHT SIDE: Text Content */}
-            <div className="ml-[44%] flex flex-col justify-center flex-1 pr-4 relative z-20">
-                {/* Name */}
-                <h2 className="text-4xl font-bold text-nicarb-900 mb-3 font-serif leading-tight">
+            {/* RIGHT SIDE: Text Content - NO OVERLAP */}
+            <div className="ml-[40%] flex flex-col justify-center flex-1 pr-4 relative z-20">
+                {/* Name with Text Shadow */}
+                <h2 className="text-[2.5rem] font-bold text-nicarb-900 mb-2 font-serif leading-tight" style={{
+                    textShadow: '0 2px 4px rgba(0,0,0,0.05)'
+                }}>
                     {name}
-                    {suffix && <span className="text-2xl text-nicarb-700 ml-2">{suffix}</span>}
+                    {suffix && <span className="text-xl text-nicarb-700 ml-2">{suffix}</span>}
                 </h2>
                 
-                {/* Decorative Line */}
-                <div className="w-20 h-1 bg-nicarb-500 mb-4 rounded-full"></div>
+                {/* Decorative Line - PURE GREEN GRADIENT */}
+                <div className="w-20 h-1 bg-gradient-to-r from-nicarb-600 via-nicarb-500 to-nicarb-500 mb-3 rounded-full shadow-sm"></div>
                 
-                {/* Title */}
-                <div className="text-base text-nicarb-700 font-semibold mb-6 uppercase tracking-wide leading-relaxed">
+                {/* Title with Compact Spacing */}
+                <div className="text-sm text-nicarb-700 font-semibold mb-4 uppercase tracking-wide leading-snug">
                     {title}
                 </div>
                 
-                {/* Biography with Drop Cap */}
-                <div className="text-gray-700 text-sm leading-relaxed text-justify max-h-[400px] overflow-y-auto pr-2 bio-content">
+                {/* Biography - LARGER TEXT, NO SCROLLING */}
+                <div className="text-gray-700 text-[12px] leading-[1.7] text-justify bio-content">
                     <style jsx>{`
                         .bio-content :global(p:first-child)::first-letter {
                             font-size: 3.5rem;
                             font-weight: bold;
                             float: left;
-                            line-height: 0.85;
+                            line-height: 0.75;
                             margin: 0.05em 0.1em 0 0;
                             color: #064802;
                             font-family: serif;
+                            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                        }
+                        .bio-content :global(p) {
+                            margin-bottom: 0.5rem;
+                        }
+                        /* Print optimization */
+                        @media print {
+                            .bio-content {
+                                page-break-inside: avoid;
+                            }
                         }
                     `}</style>
                     {bio}
@@ -274,13 +305,10 @@ export function ConferenceBrochure() {
         title="Attorney-General of the Federation and Minister of Justice"
         bio={
             <>
-                <p className="mb-3">Lateef Olasunkanmi Fagbemi, Senior Advocate of Nigeria (SAN), is a distinguished legal practitioner with an illustrious career spanning over three decades. He began his academic journey at the University of Jos, where he earned his LL.B degree between 1981 and 1984. Following his mandatory one-year legal training at the Nigerian Law School in Lagos (1984-1985), he was called to the Nigerian Bar in August 1985.</p>
-                <p className="mb-3">Pursuing further education, Mr. Fagbemi obtained a Master’s Degree in Law from Obafemi Awolowo University in 1987. His professional career was launched at the esteemed Emmanuel Chambers (Afe Babalola & Co.) in Ibadan, where he served as a Youth Corp member and subsequently as a pupil counsel under the mentorship of Aare Afe Babalola SAN.</p>
-                <p className="mb-3">In 1996, at just 10 years at the Bar, Mr. Fagbemi attained the prestigious rank of Senior Advocate of Nigeria, a remarkable achievement that set him apart as a trailblazer in the legal field. In 2000, he founded his law firm, Temitope Chambers (Lateef Fagbemi & Co.), which has since grown to be recognized as one of Nigeria’s leading law firms.</p>
-                <p className="mb-3">As both an advocate and arbitrator, Mr. Fagbemi has made significant contributions to the legal profession. He is a Fellow of several esteemed institutions, including the Chartered Institute of Arbitrators (UK), the Chartered Institute of Arbitrators (Nigeria), and the Nigerian Institute of Advanced Legal Studies (FNIALS). Additionally, he is a respected member of the London Court of International Arbitration.</p>
-                <p className="mb-3">Mr. Fagbemi’s literary contributions include his role as a contributor to “Law of Evidence in Nigeria” by Aare Afe Babalola and as an editor of “A Diamond at the Bar: A Chronicle of Lessons and Values from the Life of Aare Babalola.”</p>
-                <p className="mb-3">As a staunch advocate for Justice Sector Reforms, Mr. Fagbemi has significantly advanced Nigerian jurisprudence, with numerous landmark decisions to his credit. He also served as a prosecutor for the Independent Corrupt Practices and Other Related Offenses Commission (ICPC) and was the Chairman of the Governing Council of Yaba College of Technology (Yabatech) from 2017 to 2023.</p>
-                <p className="mb-3">On August 21, 2023, Mr. Fagbemi was appointed as the 24th Attorney-General of the Federation and Minister of Justice by President Bola Ahmed Tinubu.</p>
+                <p className="mb-3">Lateef Olasunkanmi Fagbemi, Senior Advocate of Nigeria (SAN), is a distinguished legal practitioner with an illustrious career spanning over three decades. He began his academic journey at the University of Jos, where he earned his LL.B degree between 1981 and 1984. Following his mandatory one-year legal training at the Nigerian Law School in Lagos (1984-1985), he was called to the Nigerian Bar in August 1985. Pursuing further education, Mr. Fagbemi obtained a Master’s Degree in Law from Obafemi Awolowo University in 1987.</p>
+                <p className="mb-3">His professional career was launched at the esteemed Emmanuel Chambers (Afe Babalola & Co.) in Ibadan, where he served as a Youth Corp member and subsequently as a pupil counsel under the mentorship of Aare Afe Babalola SAN. In 1996, at just 10 years at the Bar, Mr. Fagbemi attained the prestigious rank of Senior Advocate of Nigeria, a remarkable achievement that set him apart as a trailblazer in the legal field. In 2000, he founded his law firm, Temitope Chambers (Lateef Fagbemi & Co.), which has since grown to be recognized as one of Nigeria’s leading law firms.</p>
+                <p className="mb-3">As both an advocate and arbitrator, Mr. Fagbemi has made significant contributions to the legal profession. He is a Fellow of several esteemed institutions, including the Chartered Institute of Arbitrators (UK), the Chartered Institute of Arbitrators (Nigeria), and the Nigerian Institute of Advanced Legal Studies (FNIALS). Additionally, he is a respected member of the London Court of International Arbitration. Mr. Fagbemi’s literary contributions include his role as a contributor to “Law of Evidence in Nigeria” by Aare Afe Babalola and as an editor of “A Diamond at the Bar: A Chronicle of Lessons and Values from the Life of Aare Babalola.”</p>
+                <p className="mb-3">As a staunch advocate for Justice Sector Reforms, Mr. Fagbemi has significantly advanced Nigerian jurisprudence, with numerous landmark decisions to his credit. He also served as a prosecutor for the Independent Corrupt Practices and Other Related Offenses Commission (ICPC) and was the Chairman of the Governing Council of Yaba College of Technology (Yabatech) from 2017 to 2023. On August 21, 2023, Mr. Fagbemi was appointed as the 24th Attorney-General of the Federation and Minister of Justice by President Bola Ahmed Tinubu.</p>
                 <p>Beyond his professional achievements, Mr. Fagbemi is a devoted family man who cherishes spending quality time with his loved ones.</p>
             </>
         }
@@ -415,28 +443,28 @@ export function ConferenceBrochure() {
             {
                 name: "PROF. YINKA OMOROGBE, SAN",
                 imageSrc: "/attendee-images/image106.png",
-                bio: "Prof. Yinka Omorogbe, SAN, is a distinguished scholar and practitioner of energy law and policy. A former Research Professor at the Nigerian Institute of Advanced Legal Studies, she has taught at the Universities of Benin, Lagos, and Ibadan. She served as Attorney General of Edo State (2017–2020) and Legal Adviser to the NNPC (2009–2011). Prof. Omorogbe founded EtinPower Limited, a clean energy company promoting sustainable development. A Harvard Advanced Leadership Fellow (2021), she has contributed to major petroleum reforms and is President of the Nigerian Society of International Law. She is a Fellow of several notable professional institutes."
+                bio: "Prof. Yinka Omorogbe, SAN, is a distinguished scholar and practitioner of energy law and policy. She served as Attorney General of Edo State (2017–2020) and Legal Adviser to the NNPC (2009–2011). Prof. Omorogbe founded EtinPower Limited, a clean energy company. A Harvard Advanced Leadership Fellow (2021), she has contributed to major petroleum reforms and is President of the Nigerian Society of International Law. She is a Fellow of several notable professional institutes and has taught at the Universities of Benin, Lagos, and Ibadan."
             },
             {
                 name: "ENGR. DR. FELICIA AGUBATA, FNSE",
                 imageSrc: "/attendee-images/image114.png",
-                bio: "Engr. Dr. Felicia Nnenna Agubata, Ph.D, FNSE, is a distinguished Electrical and Electronics Engineer and Deputy General Manager, Nigerian Airspace Management Agency (NAMA). A Fellow and Vice President of the Nigerian Society of Engineers, she is the 15th President of APWEN and a UN-UNITAR Global Diplomacy Fellow (Class of 2024). A passionate STEM and gender inclusion advocate, she leads the SheEngineer initiative, empowering girls across Nigeria through scholarships and science labs. A multi-award-winning professional, she has received recognitions from NSE, NIWE, and the Royal Academy of Engineering. She is celebrated globally as one of 2025’s Ascent 100 Top Career Women in Africa."
+                bio: "Engr. Dr. Felicia Nnenna Agubata, Ph.D, FNSE, is a distinguished Electrical and Electronics Engineer and Deputy General Manager at Nigerian Airspace Management Agency (NAMA). A Fellow and Vice President of the Nigerian Society of Engineers, she is the 15th President of APWEN and a UN-UNITAR Global Diplomacy Fellow (Class of 2024). She leads the SheEngineer initiative, empowering girls across Nigeria through scholarships and science labs. A multi-award-winning professional, she has received recognitions from NSE, NIWE, and the Royal Academy of Engineering. Celebrated globally as one of 2025’s Ascent 100 Top Career Women in Africa."
             },
             {
                 name: "DR. JOSEPH ADEBOLA TOLORUNSE",
                 imageSrc: "/attendee-images/image111.png",
-                bio: "Dr. Joseph Adebola Tolorunse, PhD, is a distinguished legal expert with over three decades of experience in Nigeria’s oil and gas industry. He serves as Authority Secretary and Legal Adviser to the Board of the Nigerian Midstream and Downstream Petroleum Regulatory Authority (NMDPRA). A former Deputy Director and Head of Legal at the defunct DPR and Legal Adviser at NUPRC, he has led major regulatory reforms and contributed to landmark legislation, including the Deep Offshore Act Amendment (2019). A Dundee-trained scholar and published author, Dr. Tolorunse is globally recognised for his expertise in petroleum law, governance, and dispute resolution."
+                bio: "Dr. Joseph Adebola Tolorunse, PhD, is a distinguished legal expert with over three decades of experience in Nigeria's oil and gas industry. He serves as Authority Secretary and Legal Adviser to the Board of the Nigerian Midstream and Downstream Petroleum Regulatory Authority (NMDPRA). He has led major regulatory reforms and contributed to landmark legislation, including the Deep Offshore Act Amendment (2019). A Dundee-trained scholar, Dr. Tolorunse is globally recognised for his expertise in petroleum law, governance, and dispute resolution."
             },
             {
                 name: "NGOZI EKEOMA",
                 imageSrc: "/attendee-images/image113.jpg",
-                bio: "Mrs. Ngozi Ekeoma is a seasoned lawyer, accomplished entrepreneur, and Group Managing Director of the Nepal Group of Companies, with thriving interests in oil and gas, logistics, manufacturing, power, and agriculture. A Harvard Business School alumna, she has served on numerous corporate boards and leads several subsidiaries including Nepal Energies and Quest Shipping. Born in Igbere, Abia State, she holds multiple law degrees from the University of Lagos. A celebrated philanthropist, she founded the Pa. Anyaso Skill Acquisition Centre and the Ngozi Ekeoma Foundation, empowering thousands through training, scholarships, and community projects. She is married and blessed with four children and three grandchildren."
+                bio: "Mrs. Ngozi Ekeoma is a seasoned lawyer, accomplished entrepreneur, and Group Managing Director of the Nepal Group of Companies, with interests in oil and gas, logistics, manufacturing, power, and agriculture. A Harvard Business School alumna, she has served on numerous corporate boards and leads several subsidiaries including Nepal Energies and Quest Shipping. She holds multiple law degrees from the University of Lagos. A celebrated philanthropist, she founded the Pa. Anyaso Skill Acquisition Centre and the Ngozi Ekeoma Foundation, empowering thousands through training and scholarships."
             }
         ]}
         moderator={{
             name: "DR. ERIMMA GLORIA ORIE",
             imageSrc: "/attendee-images/image27.png",
-            bio: "Dr. Orie, former Head of the Department of Private and Property Law, National Open University of Nigeria, teaches Environmental Law, Oil and Gas Law, ADR, and Intellectual Property Law. She holds two Ph.D. degrees in Law and has published over fifty-five peer-reviewed articles and book chapters. A participant in several international conferences, including the UN COP on climate change, she was recognised as the Best Researcher in her Faculty (2021–2024). A Fellow of NICArb and the Association of Environmental Lawyers of Nigeria, Dr. Orie is the Chairperson of NICArb Abuja Branch and the 2025 Conference Content and Programme Committee."
+            bio: "Dr. Orie, former Head of the Department of Private and Property Law, National Open University of Nigeria, teaches Environmental Law, Oil and Gas Law, ADR, and Intellectual Property Law. She holds two Ph.D. degrees in Law and has published over fifty-five peer-reviewed articles and book chapters. Recognised as the Best Researcher in her Faculty (2021–2024). A Fellow of NICArb and the Association of Environmental Lawyers of Nigeria, Dr. Orie is the Chairperson of NICArb Abuja Branch and the 2025 Conference Content and Programme Committee."
         }}
       />
 
@@ -605,7 +633,7 @@ export function ConferenceBrochure() {
             {
                 name: "CUI JUN",
                 imageSrc: "/client-logo/CUI Jun.png",
-                bio: "CUI Jun: LLB, LLM, Managing Director of Frontier and Partners, a practice specializing in international construction law and international construction projects. He is Arbitrator of China International Economic and Trade Arbitration Commission. His experience includes contract drafting for international construction contract, contract negotiation, and construction claim for international projects as well as domestic and international arbitration and disputes settlement such as DAB/DB for international construction dispute. He regularly advises some of the China’s international major contractors and his current caseload involves projects in Asia, Africa, Middle East, Latin America and Europe. Since 1989, he has worked abroad for more than 20 years in Middle East, Asia, Africa and Europe. He is the author of 14 books including Principle and Practice of FIDIC Contract, Principle and Practice of FIDIC Subcontract and the others and more than 100 articles and papers dealing with aspects of international construction contracts."
+                bio: "CUI Jun, LLB, LLM, is Managing Director of Frontier and Partners, specializing in international construction law. He is an Arbitrator with the China International Economic and Trade Arbitration Commission and has extensive experience in international construction contracts, arbitration, and dispute resolution. He has worked abroad for over 20 years across Asia, Africa, the Middle East, Latin America, and Europe, advising major Chinese contractors. Author of 14 books on FIDIC contracts and over 100 articles on international construction contracts."
             }
         ]}
         moderator={{
@@ -623,8 +651,8 @@ export function ConferenceBrochure() {
         panelists={[
             {
                 name: "HON. JUSTICE HADIZA SHAGARI",
-                imageSrc: "/attendee-images/Justice Hadiza Rabi'u Shagari (JCA).jpeg",
-                bio: "Profile of Justice Hadiza Rabi'u Shagari (JCA)\nJustice, Court of Appeal\n\nHon. Justice Hadiza Rabi'u Shagari (JCA) had gained considerable experience in adjudication of civil and criminal matters, and settlement of cases and administration of Justice. She was appointed to the higher bench of the Court of Appeal in 2023. Prior to that,  she was a Judge of the Federal High Court, appointed in 2015. Justice Shgari  started her career in the Judiciary as a Senior Magistrate in 2006 and rose to the position of Chief Magistrate II, before her appointment to the Federal High Court.\n \nJustice Shagari started her working career at the Nigerian Ports Authority (NPA) in 1994 and rose to the position of Manager before joining the FCT Judiciary in 2006.  While at the NPA, she was involved in Legal Drafting, Legal Advisory Services, preparing and perusing Contract Agreements as well as the Secretary to many high level Committees.  She served as a member of the Federal Government Committee on the Incorporation of Bonny Channel Plc for the dredging of the Port Harcourt Ports and Calabar High Sea. Also, she was a member of the Federal Government Committee on the legal drafting of the Bilateral Agreement on Maritime Business Forum between Nigeria and the Government of Greece between 2003 and 2006.\n\nShe always believed in the effective and expeditious disposal of cases as it is trite law 'Justice delayed is Justice denied.'  Incidentally, as a young lady and  the first born in her family, she had the task and a natural disposition in ensuring justice and fairness. This was supported by her late father, who encouraged her to study Law even before she realized it was what suited her best.\n\nJustice Shagari has interest in marine and commercial law and consistently strives to institutionalize values of transparency, integrity and respect for rules.\n\nJustice Shagari graduated from the Usman Danfodiyo University with Bachelor of Law (LLB) Common Law & Sharia (Combined Honors) in1991. She was called to the Bar in 1992 and had attended several seminars and workshops in Nigeria and abroad. \n\nIn 2021, Justice Shagari was admitted into and awarded the Fellow of the Nigerian Institute of Chartered Arbitrators."
+                imageSrc: "/attendee-images/image66.png",
+                bio: "Hon. Justice Hadiza Rabi'u Shagari (JCA) was appointed to the Court of Appeal in 2023, after serving as a Judge of the Federal High Court since 2015. She began her judicial career as a Senior Magistrate in 2006, rising to Chief Magistrate II before her federal appointment. Prior to joining the judiciary, she worked at the Nigerian Ports Authority from 1994 to 2006, where she was involved in legal drafting, advisory services, and contract agreements. She served on federal government committees for maritime business forums and port development. A 1991 graduate of Usman Danfodiyo University with a combined LLB in Common Law & Sharia, she was called to the Bar in 1992. In 2021, she became a Fellow of the Nigerian Institute of Chartered Arbitrators. She has interests in marine and commercial law and advocates for transparency, integrity, and timely justice delivery."
             },
             {
                 name: "REMY GERBAY",
