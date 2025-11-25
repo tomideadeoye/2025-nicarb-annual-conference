@@ -66,8 +66,6 @@ const GoverningCouncilPage: React.FC = () => {
               name="Mr. Mike Igbokwe, SAN, FCArb"
               title="Senior Counsel, Mike Igbokwe (SAN) & Co."
               imageSrc="/attendee-images/Mike-Igbokwe-255x270.jpg"
-              imageScale={0.75}
-              imagePosition="center 20%"
           />
           <CouncilMember
               name="Prof. Taiwo Osipitan, SAN, FCArb"
@@ -88,7 +86,6 @@ const GoverningCouncilPage: React.FC = () => {
               name="Mr. Omoruyi Omonuwa, OFR, SAN, FCArb"
               title="Principal Counsel, O. A. Omonuwa (SAN) & Co."
               imageSrc="/attendee-images/Mr. Omoruyi Omonuwa, OFR, SAN, FCArb.jpg"
-              imageScale={0.8}
           />
           <CouncilMember
               name="Dr. Adebayo Adenipekun, SAN, FCArb"
@@ -104,20 +101,16 @@ const GoverningCouncilPage: React.FC = () => {
               name="Prof. Damilola Olawuyi, SAN, FCArb"
               title="Deputy Vice-Chancellor, Afe Babalola University"
               imageSrc="/attendee-images/Prof. Damilola Olawuyi, SAN, FCArb.webp"
-              imageScale={0.85}
           />
           <CouncilMember
               name="Mr. Rafiu A. Lawal-Rabana, SAN, FCArb"
               title="Principal, R.A. Lawal-Rabana & Co."
               imageSrc="/attendee-images/Mr. Rafiu A. Lawal-Rabana, SAN, FCArb.webp"
-              imageScale={0.8}
           />
           <CouncilMember
               name="Chief Sebastine Tartenger Hon, SAN, FCArb"
               title="Managing Solicitor/Head, S. T. Hon (SAN) & Co."
               imageSrc="/attendee-images/Chief Sebastine Tartenger Hon, SAN, FCArb.webp"
-              imageScale={0.7}
-              imagePosition="center 15%"
           />
           <CouncilMember
               name="Mrs. Priscila Ogwemoh, FCArb"
@@ -128,8 +121,6 @@ const GoverningCouncilPage: React.FC = () => {
               name="Hon. Justice Rita Nosakhare Pemu JCA, FCArb (Rtd)"
               title=""
               imageSrc="/attendee-images/Hon. Justice Rita Nosakhare Pemu JCA, FCArb (Rtd).png"
-              imageScale={0.75}
-              imagePosition="center 25%"
           />
           <CouncilMember
               name="Engr. Kashim Abdul Alli, FCArb"
