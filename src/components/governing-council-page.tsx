@@ -41,27 +41,27 @@ const CouncilMember = ({ name, title, imageSrc, imageScale, imagePosition }: {
 const GoverningCouncilPage: React.FC = () => {
 
   return (
-    <Page className="p-4 flex flex-col">
-      <div className="flex-1 flex flex-col">
-          <h2 className="text-2xl font-bold text-center mb-1 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
-              Governing Council Members
-          </h2>
-          <p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-3">
-              The Nigerian Institute of Chartered Arbitrators
-          </p>
+		<Page className="p-4 flex flex-col">
+			<div className="flex-1 flex flex-col">
+				<h2 className="text-2xl font-bold text-center mb-1 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
+					Governing Council Members
+				</h2>
+				<p className="text-center text-nicarb-600 font-medium uppercase tracking-widest text-xs mb-3">
+					The Nigerian Institute of Chartered Arbitrators
+				</p>
 
-          {/* Single Image Content */}
-          <div className="flex-1 flex items-center justify-center">
-              <img 
-                  src="/attendee-images/governing-council-nicarb.png" 
-                  alt="Governing Council Members" 
-                  className="w-full h-auto object-contain rounded-3xl shadow-xl border border-gray-200"
-              />
-          </div>
-      </div>
-      <Footer pageNumber="08" />
-    </Page>
-  );
+				{/* Single Image Content */}
+				<div className="flex-1 flex items-center justify-center">
+					<img
+						src="/governing1.png"
+						alt="Governing Council Members"
+						className="w-full h-auto object-contain rounded-3xl border border-gray-200"
+					/>
+				</div>
+			</div>
+			<Footer pageNumber="08" />
+		</Page>
+	);
 };
 
 export default GoverningCouncilPage;

@@ -95,13 +95,13 @@ export function PlanningCommitteePage() {
                 {/* Leadership - Flex Row */}
                 <div className="flex justify-center items-start gap-6 mb-6 w-full">
                     {leadership.map((leader, idx) => (
-                        <div key={idx} className="flex flex-col items-center max-w-[180px]">
+                        <div key={idx} className="flex flex-col items-center w-[180px]">
                             {/* Image with green border and corner accent */}
-                            <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
+                            <div className="w-full h-[225px] relative overflow-visible border-[3px] border-nicarb-600 bg-white">
                                 <div className="absolute -top-2 -left-2 w-7 h-7 border-t-4 border-l-4 border-nicarb-700"></div>
-                                <img 
-                                    src={leader.imageSrc} 
-                                    alt={leader.name} 
+                                <img
+                                    src={leader.imageSrc}
+                                    alt={leader.name}
                                     className="w-full h-full object-cover object-center"
                                 />
                             </div>
@@ -121,18 +121,18 @@ export function PlanningCommitteePage() {
                 {/* Sub-Committee Chairs - 3 column grid */}
                 <div className="grid grid-cols-3 gap-4">
                     {subCommitteeChairs.map((chair, idx) => (
-                        <div key={idx} className="flex flex-col items-center max-w-[160px] mx-auto">
+                        <div key={idx} className="flex flex-col items-center max-w-[160px] mx-auto min-h-[240px]">
                             {/* Image with green border and corner accent */}
-                            <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
-                                <div className="absolute -top-1.5 -left-1.5 w-6 h-6 border-t-3 border-l-3 border-nicarb-700"></div>
-                                <img 
-                                    src={chair.imageSrc} 
-                                    alt={chair.name} 
-                                    className="w-full h-full object-cover object-center" 
+                            <div className="w-full h-[200px] relative overflow-visible border-[3px] border-nicarb-600 bg-white">
+                                <div className="absolute -top-2 -left-2 w-7 h-7 border-t-4 border-l-4 border-nicarb-700"></div>
+                                <img
+                                    src={chair.imageSrc}
+                                    alt={chair.name}
+                                    className="w-full h-full object-cover object-center"
                                 />
                             </div>
                             {/* Text outside the bordered box */}
-                            <div className="mt-1.5 flex flex-col items-center text-center w-full">
+                            <div className="mt-1.5 flex flex-col items-center text-center w-full flex-1">
                                 <h3 className="font-bold text-[9px] leading-tight mb-0.5 text-nicarb-900">{chair.name}</h3>
                                 <p className="text-[7.5px] leading-tight text-gray-600 uppercase tracking-wide font-medium">{chair.role}</p>
                             </div>
@@ -140,10 +140,10 @@ export function PlanningCommitteePage() {
                     ))}
                 </div>
             </div>
-            <Footer pageNumber="20" />
+            <Footer pageNumber="22" />
         </Page>
 
-        {/* Page 21: Members */}
+        {/* Page 23: Members */}
         <Page className="bg-white text-nicarb-900 p-6 flex flex-col">
             <div className="flex-1 flex flex-col">
                 <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
@@ -156,22 +156,22 @@ export function PlanningCommitteePage() {
                 {/* Dense Grid for Members - 5 Columns */}
                 <div className="grid grid-cols-5 gap-2">
                     {members.map((member, idx) => (
-                        <div key={idx} className="flex flex-col items-center max-w-[105px] mx-auto">
+                        <div key={idx} className={`flex flex-col items-center max-w-[105px] mx-auto min-h-[160px] ${idx === 25 ? 'col-start-2' : ''}`}>
                             {/* Image area with green border - portrait orientation */}
                             <div className="w-full aspect-[4/5] relative overflow-visible border-3 border-nicarb-600 bg-white">
                                 {/* Decorative L-shaped corner accent */}
-                                <div className="absolute -top-1.5 -left-1.5 w-5 h-5 border-t-3 border-l-3 border-nicarb-700"></div>
+                                <div className="absolute -top-2 -left-2 w-7 h-7 border-t-4 border-l-4 border-nicarb-700"></div>
                                 <img src={member.imageSrc} alt={member.name} className="w-full h-full object-cover object-center" />
                             </div>
                             {/* Text area - outside the bordered box */}
-                            <div className="mt-1 flex flex-col items-center text-center w-full">
+                            <div className="mt-1 flex flex-col items-center text-center w-full flex-1">
                                 <p className="text-[6.5px] font-bold text-nicarb-700 leading-tight">{member.name}</p>
                             </div>
                         </div>
                     ))}
                 </div>
             </div>
-            <Footer pageNumber="21" />
+            <Footer pageNumber="23" />
         </Page>
     </>
   );

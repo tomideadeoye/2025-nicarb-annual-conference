@@ -98,7 +98,7 @@ export const attendeeProfiles: Record<string, AttendeeProfile> = {
     title: 'Secretary General',
     organization: 'UNCITRAL',
     bio: 'Secretary of the United Nations Commission on International Trade Law (UNCITRAL). She brings over three decades of experience in international investment law and arbitration.',
-    profilePictureUrl: '/attendee-images/ANNA JOUBIN-BRET.png',
+    profilePictureUrl: '/attendee-images/ANNA_JOUBIN-BRET-removebg-preview.png',
     type: 'individual',
     role: 'speaker'
   },

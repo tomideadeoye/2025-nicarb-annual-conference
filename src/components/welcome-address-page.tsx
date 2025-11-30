@@ -6,7 +6,7 @@ const WelcomeAddressPage: React.FC = () => {
   return (
     <Page className="p-8">
       <div className="flex-1 text-justify text-gray-700 text-[14.5px] leading-snug">
-        <div className="float-left w-32 h-40 mr-6 mb-2 bg-gray-200 rounded-xl shadow-md overflow-hidden">
+        <div className="float-left w-32 h-40 mr-6 mb-2 bg-gray-200 rounded-xl overflow-hidden">
           <img
             src="/attendee-images/Bolaji-Ayorinde-SAN-1200x725.jpg"
             alt="Chief Bolaji Ayorinde"

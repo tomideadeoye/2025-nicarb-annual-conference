@@ -36,13 +36,14 @@ export function SponsorsPage() {
   ];
 
   const mediaPartners = [
+    { name: "News Central", logo: "/media partners logos/news-central.png" },
     { name: "AIT News", logo: "/media partners logos/AIT_News_Logo.jpg" },
     { name: "BusinessDay", logo: "/media partners logos/BusinessDay-Media-Limited.png" },
     { name: "Channels TV", logo: "/media partners logos/Channels_TV.jpg" },
     { name: "Daily Trust", logo: "/media partners logos/Daily-Trust-Logo-scaled-1.jpeg" },
     { name: "TVC News", logo: "/media partners logos/New-TVC.jpg" },
     { name: "Punch", logo: "/media partners logos/Punch_logo.svg.png" },
-    { name: "Media Partner 1", logo: "/media partners logos/Screenshot 2025-11-25 at 05.08.34.png" },
+
     { name: "Media Partner 2", logo: "/media partners logos/Screenshot 2025-11-25 at 05.10.21.png" },
     { name: "Media Partner 3", logo: "/media partners logos/Screenshot 2025-11-25 at 05.11.37.png" },
     { name: "Media Partner 4", logo: "/media partners logos/Screenshot 2025-11-25 at 05.12.44.png" },
@@ -62,192 +63,261 @@ export function SponsorsPage() {
   ];
 
   return (
-    <>
-      {/* Page 22: BA Law L.L.P. */}
-      <Page className="bg-white p-12 flex flex-col">
-        <div className="flex-1 flex flex-col justify-center">
-            <h2 className="text-3xl font-bold text-center mb-12 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-4 inline-block mx-auto">
-                SPONSORS & PARTNERS
-            </h2>
+		<>
+			{/* Page 25: BA Law L.L.P. */}
+			<Page className="bg-white p-12 flex flex-col">
+				<div className="flex-1 flex flex-col justify-center">
+					<h2 className="text-3xl font-bold text-center mb-12 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-4 inline-block mx-auto">
+						SPONSORS & PARTNERS
+					</h2>
 
-            {/* BA Law L.L.P. */}
-            <div className="bg-nicarb-50 p-10 rounded-xl border border-nicarb-100 shadow-lg flex-1 flex flex-col justify-center">
-                <div className="flex flex-col items-center mb-8">
-                     <div className="w-64 h-auto bg-white border border-gray-200 flex items-center justify-center mb-6 shadow-sm p-4 rounded-lg">
-                        <img src="/BA Law L.L.P.jpeg" alt="BA Law L.L.P. Logo" className="w-full h-auto object-contain" />
-                    </div>
-                    <a href="http://www.ba-law.org" className="text-nicarb-600 font-bold text-xl hover:underline">www.ba-law.org</a>
-                </div>
-                
-                <div className="text-justify text-base leading-loose text-gray-800 max-w-3xl mx-auto">
-                    <p className="mb-6 font-bold text-nicarb-900 text-lg text-center">The BA Law L.L.P. family felicitates with the Nigerian Institute of Chartered Arbitrators on the occasion of its 2025 Annual Conference.</p>
-                    <p className="mb-6">
-                        This year’s theme, “Strengthening Institutional Arbitration in Africa: Charting a New Path,” aptly underscores the essential role of strong arbitration institutions in fostering economic growth and improving the justice delivery system. The emphasis on redefining and advancing institutional arbitration in West Africa is both timely and critical to the continued development of the arbitration and ADR landscape.
-                    </p>
-                    <p className="font-bold text-nicarb-800 text-center text-lg">
-                        We extend our best wishes for insightful and impactful deliberations throughout the conference.
-                    </p>
-                </div>
-            </div>
-        </div>
-        <Footer pageNumber="23" />
-      </Page>
+					{/* BA Law L.L.P. */}
+					<div className="bg-nicarb-50 p-10 rounded-xl border border-nicarb-100 flex-1 flex flex-col justify-center">
+						<div className="flex flex-col items-center mb-8">
+							<div className="w-64 h-auto bg-white border border-gray-200 flex items-center justify-center mb-6 p-4 rounded-lg">
+								<img
+									src="/BA Law L.L.P.jpeg"
+									alt="BA Law L.L.P. Logo"
+									className="w-full h-auto object-contain"
+								/>
+							</div>
+							<a
+								href="http://www.ba-law.org"
+								className="text-nicarb-600 font-bold text-xl hover:underline"
+							>
+								www.ba-law.org
+							</a>
+						</div>
 
-      {/* Page 24: OLUJINMI & AKEREDOLU */}
-      <Page className="bg-white p-12 flex flex-col print:bg-white">
-        <div className="flex-1 flex flex-col justify-center">
-             {/* OLUJINMI & AKEREDOLU */}
-            <div className="bg-white p-10 rounded-xl flex-1 flex flex-col justify-center print:bg-white print:border-none print:shadow-none">
-                <div className="flex flex-col items-center mb-10">
-                    <div className="w-80 h-auto bg-white flex items-center justify-center mb-6">
-                         <img src="/OLUJINMI & AKEREDOLU law.png" alt="OLUJINMI & AKEREDOLU Logo" className="w-full h-auto object-contain" />
-                    </div>
-                    <h3 className="font-bold text-nicarb-900 text-2xl leading-tight mb-2">OLUJINMI & AKEREDOLU</h3>
-                    <p className="text-sm text-gray-500 uppercase tracking-[0.2em] font-bold">Legal Practitioners & Notaries Public</p>
-                </div>
+						<div className="text-justify text-base leading-loose text-gray-800 max-w-3xl mx-auto">
+							<p className="mb-6 font-bold text-nicarb-900 text-lg text-center">
+								The BA Law L.L.P. family felicitates with the Nigerian Institute
+								of Chartered Arbitrators on the occasion of its 2025 Annual
+								Conference.
+							</p>
+							<p className="mb-6">
+								This year’s theme, “Strengthening Institutional Arbitration in
+								Africa: Charting a New Path,” aptly underscores the essential
+								role of strong arbitration institutions in fostering economic
+								growth and improving the justice delivery system. The emphasis
+								on redefining and advancing institutional arbitration in West
+								Africa is both timely and critical to the continued development
+								of the arbitration and ADR landscape.
+							</p>
+							<p className="font-bold text-nicarb-800 text-center text-lg">
+								We extend our best wishes for insightful and impactful
+								deliberations throughout the conference.
+							</p>
+						</div>
+					</div>
+				</div>
+				<Footer pageNumber="25" />
+			</Page>
 
-                <div className="text-center max-w-3xl mx-auto mb-10">
-                    <p className="font-serif italic text-2xl text-nicarb-800 leading-relaxed">&quot;Wishing all the delegates an inspirational and uplifting conference.&quot;</p>
-                </div>
-                
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-sm max-w-4xl mx-auto w-full mb-10">
-                    <div className="text-center md:text-right border-r-0 md:border-r border-gray-200 pr-0 md:pr-10">
-                        <h4 className="font-bold text-nicarb-900 mb-2 text-lg">ABUJA ADDRESS:</h4>
-                        <p className="text-gray-700 leading-relaxed">41, Femi Gbajabiamila Crescent,<br/>Jahi District, Abuja</p>
-                    </div>
-                    <div className="text-center md:text-left pl-0 md:pl-10">
-                        <h4 className="font-bold text-nicarb-900 mb-2 text-lg">IBADAN ADDRESS:</h4>
-                        <p className="text-gray-700 leading-relaxed">9, Ring Road, G. P. O Box 1816,<br/>Ibadan</p>
-                    </div>
-                </div>
-                
-                <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between text-sm text-gray-600 font-medium max-w-4xl mx-auto w-full">
-                    <p><strong>Tel:</strong> 0700-0000-625, 08032715724</p>
-                    <p><strong>Email:</strong> oolujinmi@oandalegal.com</p>
-                    <p><strong>Website:</strong> <a href="http://www.oandalegal.com" className="text-nicarb-600 hover:underline">www.oandalegal.com</a></p>
-                </div>
-            </div>
-        </div>
-        <Footer pageNumber="24" />
-      </Page>
+			{/* Page 26: OLUJINMI & AKEREDOLU */}
+			<Page className="bg-white p-12 flex flex-col">
+				<div className="flex-1 flex flex-col justify-center">
+					{/* OLUJINMI & AKEREDOLU */}
+					<div className="bg-white p-10 rounded-xl border-4 border-nicarb-900 flex-1 flex flex-col justify-center">
+						<div className="flex flex-col items-center mb-10">
+							<div className="w-80 h-auto bg-white flex items-center justify-center mb-6">
+								<img
+									src="/OLUJINMI & AKEREDOLU law.png"
+									alt="OLUJINMI & AKEREDOLU Logo"
+									className="w-full h-auto object-contain"
+								/>
+							</div>
+							<h3 className="font-bold text-nicarb-900 text-2xl leading-tight mb-2">
+								OLUJINMI & AKEREDOLU
+							</h3>
+							<p className="text-sm text-gray-500 uppercase tracking-[0.2em] font-bold">
+								Legal Practitioners & Notaries Public
+							</p>
+						</div>
 
-      {/* Page 25: KENNA Congratulatory Message */}
-      <Page className="!bg-[#001f3f] p-12 flex flex-col relative overflow-hidden">
-        {/* Watermark/Graphic - Bottom Left */}
-        <div className="absolute bottom-[-100px] left-[-100px] opacity-5 pointer-events-none">
-            <svg width="400" height="400" viewBox="0 0 100 100" fill="white">
-                <path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
-            </svg>
-        </div>
-        
-        {/* Faint Watermark behind text */}
-        <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
-             <img src="/client-logo/kenna partners logo.png" className="w-[80%] h-auto grayscale" />
-        </div>
+						<div className="text-center max-w-3xl mx-auto mb-10">
+							<p className="font-serif italic text-2xl text-nicarb-800 leading-relaxed">
+								&quot;Wishing all the delegates an inspirational and uplifting
+								conference.&quot;
+							</p>
+						</div>
 
-        <div className="flex-1 flex flex-col items-center justify-center text-center z-10 relative">
-            {/* Logo */}
-            <div className="mb-16 w-48">
-                 <img src="/client-logo/kenna partners logo.png" alt="KENNA Logo" className="w-full h-auto brightness-0 invert" />
-            </div>
+						<div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-sm max-w-4xl mx-auto w-full mb-10">
+							<div className="text-center md:text-right border-r-0 md:border-r border-gray-200 pr-0 md:pr-10">
+								<h4 className="font-bold text-nicarb-900 mb-2 text-lg">
+									ABUJA ADDRESS:
+								</h4>
+								<p className="text-gray-700 leading-relaxed">
+									41, Femi Gbajabiamila Crescent,
+									<br />
+									Jahi District, Abuja
+								</p>
+							</div>
+							<div className="text-center md:text-left pl-0 md:pl-10">
+								<h4 className="font-bold text-nicarb-900 mb-2 text-lg">
+									IBADAN ADDRESS:
+								</h4>
+								<p className="text-gray-700 leading-relaxed">
+									9, Ring Road, G. P. O Box 1816,
+									<br />
+									Ibadan
+								</p>
+							</div>
+						</div>
 
-            {/* Content */}
-            <div className="max-w-3xl space-y-8 font-serif">
-                <p className="text-white text-2xl leading-relaxed">
-                    KENNA congratulates the President, Fellows, and Members of the Nigerian Institute of Chartered Arbitrators (NICArb)
-                </p>
-                
-                <p className="text-white text-xl italic">
-                    on its
-                </p>
-                
-                <p className="text-cyan-300 text-3xl font-bold">
-                    46th Annual Conference, 2025.
-                </p>
-                
-                <p className="text-white text-xl">
-                    With the theme,
-                </p>
-                
-                <p className="text-cyan-300 text-3xl font-bold leading-normal">
-                    “Strengthening Institutional Arbitration and ADR in Africa: Charting a New Path.”
-                </p>
-                
-                <p className="text-white text-xl leading-relaxed pt-4">
-                    We wish you a successful event filled with insightful deliberations that elevate arbitration practice.
-                </p>
-                
-                <div className="pt-12">
-                    <p className="text-white text-xl">
-                        <span className="italic">Signed:</span> <span className="font-bold">Management, KENNA</span>
-                    </p>
-                </div>
-            </div>
-        </div>
-        <Footer pageNumber="25" />
-      </Page>
+						<div className="pt-8 border-t border-gray-200 flex flex-row justify-between text-sm text-gray-600 font-medium max-w-4xl mx-auto w-full">
+							<p>
+								<strong>Tel:</strong> 0700-0000-625, 08032715724
+							</p>
+							<p>
+								<strong>Email:</strong> oolujinmi@oandalegal.com
+							</p>
+							<p>
+								<strong>Website:</strong>{" "}
+								<a
+									href="http://www.oandalegal.com"
+									className="text-nicarb-600 hover:underline"
+								>
+									www.oandalegal.com
+								</a>
+							</p>
+						</div>
+					</div>
+				</div>
+				<Footer pageNumber="26" />
+			</Page>
 
-      {/* Page 26: Other Sponsors & Partners */}
-      <Page className="bg-white p-8 flex flex-col">
-          <div className="flex-1">
-            <div className="flex justify-center mb-12">
-              <h2 className="text-3xl font-bold text-center text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-4">
-                  OUR ESTEEMED PARTNERS
-              </h2>
-            </div>
-            
-            <div className="w-full flex justify-center mb-8">
-                <img 
-                    src="/attendee-images/ESTEEMED PARTNERS.png" 
-                    alt="Our Esteemed Partners" 
-                    className="w-full h-auto object-contain"
-                />
-            </div>
-          </div>
-          <Footer pageNumber="26" />
-      </Page>
+			{/* Page 27: KENNA Congratulatory Message */}
+			<Page className="!bg-[#001f3f] p-12 flex flex-col relative overflow-hidden">
+				{/* Watermark/Graphic - Bottom Left */}
+				<div className="absolute bottom-[-100px] left-[-100px] opacity-5 pointer-events-none">
+					<svg width="400" height="400" viewBox="0 0 100 100" fill="white">
+						<path d="M50 0 L60 40 L100 50 L60 60 L50 100 L40 60 L0 50 L40 40 Z" />
+					</svg>
+				</div>
 
-      {/* Page 27: Media Partners & Supporting Organisations */}
-      <Page className="bg-white p-8 flex flex-col">
-          <div className="flex-1">
-            <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
-                Supporting Organisations
-            </h2>
-             <div className="flex flex-wrap justify-center items-center gap-4 mb-12">
-                {supportingOrganisations.map((partner, i) => (
-                    <div
-                        key={i}
-                        className="w-48 aspect-[3/2] bg-white rounded-xl flex items-center justify-center p-2"
-                    >
-                        <img
-                            src={partner.logo}
-                            alt={partner.name}
-                            className="max-w-full max-h-full object-contain"
-                        />
-                    </div>
-                ))}
-            </div>
+				{/* Faint Watermark behind text */}
+				<div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
+					<img
+						src="/client-logo/kenna partners logo.png"
+						className="w-[80%] h-auto grayscale"
+					/>
+				</div>
 
-            <h2 className="text-2xl font-bold text-center mb-2 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
-                Media Partners
-            </h2>
-             <div className="flex flex-wrap justify-center items-center gap-4">
-                {mediaPartners.map((partner, i) => (
-                    <div
-                        key={i}
-                        className="w-48 aspect-[3/2] bg-white rounded-xl flex items-center justify-center p-2"
-                    >
-                        <img
-                            src={partner.logo}
-                            alt={partner.name}
-                            className="max-w-full max-h-full object-contain"
-                        />
-                    </div>
-                ))}
-            </div>
-          </div>
-          <Footer pageNumber="27" />
-      </Page>
-    </>
-  );
+				<div className="flex-1 flex flex-col items-center justify-center text-center z-10 relative">
+					{/* Logo */}
+					<div className="mb-16 w-48">
+						<img
+							src="/client-logo/kenna partners logo.png"
+							alt="KENNA Logo"
+							className="w-full h-auto brightness-0 invert"
+						/>
+					</div>
+
+					{/* Content */}
+					<div className="max-w-3xl space-y-8 font-serif">
+						<p className="text-white text-2xl leading-relaxed">
+							KENNA congratulates the President, Fellows, and Members of the
+							Nigerian Institute of Chartered Arbitrators (NICArb)
+						</p>
+
+						<p className="text-white text-xl italic">on its</p>
+
+						<p className="text-cyan-300 text-3xl font-bold">
+							46th Annual Conference, 2025.
+						</p>
+
+						<p className="text-white text-xl">With the theme,</p>
+
+						<p className="text-cyan-300 text-3xl font-bold leading-normal">
+							“Strengthening Institutional Arbitration and ADR in Africa:
+							Charting a New Path.”
+						</p>
+
+						<p className="text-white text-xl leading-relaxed pt-4">
+							We wish you a successful event filled with insightful
+							deliberations that elevate arbitration practice.
+						</p>
+
+						<div className="pt-12">
+							<p className="text-white text-xl">
+								<span className="italic">Signed:</span>{" "}
+								<span className="font-bold">Management, KENNA</span>
+							</p>
+						</div>
+					</div>
+				</div>
+				<Footer pageNumber="27" />
+			</Page>
+
+			{/* Page 28: Other Sponsors & Partners */}
+			<Page className="bg-white p-8 flex flex-col">
+				<div className="flex-1">
+					<div className="flex justify-center mb-12">
+						<h2 className="text-3xl font-bold text-center text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-4">
+							OUR ESTEEMED PARTNERS
+						</h2>
+					</div>
+
+					<div className="w-full flex justify-center mb-8">
+						<img
+							src="/supporting organisations/nicrarb-sponsor.png"
+							alt="Our Esteemed Partners"
+							className="w-full h-auto object-contain"
+						/>
+					</div>
+				</div>
+				<Footer pageNumber="28" />
+			</Page>
+
+			{/* Page 29: Media Partners & Supporting Organisations */}
+			<Page className="bg-white p-6 flex flex-col">
+				<div className="flex-1">
+					<h2 className="text-2xl font-bold text-center mb-4 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
+						Supporting Organisations
+					</h2>
+					<div className="flex flex-wrap justify-center items-center gap-3 mb-8">
+						{supportingOrganisations.map((partner, i) => (
+							<div
+								key={i}
+								className="w-48 aspect-[3/2] bg-white rounded-xl flex items-center justify-center p-2"
+							>
+								<img
+									src={partner.logo}
+									alt={partner.name}
+									className="max-w-full max-h-full object-contain"
+								/>
+							</div>
+						))}
+					</div>
+
+					<h2 className="text-2xl font-bold text-center mb-4 text-nicarb-900 font-serif border-b-4 border-nicarb-500 pb-2 inline-block w-full">
+						Media Partners
+					</h2>
+					<div className="flex flex-wrap justify-center items-center gap-3">
+						{mediaPartners.map((partner, i) => {
+							const isNewsCentral = partner.name === "News Central";
+							return (
+								<React.Fragment key={i}>
+									<div
+										className={`${
+											isNewsCentral ? "w-[38%]" : "w-[18%]"
+										} aspect-[3/2] bg-white rounded-xl flex items-center justify-center p-2`}
+									>
+										<img
+											src={partner.logo}
+											alt={partner.name}
+											className="max-w-full max-h-full object-contain"
+										/>
+									</div>
+									{i === 12 && <div className="w-full h-0" />}
+								</React.Fragment>
+							);
+						})}
+					</div>
+				</div>
+				<Footer pageNumber="29" />
+			</Page>
+		</>
+	);
 }

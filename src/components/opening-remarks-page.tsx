@@ -6,7 +6,7 @@ const OpeningRemarksPage: React.FC = () => {
   return (
     <Page className="p-8">
       <div className="flex-1 text-justify text-gray-700 text-[12.5px] leading-snug">
-          <div className="float-right w-32 h-40 ml-6 mb-2 bg-gray-200 rounded-xl shadow-md overflow-hidden">
+          <div className="float-right w-32 h-40 ml-6 mb-2 bg-gray-200 rounded-xl overflow-hidden">
               <img
                   src="/attendee-images/fabian ajogwu.jpeg"
                   alt="Professor Fabian Ajogwu"

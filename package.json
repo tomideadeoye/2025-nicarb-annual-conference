@@ -2,11 +2,14 @@
   "name": "jee-ecobank-compass",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "generate-pdf": "node generate-complete-brochure.js",
+    "generate-pdf:custom": "node generate-complete-brochure.js --output"
   },
   "dependencies": {
     "@radix-ui/react-dropdown-menu": "^2.1.16",

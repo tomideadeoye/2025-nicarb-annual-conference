@@ -19,7 +19,7 @@ export function StateBranchesContactPage() {
         address: "10, Adedeji Adekola Close, Off Freedom Way Lekki Phase 1, Lekki Peninsula, Lagos.",
         email: "info@nicarb.org",
         website: "www.nicarb.org",
-        phones: ["08132993651", "09087187400"]
+        phones: ["08132993651", "09087187410"]
       },
       {
         title: "Abuja Office",
@@ -133,42 +133,37 @@ export function StateBranchesContactPage() {
   ];
 
   return (
-    <Page className="relative flex flex-col h-full bg-[#80cbc4] overflow-hidden p-0 font-sans print:bg-[#80cbc4]">
-      {/* Background Pattern/Watermark - Subtle architectural grid */}
-      <div className="absolute inset-0 z-0 opacity-10 pointer-events-none" 
-           style={{ backgroundImage: 'radial-gradient(circle at center, #004d40 1px, transparent 1px)', backgroundSize: '24px 24px' }}>
-      </div>
-
-      {/* Main Content Area - Mint Green - Maximized space */}
+    <Page className="relative flex flex-col h-full bg-white overflow-hidden p-0 font-sans print:bg-white">
+      {/* Main Content Area - Clean White Background */}
       <div className="flex-1 relative z-10 px-10 py-8 flex flex-col justify-center">
         <div className="grid grid-cols-3 gap-x-8 gap-y-6">
           {branches.map((column, colIdx) => (
             <div key={colIdx} className="flex flex-col gap-5">
               {column.map((branch, branchIdx) => (
                 <div key={branchIdx} className="flex gap-2.5 items-start group">
-                  {/* Location Pin Icon - Darker for contrast */}
-                  <div className="mt-0.5 flex-shrink-0 text-[#004d40]">
-                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4 drop-shadow-sm">
+                  {/* Location Pin Icon */}
+                  <div className="mt-0.5 flex-shrink-0 text-gray-600">
+                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-4 h-4">
                         <path fillRule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-1.99 3.963-4.98 3.963-8.827a8.25 8.25 0 00-16.5 0c0 3.846 2.02 6.837 3.963 8.827a19.58 19.58 0 002.682 2.282 16.975 16.975 0 001.145.742zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clipRule="evenodd" />
-                      </svg>
+                     </svg>
                   </div>
-                  
-                  {/* Text Content - Refined Typography */}
-                  <div className="text-[10px] text-black leading-tight font-medium">
-                    <h3 className="font-bold text-[11px] mb-1 uppercase tracking-wide text-[#004d40]">{branch.title}</h3>
-                    <p className="mb-1 opacity-90 leading-snug">{branch.address}</p>
+
+                  {/* Text Content - Professional Typography */}
+                  <div className="text-[10px] text-gray-800 leading-tight font-medium">
+                    <h3 className="font-bold text-[11px] mb-1 uppercase tracking-wide text-gray-900">{branch.title}</h3>
+                    <p className="mb-1 leading-snug">{branch.address}</p>
                     {branch.email && (
                       <p className="mb-0.5">
-                        <span className="font-bold text-[#004d40]">Email:</span> {branch.email}
+                        <span className="font-semibold text-gray-700">Email:</span> {branch.email}
                       </p>
                     )}
                     {branch.website && (
                       <p className="mb-0.5">
-                        <span className="font-bold text-[#004d40]">Website:</span> {branch.website}
+                        <span className="font-semibold text-gray-700">Website:</span> {branch.website}
                       </p>
                     )}
                     {branch.phones.length > 0 && (
-                      <p className="font-bold text-black mt-1 tracking-wide">
+                      <p className="font-semibold text-gray-900 mt-1">
                         {branch.phones.join(", ")}
                       </p>
                     )}
@@ -180,41 +175,29 @@ export function StateBranchesContactPage() {
         </div>
       </div>
 
-      {/* Decorative Bokeh Effect at Transition */}
-      <div className="absolute bottom-[18%] left-0 right-0 h-24 z-20 overflow-hidden pointer-events-none">
-         <div className="absolute -bottom-10 -left-10 w-40 h-40 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute bottom-5 left-20 w-24 h-24 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute -bottom-5 left-[20%] w-32 h-32 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute bottom-10 left-[35%] w-20 h-20 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute -bottom-8 left-[50%] w-48 h-48 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute bottom-2 right-[30%] w-28 h-28 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute -bottom-12 right-10 w-36 h-36 rounded-full bg-white/10 blur-md"></div>
-         <div className="absolute bottom-8 right-0 w-16 h-16 rounded-full bg-white/10 blur-md"></div>
-      </div>
-
-      {/* Footer Section - Compacted */}
-      <div className="h-[20%] bg-[#1b5e20] relative z-30 flex flex-col justify-center items-center text-white px-8 py-6 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]">
+      {/* Footer Section - NICArb Theme */}
+      <div className="h-[20%] bg-nicarb-900 relative z-30 flex flex-col justify-center items-center text-white px-8 py-6">
         <div className="flex w-full justify-between max-w-5xl mx-auto gap-8">
             {/* Left Block */}
-            <div className="flex-1 text-center border-r border-white/20 pr-8">
-                <h3 className="text-[#fdd835] font-bold text-xs mb-2 uppercase tracking-widest">CORPORATE HEAD OFFICE</h3>
-                <p className="text-[10px] leading-relaxed mb-1 opacity-90">10 Adedeji Adekola Street, off Freedom Way,<br/>Lekki Phase 1, Lagos</p>
-                <p className="text-[10px] font-bold mb-1">08132993651, 09087187400</p>
-                <p className="text-[10px] opacity-90">info@nicarb.org</p>
+            <div className="flex-1 text-center border-r border-white/30 pr-8">
+                <h3 className="text-nicarb-500 font-bold text-xs mb-2 uppercase tracking-widest">CORPORATE HEAD OFFICE</h3>
+                <p className="text-[10px] leading-relaxed mb-1 text-white/90">10 Adedeji Adekola Street, off Freedom Way,<br/>Lekki Phase 1, Lagos</p>
+                <p className="text-[10px] font-bold mb-1 text-white">09087187401-14</p>
+                <p className="text-[10px] text-white/90">info@nicarb.org</p>
             </div>
 
             {/* Right Block */}
             <div className="flex-1 text-center pl-8">
-                <h3 className="text-[#fdd835] font-bold text-xs mb-2 uppercase tracking-widest">ABUJA OFFICE</h3>
-                <p className="text-[10px] leading-relaxed mb-1 opacity-90">Soulmate House: Plot 188, Durumi District<br/>Off Oladipo Diya Road, FCT Abuja, Nigeria</p>
-                <p className="text-[10px] font-bold mb-1">Tel: 09087187410</p>
-                <p className="text-[10px] opacity-90">info@nicarb.org</p>
+                <h3 className="text-nicarb-500 font-bold text-xs mb-2 uppercase tracking-widest">ABUJA OFFICE</h3>
+                <p className="text-[10px] leading-relaxed mb-1 text-white/90">Soulmate House: Plot 188, Durumi District<br/>Off Oladipo Diya Road, FCT Abuja, Nigeria</p>
+                <p className="text-[10px] font-bold mb-1 text-white">0908787403, 09087187412</p>
+                <p className="text-[10px] text-white/90">info@nicarb.org</p>
             </div>
         </div>
 
         {/* Bottom Website Link */}
         <div className="mt-4 text-center">
-            <p className="text-white/80 italic text-xs tracking-[0.2em] font-serif">www.nicarb.org</p>
+            <p className="text-white/70 italic text-xs tracking-[0.2em] font-serif">www.nicarb.org</p>
         </div>
       </div>
     </Page>
