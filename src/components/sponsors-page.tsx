@@ -260,12 +260,12 @@ export function SponsorsPage() {
 					</div>
 
 					<div className="w-full flex justify-center mb-8">
-						<img
-							src="/supporting organisations/nicrarb-sponsor.png"
-							alt="Our Esteemed Partners"
-							className="w-full h-auto object-contain"
-						/>
-					</div>
+					<img
+						src="/partner-logos/sponsors-nicarb.png"
+						alt="Our Esteemed Partners"
+						className="w-full h-auto object-contain"
+					/>
+				</div>
 				</div>
 				<Footer pageNumber="28" />
 			</Page>

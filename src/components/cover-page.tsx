@@ -19,7 +19,7 @@ export const CoverPage = () => {
         </div>
 
         {/* Subtle Event Image Background - Fading from Top */}
-        <div className="absolute top-0 left-0 right-0 h-[60%] z-0 pointer-events-none overflow-hidden">
+        {/* <div className="absolute top-0 left-0 right-0 h-[60%] z-0 pointer-events-none overflow-hidden">
             <img 
                 src="/committee-images/nicarb event.jpeg" 
                 alt="NICArb Event" 
@@ -29,7 +29,7 @@ export const CoverPage = () => {
                     WebkitMaskImage: 'linear-gradient(to bottom, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.35) 50%, rgba(0,0,0,0) 100%)'
                 }}
             />
-        </div>
+        </div> */}
 
         {/* Geometric Corner Accents */}
         {/* Top Left Corner */}
