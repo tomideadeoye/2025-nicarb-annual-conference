@@ -158,8 +158,13 @@ function renderBulletText(bullet: BulletPoint) {
 function TitleSlide({ slide }: { slide: Slide }) {
     return (
         <div className="w-full h-full relative overflow-hidden">
-            {/* Background - lighter green */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#1a472a] via-[#2d5a3d] to-[#1a472a]" />
+            {/* Background image - subtle, faded */}
+            <div 
+                className="absolute inset-0 bg-cover bg-center opacity-15"
+                style={{ backgroundImage: "url('/committee-images/nicarb event.jpeg')" }}
+            />
+            {/* Background overlay - lighter green */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1a472a]/95 via-[#2d5a3d]/90 to-[#1a472a]/95" />
 
             {/* Decorative circles */}
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#c9a227]/10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
@@ -172,7 +177,7 @@ function TitleSlide({ slide }: { slide: Slide }) {
             <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-20 text-center">
                 {/* Logos side by side */}
                 <div className="mb-10 flex items-center justify-center space-x-12">
-                    {slide.logos?.map((logo, index) => (
+                    {slide.logos?.map((logo: string, index: number) => (
                         <img key={index} src={logo} alt="NICArb Logo" className="h-24 w-auto drop-shadow-lg" />
                     ))}
                     <div className="w-px h-20 bg-white/30" />
@@ -784,8 +789,13 @@ function ThankYouSlide({ slide }: { slide: Slide }) {
 
     return (
         <div className="w-full h-full relative overflow-hidden">
-            {/* Option A: White background for fresh look */}
-            <div className="absolute inset-0 bg-white" />
+            {/* Subtle background image */}
+            <div 
+                className="absolute inset-0 bg-cover bg-center opacity-5"
+                style={{ backgroundImage: "url('/committee-images/nicarb event.jpeg')" }}
+            />
+            {/* White background overlay for fresh look */}
+            <div className="absolute inset-0 bg-white/95" />
             {/* Gold accent bar at top */}
             <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#c9a227] via-[#e8d48b] to-[#c9a227]" />
 
