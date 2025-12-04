@@ -41,6 +41,22 @@ export const slides: Slide[] = [
   },
 
   // ══════════════════════════════════════════════════════════════════════════════
+  // Slide: Monetary Claims (2024) — explicit aggregated claims and largest dispute
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'stats',
+    title: 'Monetary Claims (2024)',
+    stats: [
+      { value: '₦7,515,263,459.01', label: 'Total Aggregated Claims (Naira)' },
+      { value: '£1,350,000.00', label: 'Total Aggregated Claims (Pounds)' },
+      { value: '$414,512,024.19', label: 'Total Aggregated Claims (USD)' },
+    ],
+    bullets: [
+      { text: 'Largest single dispute recorded — N5,260,477,225.78; £1,350,000.00; $414,512,024.19', bold: 'Largest single dispute recorded' },
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
   // Slide 2: Background — "Sovereign Risk" framing, the HOOK
   // ══════════════════════════════════════════════════════════════════════════════
   {
@@ -96,7 +112,7 @@ export const slides: Slide[] = [
     ],
     bullets: [
       { text: 'Presence across key commercial hubs: Lagos, Abuja, Kano, Port Harcourt, Enugu', bold: 'Lagos, Abuja, Kano, Port Harcourt, Enugu' },
-      { text: 'Over 6,000 professionals including Supreme Court Justices, SANs, and Captains of Industry', bold: '6,000 professionals' },
+      { text: 'Over 7,000 professionals including Supreme Court Justices, SANs, and Captains of Industry', bold: '7,000 professionals' },
       { text: 'The longest-standing arbitration body in West Africa', bold: 'longest-standing', emphasis: true },
     ],
     sideImage: '/committee-images/nicarb event.jpeg', // NICArb conference showing scale
@@ -174,7 +190,6 @@ export const slides: Slide[] = [
       { text: 'Review and reform of arbitration/ADR legislation for global competitiveness', bold: 'reform' },
       { text: '3-year structured capacity transfer plan for Ministry of Justice staff', bold: '3-year' },
       { text: 'Technical committees to support MoJ, BPP, and National Assembly', bold: 'Technical committees' },
-      { text: 'Support passage of the Arbitration and Mediation Bill 2024', bold: 'Arbitration and Mediation Bill 2024', emphasis: true },
     ],
   },
 
@@ -310,11 +325,12 @@ export const slides: Slide[] = [
   {
     type: 'thankyou',
     title: 'Thank You',
-    subtitle: 'We await the Federal Government\'s approval to proceed with the MOU.',
+    subtitle: '',
     contactInfo: [
       { label: 'Institution', value: 'Nigerian Institute of Chartered Arbitrators (NICArb)' },
       { label: 'Website', value: 'www.nicarb.org' },
-      { label: 'Call to Action', value: 'Approval to draft the MOU' },
+      { label: 'Phone', value: '+234 1 462 0698' },
+      { label: 'Email', value: 'info@nicarb.org' },
     ],
   },
 ];

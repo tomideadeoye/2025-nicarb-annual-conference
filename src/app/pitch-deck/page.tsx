@@ -158,8 +158,8 @@ function renderBulletText(bullet: BulletPoint) {
 function TitleSlide({ slide }: { slide: Slide }) {
     return (
         <div className="w-full h-full relative overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0d2818] via-[#1a472a] to-[#0d2818]" />
+            {/* Background - lighter green */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#1a472a] via-[#2d5a3d] to-[#1a472a]" />
 
             {/* Decorative circles */}
             <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#c9a227]/10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
