@@ -327,10 +327,12 @@ export const slides: Slide[] = [
     title: 'Thank You',
     subtitle: '',
     contactInfo: [
-      { label: 'Institution', value: 'Nigerian Institute of Chartered Arbitrators (NICArb)' },
-      { label: 'Website', value: 'www.nicarb.org' },
-      { label: 'Phone', value: '+234 1 462 0698' },
+      { label: 'CORPORATE HEAD OFFICE', value: '10 Adedeji Adekola Street, off Freedom Way, Lekki Phase 1, Lagos' },
+      { label: 'Phone', value: '090 8718 7401-14' },
       { label: 'Email', value: 'info@nicarb.org' },
+      { label: 'ABUJA OFFICE', value: 'Soulmate House: Plot 188, Durumi District, Off Oladipo Diya Road, FCT Abuja, Nigeria' },
+      { label: 'Phone', value: '090 8787 403, 090 8718 7412' },
+      { label: 'Website', value: 'www.nicarb.org' },
     ],
   },
 ];

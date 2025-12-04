@@ -474,6 +474,21 @@ function AreasSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
 function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number }) {
     const hasImage = slide.sideImage;
 
+    // Helper to abbreviate large currency values for display
+    const abbreviateValue = (val: string) => {
+        // Extract currency symbol and numeric part
+        const match = val.match(/^([₦£$])?([\d,]+(?:\.\d+)?)$/);
+        if (!match) return val;
+        const symbol = match[1] || '';
+        const numStr = match[2].replace(/,/g, '');
+        const num = parseFloat(numStr);
+        if (isNaN(num)) return val;
+        if (num >= 1_000_000_000) return `${symbol}${(num / 1_000_000_000).toFixed(2)}B`;
+        if (num >= 1_000_000) return `${symbol}${(num / 1_000_000).toFixed(2)}M`;
+        if (num >= 1_000) return `${symbol}${(num / 1_000).toFixed(1)}K`;
+        return val;
+    };
+
     return (
         <div className="w-full h-full flex relative overflow-hidden">
             {/* Background */}
@@ -499,15 +514,15 @@ function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
                 {/* Stats + optional image */}
                 <div className={`flex-1 flex items-center ${hasImage ? 'gap-6' : 'justify-center'}`}>
                     {/* Stats column */}
-                    <div className={`grid grid-cols-3 gap-6 ${hasImage ? 'flex-1' : 'w-full max-w-4xl'}`}>
-                        {slide.stats?.map((stat, index) => (
-                            <div key={index} className="text-center">
-                                <div className="bg-gradient-to-br from-[#0d2818] to-[#1a472a] rounded-3xl p-6 shadow-2xl mb-3">
-                                    <span className={`${hasImage ? 'text-5xl' : 'text-7xl'} font-bold text-white block`} style={{ fontFamily: 'Georgia, serif' }}>
-                                        {stat.value}
+                    <div className={`grid grid-cols-3 gap-8 ${hasImage ? 'flex-1' : 'w-full max-w-5xl'}`}>
+                        {slide.stats?.map((stat: { value: string; label: string; subtext?: string }, index: number) => (
+                            <div key={index} className="text-center flex flex-col items-center">
+                                <div className="bg-gradient-to-br from-[#0d2818] to-[#1a472a] rounded-2xl px-8 py-6 shadow-2xl mb-3 min-w-[200px] border border-white/10">
+                                    <span className={`${hasImage ? 'text-4xl' : 'text-5xl'} font-bold text-white block whitespace-nowrap`} style={{ fontFamily: 'Georgia, serif' }}>
+                                        {abbreviateValue(stat.value)}
                                     </span>
                                 </div>
-                                <p className="text-[#1a472a] font-bold text-lg">{stat.label}</p>
+                                <p className="text-[#1a472a] font-bold text-base mt-1">{stat.label.replace('Total Aggregated Claims ', '')}</p>
                                 {stat.subtext && <p className="text-gray-500 text-xs mt-1">{stat.subtext}</p>}
                             </div>
                         ))}
@@ -531,17 +546,16 @@ function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
                     )}
                 </div>
 
-                {/* Supporting bullets */}
-                <div className="bg-[#f8faf8] rounded-xl p-4 mt-4">
-                    <ul className="grid grid-cols-3 gap-4">
-                        {slide.bullets?.map((bullet, index) => (
-                            <li key={index} className="flex items-start text-sm">
-                                <div className="w-2 h-2 bg-[#c9a227] rounded-full mt-1.5 mr-2 flex-shrink-0" />
-                                <span className="text-gray-700">{renderBulletText(bullet)}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
+                {/* Largest single dispute callout */}
+                {slide.bullets && slide.bullets.length > 0 && (
+                    <div className="bg-gradient-to-r from-[#c9a227]/10 to-transparent rounded-xl px-6 py-4 mt-4 border-l-4 border-[#c9a227] flex items-center gap-4">
+                        <span className="text-2xl">🏆</span>
+                        <div>
+                            <span className="text-[#1a472a] font-bold text-base">{slide.bullets[0].bold || 'Largest single dispute recorded'}</span>
+                            <span className="text-gray-700 text-base ml-2">{slide.bullets[0].text.replace(slide.bullets[0].bold || '', '').replace('—', '').trim()}</span>
+                        </div>
+                    </div>
+                )}
 
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-6 border-t border-gray-200 mt-4">
@@ -746,43 +760,80 @@ function ComparisonSlide({ slide, slideNumber }: { slide: Slide; slideNumber: nu
 }
 
 function ThankYouSlide({ slide }: { slide: Slide }) {
+    // Office addresses for two-column layout
+    const lagosOffice = {
+        title: "Corporate Head Office",
+        address: [
+            "10 Adedeji Adekola Street",
+            "off Freedom Way, Lekki Phase 1",
+            "Lagos, Nigeria"
+        ]
+    };
+    const abujaOffice = {
+        title: "Abuja Liaison Office",
+        address: [
+            "Soulmate House, Plot 188",
+            "Durumi District, FCT Abuja",
+            "Nigeria"
+        ]
+    };
+    // Contact info
+    const phoneNumbers = ["090 8718 7401", "090 8787 403"];
+    const email = "info@nicarb.org";
+    const website = "www.nicarb.org";
+
     return (
         <div className="w-full h-full relative overflow-hidden">
-            {/* Background */}
-            <div className="absolute inset-0 bg-gradient-to-br from-[#0d2818] via-[#1a472a] to-[#0d2818]" />
-
-            {/* Decorative elements */}
-            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#c9a227]/10 rounded-full blur-3xl transform translate-x-1/3 -translate-y-1/3" />
-            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-white/5 rounded-full blur-3xl transform -translate-x-1/3 translate-y-1/3" />
-
-            {/* Gold accents */}
+            {/* Option A: White background for fresh look */}
+            <div className="absolute inset-0 bg-white" />
+            {/* Gold accent bar at top */}
             <div className="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-[#c9a227] via-[#e8d48b] to-[#c9a227]" />
-            <div className="absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#c9a227] to-transparent" />
 
-            {/* Content - perfectly centered */}
-            <div className="relative z-10 w-full h-full flex flex-col items-center justify-center px-20 text-center">
-                <h1 className="text-6xl font-bold text-white mb-6" style={{ fontFamily: 'Georgia, serif' }}>
-                    {slide.title}
+            {/* Logo at top center */}
+            <div className="relative z-10 w-full flex justify-center pt-10 pb-2">
+                <img src="/NICARB-LOGO-GREEN-BOLD.webp" alt="NICArb" className="h-20 w-auto object-contain" />
+            </div>
+
+            {/* Thank You Title */}
+            <div className="relative z-10 w-full flex flex-col items-center">
+                <h1 className="text-5xl font-bold text-[#c9a227] mb-2" style={{ fontFamily: 'Georgia, serif' }}>
+                    Thank You
                 </h1>
+                <div className="w-32 h-1 bg-gradient-to-r from-transparent via-[#c9a227] to-transparent mb-8" />
+            </div>
 
-                <div className="w-40 h-1.5 bg-gradient-to-r from-transparent via-[#c9a227] to-transparent my-6" />
-
-                <p className="text-2xl text-white/90 mb-12 max-w-2xl font-light">
-                    {slide.subtitle}
-                </p>
-
-                {/* Contact card */}
-                <div className="bg-white/10 backdrop-blur-md rounded-2xl p-10 border border-white/20 shadow-2xl">
-                    {slide.contactInfo?.map((info, index) => (
-                        <div key={index} className="mb-4 last:mb-0">
-                            <span className="text-[#c9a227] text-sm font-semibold tracking-[0.2em] uppercase">{info.label}</span>
-                            <p className="text-white text-xl mt-1">{info.value}</p>
-                        </div>
+            {/* Two-column office addresses */}
+            <div className="relative z-10 w-full flex flex-row justify-center gap-16 mb-8">
+                {/* Lagos */}
+                <div className="flex flex-col items-end text-right min-w-[260px]">
+                    <span className="text-green-900 font-bold text-lg uppercase tracking-wide mb-2">{lagosOffice.title}</span>
+                    {lagosOffice.address.map((line, idx) => (
+                        <span key={idx} className="text-black text-base leading-relaxed mb-1">{line}</span>
                     ))}
                 </div>
+                {/* Abuja */}
+                <div className="flex flex-col items-start text-left min-w-[260px]">
+                    <span className="text-green-900 font-bold text-lg uppercase tracking-wide mb-2">{abujaOffice.title}</span>
+                    {abujaOffice.address.map((line, idx) => (
+                        <span key={idx} className="text-black text-base leading-relaxed mb-1">{line}</span>
+                    ))}
+                </div>
+            </div>
 
-                {/* Logo */}
-                <img src="/NICARB-LOGO-GREEN-BOLD.webp" alt="NICArb" className="h-16 mt-12 opacity-90" />
+            {/* Centralized contact info */}
+            <div className="relative z-10 w-full flex flex-col items-center gap-2 mb-2">
+                <div className="flex flex-row items-center gap-6 text-lg font-medium">
+                    <span className="flex items-center gap-2 text-green-900"><span role="img" aria-label="phone">📞</span> {phoneNumbers[0]}</span>
+                    <span className="flex items-center gap-2 text-green-900"><span role="img" aria-label="phone">📞</span> {phoneNumbers[1]}</span>
+                </div>
+                <div className="flex items-center gap-2 text-lg font-medium">
+                    <span className="text-green-900"><span role="img" aria-label="email">✉️</span></span>
+                    <span className="text-black lowercase">{email}</span>
+                </div>
+                <div className="flex items-center gap-2 text-lg font-medium">
+                    <span className="text-green-900"><span role="img" aria-label="website">🌐</span></span>
+                    <span className="text-[#c9a227] lowercase font-semibold">{website}</span>
+                </div>
             </div>
         </div>
     );
