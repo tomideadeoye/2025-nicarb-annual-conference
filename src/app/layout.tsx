@@ -16,9 +16,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "NICArb Annual Conference Programme",
   description: "Annual Conference Programme",
-  icons: {
-    icon: "",
-  },
 };
 
 export default function RootLayout({
