@@ -36,7 +36,7 @@ export const slides: Slide[] = [
     type: 'title',
     title: 'Operationalising the National ADR Policy',
     subtitle: 'Ending the Outsourcing of Nigeria\'s Sovereign Disputes',
-    presenter: 'Nigerian Institute of Chartered Arbitrators (NICArb)',
+    presenter: 'Mrs. Shola Oshodi-John — Registrar & CEO, NICArb',
     logos: ['/NICARB-LOGO-GREEN-BOLD.webp'],
   },
 
