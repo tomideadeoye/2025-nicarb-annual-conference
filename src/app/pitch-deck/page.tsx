@@ -56,6 +56,8 @@ export default function PitchDeck() {
                 return <RoadmapSlide slide={slideData} slideNumber={index + 1} />;
             case 'twoColumn':
                 return <TwoColumnSlide slide={slideData} slideNumber={index + 1} />;
+            case 'comparison':
+                return <ComparisonSlide slide={slideData} slideNumber={index + 1} />;
             case 'thankyou':
                 return <ThankYouSlide slide={slideData} />;
             default:
@@ -206,6 +208,8 @@ function TitleSlide({ slide }: { slide: Slide }) {
 }
 
 function ContentSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number }) {
+    const hasImage = slide.sideImage || slide.partnerLogos;
+    
     return (
         <div className="w-full h-full flex relative overflow-hidden">
             {/* Background accent */}
@@ -215,7 +219,7 @@ function ContentSlide({ slide, slideNumber }: { slide: Slide; slideNumber: numbe
             <div className="w-3 bg-gradient-to-b from-[#1a472a] via-[#2d5a3d] to-[#c9a227]" />
 
             {/* Main content */}
-            <div className="flex-1 flex flex-col p-10 relative z-10">
+            <div className={`flex-1 flex flex-col p-10 relative z-10 ${hasImage ? 'pr-6' : ''}`}>
                 {/* Header row */}
                 <div className="flex items-start justify-between mb-6">
                     <div>
@@ -238,17 +242,49 @@ function ContentSlide({ slide, slideNumber }: { slide: Slide; slideNumber: numbe
                     </div>
                 )}
 
-                {/* Bullets - vertically distributed */}
-                <ul className="flex-1 flex flex-col justify-center space-y-5">
-                    {slide.bullets?.map((bullet, index) => (
-                        <li key={index} className="flex items-start group">
-                            <div className="w-3 h-3 bg-[#c9a227] rounded-full mt-1.5 mr-5 flex-shrink-0 group-hover:scale-125 transition-transform" />
-                            <span className="text-gray-700 text-lg leading-relaxed">
-                                {renderBulletText(bullet)}
-                            </span>
-                        </li>
-                    ))}
-                </ul>
+                {/* Content area with optional side image */}
+                <div className={`flex-1 flex ${hasImage ? 'gap-8' : ''}`}>
+                    {/* Bullets column */}
+                    <ul className={`flex-1 flex flex-col justify-center space-y-5 ${hasImage ? 'max-w-[55%]' : ''}`}>
+                        {slide.bullets?.map((bullet, index) => (
+                            <li key={index} className="flex items-start group">
+                                <div className="w-3 h-3 bg-[#c9a227] rounded-full mt-1.5 mr-5 flex-shrink-0 group-hover:scale-125 transition-transform" />
+                                <span className="text-gray-700 text-lg leading-relaxed">
+                                    {renderBulletText(bullet)}
+                                </span>
+                            </li>
+                        ))}
+                    </ul>
+                    
+                    {/* Side image */}
+                    {slide.sideImage && (
+                        <div className="w-[40%] flex items-center justify-center">
+                            <div className="relative w-full h-full max-h-[350px] rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+                                <img 
+                                    src={slide.sideImage} 
+                                    alt="NICArb" 
+                                    className="w-full h-full object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#1a472a]/30 to-transparent" />
+                            </div>
+                        </div>
+                    )}
+                    
+                    {/* Partner logos */}
+                    {slide.partnerLogos && (
+                        <div className="w-[35%] flex flex-col items-center justify-center gap-4 bg-white/80 rounded-2xl p-6 border border-gray-200">
+                            <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">International Partners</p>
+                            {slide.partnerLogos.map((logo, index) => (
+                                <img 
+                                    key={index}
+                                    src={logo} 
+                                    alt="Partner" 
+                                    className="h-14 w-auto object-contain grayscale hover:grayscale-0 transition-all"
+                                />
+                            ))}
+                        </div>
+                    )}
+                </div>
 
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-6 border-t border-gray-200 mt-auto">
@@ -436,6 +472,8 @@ function AreasSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
 }
 
 function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number }) {
+    const hasImage = slide.sideImage;
+    
     return (
         <div className="w-full h-full flex relative overflow-hidden">
             {/* Background */}
@@ -458,25 +496,43 @@ function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
                     </div>
                 </div>
 
-                {/* HUGE Stats - Takes up most of the slide */}
-                <div className="flex-1 flex items-center justify-center">
-                    <div className="grid grid-cols-3 gap-8 w-full max-w-4xl">
+                {/* Stats + optional image */}
+                <div className={`flex-1 flex items-center ${hasImage ? 'gap-6' : 'justify-center'}`}>
+                    {/* Stats column */}
+                    <div className={`grid grid-cols-3 gap-6 ${hasImage ? 'flex-1' : 'w-full max-w-4xl'}`}>
                         {slide.stats?.map((stat, index) => (
                             <div key={index} className="text-center">
-                                <div className="bg-gradient-to-br from-[#0d2818] to-[#1a472a] rounded-3xl p-8 shadow-2xl mb-4">
-                                    <span className="text-7xl font-bold text-white block" style={{ fontFamily: 'Georgia, serif' }}>
+                                <div className="bg-gradient-to-br from-[#0d2818] to-[#1a472a] rounded-3xl p-6 shadow-2xl mb-3">
+                                    <span className={`${hasImage ? 'text-5xl' : 'text-7xl'} font-bold text-white block`} style={{ fontFamily: 'Georgia, serif' }}>
                                         {stat.value}
                                     </span>
                                 </div>
-                                <p className="text-[#1a472a] font-bold text-xl">{stat.label}</p>
-                                {stat.subtext && <p className="text-gray-500 text-sm mt-1">{stat.subtext}</p>}
+                                <p className="text-[#1a472a] font-bold text-lg">{stat.label}</p>
+                                {stat.subtext && <p className="text-gray-500 text-xs mt-1">{stat.subtext}</p>}
                             </div>
                         ))}
                     </div>
+                    
+                    {/* Side image - NICArb event photo */}
+                    {hasImage && (
+                        <div className="w-[35%] h-full flex items-center">
+                            <div className="relative w-full h-[280px] rounded-2xl overflow-hidden shadow-xl border-4 border-white">
+                                <img 
+                                    src={slide.sideImage} 
+                                    alt="NICArb Conference" 
+                                    className="w-full h-full object-cover"
+                                />
+                                <div className="absolute inset-0 bg-gradient-to-t from-[#1a472a]/50 to-transparent" />
+                                <div className="absolute bottom-3 left-3 right-3">
+                                    <p className="text-white text-xs font-semibold drop-shadow-lg">NICArb Annual Conference</p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
                 </div>
 
                 {/* Supporting bullets */}
-                <div className="bg-[#f8faf8] rounded-xl p-5 mt-4">
+                <div className="bg-[#f8faf8] rounded-xl p-4 mt-4">
                     <ul className="grid grid-cols-3 gap-4">
                         {slide.bullets?.map((bullet, index) => (
                             <li key={index} className="flex items-start text-sm">
@@ -601,6 +657,86 @@ function RoadmapSlide({ slide, slideNumber }: { slide: Slide; slideNumber: numbe
 
                 {/* Footer */}
                 <div className="flex items-center justify-between pt-6 border-t border-gray-200 mt-auto">
+                    <img src="/NICARB-LOGO-GREEN-BOLD.webp" alt="NICArb" className="h-8 opacity-70" />
+                    <span className="text-gray-400 text-sm tracking-wide">NICArb–FGN Collaboration Proposal</span>
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function ComparisonSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number }) {
+    return (
+        <div className="w-full h-full flex relative overflow-hidden">
+            {/* Background */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#fafafa] to-[#f0f5f1]" />
+
+            {/* Left accent bar */}
+            <div className="w-3 bg-gradient-to-b from-[#1a472a] via-[#2d5a3d] to-[#c9a227]" />
+
+            <div className="flex-1 flex flex-col p-10 relative z-10">
+                {/* Header */}
+                <div className="flex items-start justify-between mb-6">
+                    <div>
+                        <h1 className="text-4xl font-bold text-[#1a472a] mb-3" style={{ fontFamily: 'Georgia, serif' }}>
+                            {slide.title}
+                        </h1>
+                        <div className="w-24 h-1.5 bg-gradient-to-r from-[#c9a227] to-[#c9a227]/30 rounded-full" />
+                    </div>
+                    <div className="text-[#2d5a3d]/20 text-8xl font-bold leading-none" style={{ fontFamily: 'Georgia, serif' }}>
+                        {String(slideNumber).padStart(2, '0')}
+                    </div>
+                </div>
+
+                {/* Two comparison boxes */}
+                <div className="flex-1 grid grid-cols-2 gap-6">
+                    {/* Left: Status Quo (Negative) */}
+                    <div className="bg-white rounded-2xl border-2 border-red-200 shadow-lg flex flex-col overflow-hidden">
+                        <div className="bg-gradient-to-r from-red-600 to-red-500 p-4">
+                            <h3 className="text-white text-2xl font-bold text-center">{slide.comparisonLeft?.title}</h3>
+                        </div>
+                        <div className="flex-1 p-6 flex flex-col">
+                            <ul className="flex-1 space-y-4">
+                                {slide.comparisonLeft?.items.map((item: string, i: number) => (
+                                    <li key={i} className="flex items-start">
+                                        <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                            <span className="text-red-600 text-sm">✗</span>
+                                        </div>
+                                        <span className="text-gray-700 text-lg">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="mt-6 pt-4 border-t border-red-100">
+                                <p className="text-red-700 font-bold text-center text-lg">{slide.comparisonLeft?.result}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Right: With Partnership (Positive) */}
+                    <div className="bg-white rounded-2xl border-2 border-green-200 shadow-lg flex flex-col overflow-hidden">
+                        <div className="bg-gradient-to-r from-[#1a472a] to-[#2d5a3d] p-4">
+                            <h3 className="text-white text-2xl font-bold text-center">{slide.comparisonRight?.title}</h3>
+                        </div>
+                        <div className="flex-1 p-6 flex flex-col">
+                            <ul className="flex-1 space-y-4">
+                                {slide.comparisonRight?.items.map((item: string, i: number) => (
+                                    <li key={i} className="flex items-start">
+                                        <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                            <span className="text-green-600 text-sm">✓</span>
+                                        </div>
+                                        <span className="text-gray-700 text-lg">{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="mt-6 pt-4 border-t border-green-100">
+                                <p className="text-[#1a472a] font-bold text-center text-lg">{slide.comparisonRight?.result}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Footer */}
+                <div className="flex items-center justify-between pt-6 border-t border-gray-200 mt-6">
                     <img src="/NICARB-LOGO-GREEN-BOLD.webp" alt="NICArb" className="h-8 opacity-70" />
                     <span className="text-gray-400 text-sm tracking-wide">NICArb–FGN Collaboration Proposal</span>
                 </div>

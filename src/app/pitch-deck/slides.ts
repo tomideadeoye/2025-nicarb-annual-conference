@@ -1,263 +1,320 @@
+export interface BulletPoint {
+  text: string;
+  bold?: string; // Text to make bold within the bullet
+  emphasis?: boolean; // Entire bullet gets emphasis styling
+}
+
 export interface Slide {
+  type: 'title' | 'content' | 'quote' | 'areas' | 'stats' | 'outcomes' | 'twoColumn' | 'roadmap' | 'thankyou' | 'comparison';
   title: string;
   subtitle?: string;
-  logos?: string[];
   presenter?: string;
-  type: 'title' | 'content' | 'stats' | 'quote' | 'areas' | 'outcomes' | 'roadmap' | 'twoColumn' | 'thankyou';
+  logos?: string[];
   bullets?: BulletPoint[];
-  stats?: { value: string; label: string; subtext?: string }[];
+  highlight?: string;
   quote?: string;
   quoteAuthor?: string;
   areas?: { icon: string; title: string; description: string }[];
-  highlight?: string;
+  stats?: { value: string; label: string; subtext?: string }[];
   contactInfo?: { label: string; value: string }[];
-  leftColumn?: { title: string; items: string[] };
-  rightColumn?: { title: string; items: string[] };
+  leftColumn?: { title: string; items: string[]; icon?: string };
+  rightColumn?: { title: string; items: string[]; icon?: string };
   roadmapSteps?: { step: number; title: string; description: string }[];
   bottomImage?: string;
-}
-
-export interface BulletPoint {
-  text: string;
-  bold?: string; // Text to bold within the bullet
-  emphasis?: boolean; // Make entire bullet emphasized
+  sideImage?: string; // Image on right side of slide
+  partnerLogos?: string[]; // Array of partner/international org logos
+  backgroundImage?: string; // Background image for slide
+  comparisonLeft?: { title: string; items: string[]; result: string };
+  comparisonRight?: { title: string; items: string[]; result: string };
 }
 
 export const slides: Slide[] = [
-  // Slide 1: Title
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 1: Title — Authoritative, aligned with AGF's vision
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "Potential Areas of Collaboration Between the Federal Government of Nigeria and NICArb",
-    subtitle: "Strengthening Nigeria's Dispute-Resolution Framework",
-    logos: ["/NICARB-LOGO-GREEN-BOLD.webp"],
-    presenter: "Nigerian Institute of Chartered Arbitrators (NICArb)",
-    type: "title"
+    type: 'title',
+    title: 'Operationalising the National ADR Policy',
+    subtitle: 'Ending the Outsourcing of Nigeria\'s Sovereign Disputes',
+    presenter: 'Nigerian Institute of Chartered Arbitrators (NICArb)',
+    logos: ['/NICARB-LOGO-GREEN-BOLD.webp'],
   },
-  
-  // Slide 2: Background - with callout box
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 2: Background — "Sovereign Risk" framing, the HOOK
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "Background",
-    type: "content",
-    highlight: "Nigeria's commercial landscape continues to expand, driven by complex contracts, PPP infrastructure, energy-sector transactions, and cross-border investments.",
+    type: 'content',
+    title: 'Nigeria\'s Sovereign Risk is Increasing',
+    highlight: 'The Federal Government faces a surge in high-value claims—and a structural gap in managing them.',
     bullets: [
-      { text: "Rising number of arbitration proceedings involving the Federal Government—both domestic and international", bold: "Rising number" },
-      { text: "Urgent need to strengthen government's dispute-management capacity", bold: "Urgent need" },
-      { text: "African governments increasingly recognise drawbacks of relying on foreign arbitrators", bold: "drawbacks" },
-      { text: "Africa now home to a growing pool of internationally recognised arbitrators" },
-      { text: "Nigeria uniquely positioned to lead this shift with its depth of legal talent", bold: "uniquely positioned", emphasis: true }
-    ]
+      { text: 'Surge in high-value arbitration claims against the FGN', bold: 'Surge in high-value' },
+      { text: 'Increasing complexity of PPP, energy, and cross-border contracts', bold: 'PPP, energy, and cross-border' },
+      { text: 'Current reliance on reactive, ad-hoc dispute management is costly', bold: 'reactive, ad-hoc' },
+      { text: 'No centralized data on government dispute exposure—decisions made blind', bold: 'No centralized data' },
+      { text: 'Opportunity to lead Africa in dispute resolution sovereignty', bold: 'lead Africa', emphasis: true },
+    ],
   },
-  
-  // Slide 3: The Challenge - Two Column Layout
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 3: The Challenge — STRONG pain language (FX Hook)
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "The Challenge",
-    type: "twoColumn",
-    highlight: "Reliance on foreign expertise imposes significant financial costs and overlooks regional nuances.",
+    type: 'twoColumn',
+    title: 'The Challenge: Capital Flight & Lost Control',
+    highlight: 'Nigeria is hemorrhaging foreign exchange to resolve disputes that could be settled locally.',
     leftColumn: {
-      title: "Current Problems",
+      title: 'The Financial Bleed',
+      icon: '💸',
       items: [
-        "Heavy dependence on foreign arbitrators",
-        "High financial costs & FX exposure",
-        "Limited contextual understanding"
-      ]
+        'Millions in USD fees paid to Western arbitrators & counsel',
+        'Heavy FX exposure on every international proceeding',
+        'Legal fees that could fund domestic capacity-building',
+      ],
     },
     rightColumn: {
-      title: "Structural Gaps",
+      title: 'The Sovereignty Gap',
+      icon: '⚠️',
       items: [
-        "No dedicated ADR Department in MoJ",
-        "Inadequate MDA dispute prevention",
-        "Need for sustainable capacity-building"
-      ]
-    }
-  },
-  
-  // Slide 4: Why This Collaboration Matters
-  {
-    title: "Why This Collaboration Matters",
-    type: "quote",
-    quote: "African disputes deserve solutions led by African professionals.",
-    quoteAuthor: "NICArb's Core Belief",
-    bullets: [
-      { text: "Strengthening Nigeria's autonomy in managing high-value disputes", bold: "autonomy" },
-      { text: "Enhancing quality of government contracting and dispute clauses" },
-      { text: "Improving national and international investor confidence", bold: "investor confidence" },
-      { text: "Developing a sustainable pipeline of capable Nigerian arbitrators" },
-      { text: "Positioning Nigeria as the leading arbitration hub in Africa", bold: "leading arbitration hub", emphasis: true }
-    ]
-  },
-  
-  // Slide 5: Purpose - with visual emphasis
-  {
-    title: "Purpose of Collaboration",
-    type: "content",
-    highlight: "The primary goal: Build robust, specialised institutional capacity within the Federal Ministry of Justice.",
-    bullets: [
-      { text: "Establishment of a dedicated Arbitration & ADR Department—not subsumed under Civil Litigation", bold: "dedicated Arbitration & ADR Department", emphasis: true },
-      { text: "Development of strong, sustainable in-house arbitration capacity", bold: "in-house" },
-      { text: "Effective management and strategic representation of Nigeria's interests" },
-      { text: "Modernising Nigeria's dispute-resolution mechanisms to global standards", bold: "global standards" }
-    ]
-  },
-  
-  // Slide 6: Key Areas Overview - Icon Grid
-  {
-    title: "Key Areas of Collaboration",
-    type: "areas",
-    areas: [
-      { icon: "⚖️", title: "Policy Development", description: "Legislative Reform & Think Tank" },
-      { icon: "🎓", title: "Capacity Building", description: "Training & Certification" },
-      { icon: "🏛️", title: "Institutional Strengthening", description: "Centres & Systems" },
-      { icon: "📋", title: "Dispute Prevention", description: "Model Clauses & Frameworks" },
-      { icon: "📢", title: "Public Engagement", description: "Advocacy & Education" },
-      { icon: "🌍", title: "Global Positioning", description: "Investment Attraction" }
-    ]
-  },
-  
-  // Slide 7: Policy & Legislative Reform
-  {
-    title: "Policy Development & Legislative Reform",
-    type: "content",
-    highlight: "Building sustainable in-house capacity through structured knowledge transfer.",
-    bullets: [
-      { text: "Joint NICArb–FGN Think Tank on dispute-prevention strategies", bold: "Think Tank" },
-      { text: "Comprehensive review and reform of arbitration/ADR legislation" },
-      { text: "3-year capacity transfer programme for Ministry of Justice staff", bold: "3-year", emphasis: true },
-      { text: "NICArb-led technical committees supporting MoJ, BPP, and National Assembly" },
-      { text: "Alignment with international standards to elevate Nigeria as a credible seat of arbitration" }
-    ]
-  },
-  
-  // Slide 8: Capacity Building - Two Column
-  {
-    title: "Capacity Building & Training",
-    type: "twoColumn",
-    highlight: "Expanding Nigeria's pool of skilled arbitrators and neutrals.",
-    leftColumn: {
-      title: "Judicial Training",
-      items: [
-        "Nationwide training for judges & magistrates",
-        "Arbitration-friendly jurisprudence",
-        "Enforcement of arbitral awards"
-      ]
+        'Foreign tribunals lack Nigerian socio-political context',
+        'No institutional memory—lessons lost between cases',
+        'MDAs lack dispute-prevention infrastructure',
+      ],
     },
-    rightColumn: {
-      title: "Sector-Specific Training",
-      items: [
-        "Power & Oil & Gas MDAs",
-        "Transport & ICT sectors",
-        "Certification pathways for arbitrators"
-      ]
-    }
   },
-  
-  // Slide 9: Institutional Strengthening
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 4: Why NICArb — MOVED UP, right after the problem (Trust Factor)
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "Institutional Strengthening",
-    type: "content",
-    highlight: "Enhancing Nigeria's global ranking as a preferred arbitration destination.",
-    bullets: [
-      { text: "Support in establishing government-backed arbitration centres nationwide", bold: "arbitration centres" },
-      { text: "Design of modern case-management systems" },
-      { text: "Development of ADR protocols for MDAs and regulatory bodies" },
-      { text: "Technical assistance for mediation centre infrastructure" },
-      { text: "Collaboration to improve Nigeria's ease-of-doing-business metrics", bold: "ease-of-doing-business" }
-    ]
-  },
-  
-  // Slide 10: Dispute Prevention
-  {
-    title: "Dispute Prevention & Contracting",
-    type: "content",
-    highlight: "Better-drafted contracts reduce exposure from poorly constructed dispute clauses.",
-    bullets: [
-      { text: "Development of model arbitration clauses for all government contracts", bold: "model arbitration clauses", emphasis: true },
-      { text: "Standardised ADR frameworks for use across MDAs" },
-      { text: "Joint advisory on early neutral evaluation and structured settlements" },
-      { text: "Establishment of internal dispute-prevention units within MDAs", bold: "dispute-prevention units" },
-      { text: "Continuous NICArb technical assistance and review" }
-    ]
-  },
-  
-  // Slide 11: Public Engagement & Global Positioning
-  {
-    title: "Engagement & Global Positioning",
-    type: "content",
-    highlight: "Promoting Nigeria as the leading arbitration hub in West Africa.",
-    bullets: [
-      { text: "National ADR awareness campaigns targeting businesses and state governments" },
-      { text: "Annual FGN–NICArb ADR Summit to showcase reforms", bold: "Annual FGN–NICArb ADR Summit" },
-      { text: "Publication of policy briefs, white papers, and national ADR guidelines" },
-      { text: "Co-branded initiatives promoting Nigeria as arbitration-friendly" },
-      { text: "Cross-border ADR frameworks aligned with AfCFTA objectives", bold: "AfCFTA" }
-    ]
-  },
-  
-  // Slide 12: Expected Outcomes - Grid Layout
-  {
-    title: "Expected Outcomes",
-    type: "outcomes",
-    bullets: [
-      { text: "Shortened dispute-resolution timelines", bold: "Shortened" },
-      { text: "Reduced court congestion nationwide", bold: "Reduced" },
-      { text: "Stronger commercial and investment environment", bold: "Stronger" },
-      { text: "Increased number of skilled Nigerian arbitrators", bold: "Increased" },
-      { text: "Better-managed government contracts", bold: "Better-managed" },
-      { text: "Enhanced investor confidence", bold: "Enhanced" }
-    ]
-  },
-  
-  // Slide 13: Why NICArb - HUGE Stats
-  {
-    title: "Why NICArb?",
-    type: "stats",
+    type: 'stats',
+    title: 'Why NICArb is the Only Viable Partner',
     stats: [
-      { value: "18", label: "Branches", subtext: "Across Nigeria" },
-      { value: "36", label: "States", subtext: "Complete Coverage" },
-      { value: "8,500+", label: "Members", subtext: "Nationwide Network" }
+      { value: '$105M', label: 'Disputes Resolved', subtext: 'Value in 2023 alone' },
+      { value: '₦3.7B', label: 'Kept in Nigeria', subtext: 'Domestic settlements' },
+      { value: '45yrs', label: 'Institutional Legacy', subtext: 'Founded 1979' },
     ],
     bullets: [
-      { text: "Retired and serving Justices—from courts of first instance to the Supreme Court", bold: "Supreme Court" },
-      { text: "Senior Advocates of Nigeria (SANs) and senior legal practitioners", bold: "SANs" },
-      { text: "Captains of industry and top professionals from diverse backgrounds" }
-    ]
+      { text: 'Presence across key commercial hubs: Lagos, Abuja, Kano, Port Harcourt, Enugu', bold: 'Lagos, Abuja, Kano, Port Harcourt, Enugu' },
+      { text: 'Over 6,000 professionals including Supreme Court Justices, SANs, and Captains of Industry', bold: '6,000 professionals' },
+      { text: 'The longest-standing arbitration body in West Africa', bold: 'longest-standing', emphasis: true },
+    ],
+    sideImage: '/committee-images/nicarb event.jpeg', // NICArb conference showing scale
   },
-  
-  // Slide 14: NICArb Value Proposition
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 5: Cost of Inaction — NEW "comparison" slide
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "NICArb Value Proposition",
-    type: "content",
-    highlight: "Deep institutional expertise backed by a robust network of reputable arbitrators.",
+    type: 'comparison',
+    title: 'The Cost of Inaction',
+    comparisonLeft: {
+      title: 'Status Quo',
+      items: [
+        'Continued FX hemorrhage',
+        'Decisions without data',
+        'Foreign tribunals set precedents',
+        'Brain drain of arbitration talent',
+      ],
+      result: '❌ Nigeria loses money, control, and credibility',
+    },
+    comparisonRight: {
+      title: 'With NICArb Partnership',
+      items: [
+        'Disputes resolved in Naira',
+        'National Dispute Database',
+        'Nigerian experts set standards',
+        'Pipeline of homegrown arbitrators',
+      ],
+      result: '✅ Sovereign autonomy + economic savings',
+    },
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 6: The Strategic Goal (Purpose) — aligns with AGF
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'quote',
+    title: 'The Strategic Goal',
+    quote: 'To domesticate the resolution of Nigeria\'s high-value disputes and insulate the Ministry of Justice from capacity gaps.',
+    quoteAuthor: 'Core Objective',
     bullets: [
-      { text: "Decades of experience in arbitration training and professional certification", bold: "Decades" },
-      { text: "Extensive network of internationally recognised Nigerian arbitrators" },
-      { text: "Tested frameworks for capacity development and knowledge transfer" },
-      { text: "Commitment to African-led dispute resolution", bold: "African-led", emphasis: true },
-      { text: "Ready infrastructure for immediate partnership implementation" }
-    ]
+      { text: 'Establish a dedicated Arbitration & ADR Department within MoJ', bold: 'dedicated Arbitration & ADR Department' },
+      { text: 'Support the AGF\'s vision for a National ADR Policy to end outsourcing of sovereign disputes', bold: 'National ADR Policy', emphasis: true },
+      { text: 'Create a National Dispute Database to track government liability exposure', bold: 'National Dispute Database' },
+      { text: 'Build sustainable in-house capacity over 3 years', bold: '3 years' },
+    ],
   },
-  
-  // Slide 15: Conclusion & Next Steps - ROADMAP
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 7: Key Areas of Collaboration (Overview) — Icon Grid
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "Next Steps: The Roadmap",
-    type: "roadmap",
-    highlight: "Together, we can deliver sustainable, long-term improvements to Nigeria's dispute-resolution ecosystem.",
+    type: 'areas',
+    title: 'Six Pillars of Collaboration',
+    areas: [
+      { icon: '📜', title: 'Policy & Reform', description: 'Think tanks & legislative modernisation' },
+      { icon: '🎓', title: 'Capacity Building', description: 'Judges, MDAs, certifications' },
+      { icon: '🏛️', title: 'Institutional', description: '45 years of expertise transferred' },
+      { icon: '🛡️', title: 'Dispute Prevention', description: 'Model clauses & early evaluation' },
+      { icon: '📢', title: 'Public Engagement', description: 'Annual Summit & awareness' },
+      { icon: '🌍', title: 'International Hub', description: 'AfCFTA-aligned frameworks' },
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 8: Policy Development & Legislative Reform
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'content',
+    title: 'Policy Development & Legislative Reform',
+    highlight: 'Aligning Nigeria with global arbitration standards—and the AGF\'s strategic vision.',
+    bullets: [
+      { text: 'Joint NICArb–FGN Think Tank for strategic dispute-prevention advisory', bold: 'Think Tank' },
+      { text: 'Review and reform of arbitration/ADR legislation for global competitiveness', bold: 'reform' },
+      { text: '3-year structured capacity transfer plan for Ministry of Justice staff', bold: '3-year' },
+      { text: 'Technical committees to support MoJ, BPP, and National Assembly', bold: 'Technical committees' },
+      { text: 'Support passage of the Arbitration and Mediation Bill 2024', bold: 'Arbitration and Mediation Bill 2024', emphasis: true },
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 9: Capacity Building & Training — Two Column
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'twoColumn',
+    title: 'Capacity Building & Training',
+    highlight: 'Building a world-class pipeline of Nigerian dispute resolution professionals.',
+    leftColumn: {
+      title: 'Judicial Track',
+      icon: '⚖️',
+      items: [
+        'Nationwide training for judges & magistrates',
+        'Arbitration-friendly jurisprudence seminars',
+        'Enforcement of arbitral awards protocols',
+      ],
+    },
+    rightColumn: {
+      title: 'Sector-Specific Track',
+      icon: '🏭',
+      items: [
+        'Power, Oil & Gas, Transport, ICT MDAs',
+        'Certification pathways for local arbitrators',
+        'Continuous professional development',
+      ],
+    },
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 10: Institutional Strengthening — leveraging 45-year legacy
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'content',
+    title: 'Institutional Strengthening',
+    highlight: 'Leveraging 45 years of institutional memory to build Africa\'s premier arbitration infrastructure.',
+    bullets: [
+      { text: 'Establishment or upgrade of government-backed arbitration centres', bold: 'arbitration centres' },
+      { text: 'Modern case-management systems with digital tracking', bold: 'case-management systems' },
+      { text: 'Development of ADR protocols for MDAs and regulatory bodies', bold: 'ADR protocols' },
+      { text: 'Enhancing Nigeria\'s global ranking as a preferred arbitration seat', bold: 'global ranking' },
+      { text: 'The 1979 Legacy: West Africa\'s longest-standing arbitration body guiding reforms', bold: '1979 Legacy', emphasis: true },
+    ],
+    partnerLogos: [
+      '/supporting organisations/LOGO UNCITRAL 09-82218_logo_E_blue.png',
+      '/supporting organisations/cietac.png',
+      '/supporting organisations/IMI-Full-logo-with-name1.jpeg',
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 11: Dispute Prevention & Contracting
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'content',
+    title: 'Dispute Prevention & Contracting',
+    highlight: 'Prevention is cheaper than resolution. Better clauses = fewer disputes.',
+    bullets: [
+      { text: 'Model arbitration clauses tailored for government contracts', bold: 'Model arbitration clauses' },
+      { text: 'Standardized ADR frameworks deployed across all MDAs', bold: 'Standardized ADR frameworks' },
+      { text: 'Advisory on early neutral evaluation & structured settlements', bold: 'early neutral evaluation' },
+      { text: 'Internal dispute-prevention units established in key MDAs', bold: 'dispute-prevention units' },
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 12: Public Engagement & Advocacy
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'content',
+    title: 'Public Engagement & Advocacy',
+    bullets: [
+      { text: 'National ADR awareness campaigns targeting businesses and state governments', bold: 'awareness campaigns' },
+      { text: 'Annual FGN–NICArb ADR Summit to showcase reforms and attract investment', bold: 'Annual FGN–NICArb ADR Summit' },
+      { text: 'Publication of white papers, policy briefs, and national ADR guidelines', bold: 'white papers' },
+      { text: 'Strengthening ADR culture nationwide—courts as last resort, not first', bold: 'last resort', emphasis: true },
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 13: Expected Outcomes — Grid with checkmarks
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'outcomes',
+    title: 'Expected Outcomes',
+    bullets: [
+      { text: 'Shortened dispute timelines', bold: 'Shortened' },
+      { text: 'Reduced court congestion', bold: 'Reduced' },
+      { text: 'FX savings kept in Nigeria', bold: 'FX savings' },
+      { text: 'More skilled Nigerian arbitrators', bold: 'skilled' },
+      { text: 'Better-drafted government contracts', bold: 'Better-drafted' },
+      { text: 'Enhanced investor confidence', bold: 'Enhanced' },
+    ],
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 14: Value Proposition Summary — reinforces the $105M proof
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'content',
+    title: 'NICArb\'s Unique Value',
+    highlight: 'The only institution with the scale, expertise, and mandate to deliver sovereign dispute resolution.',
+    bullets: [
+      { text: 'Elite Membership: Supreme Court Justices, SANs, Captains of Industry', bold: 'Elite Membership' },
+      { text: 'Proven Track Record: $105M + ₦3.7B in disputes resolved (2023)', bold: '$105M + ₦3.7B', emphasis: true },
+      { text: 'National Footprint: Presence in every major commercial hub', bold: 'National Footprint' },
+      { text: 'Strong domestic and international partnerships', bold: 'partnerships' },
+      { text: 'Commitment to African-led, African-resolved disputes', bold: 'African-led, African-resolved' },
+    ],
+    sideImage: '/governing.png', // Governing council photo showing elite membership
+  },
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 15: Next Steps (Roadmap) — DIRECTIVE, not passive
+  // ══════════════════════════════════════════════════════════════════════════════
+  {
+    type: 'roadmap',
+    title: 'Immediate Next Steps',
+    highlight: 'We are ready to move from concept to implementation.',
     roadmapSteps: [
-      { step: 1, title: "Invitation", description: "Formal invitation to NICArb" },
-      { step: 2, title: "Proposal", description: "Comprehensive proposal submission" },
-      { step: 3, title: "Planning", description: "Timelines, budgets, KPIs" },
-      { step: 4, title: "Team", description: "Joint coordination team" },
-      { step: 5, title: "Launch", description: "Partnership implementation" }
-    ]
+      { step: 1, title: 'TWG', description: 'Joint Technical Working Group' },
+      { step: 2, title: 'MOU', description: 'Sign framework agreement' },
+      { step: 3, title: 'Pilot', description: 'Capacity Transfer begins' },
+      { step: 4, title: 'Scale', description: 'Expand to all MDAs' },
+      { step: 5, title: 'Launch', description: 'ADR Department operational' },
+    ],
   },
-  
-  // Slide 16: Thank You
+
+  // ══════════════════════════════════════════════════════════════════════════════
+  // Slide 16: Thank You / Call to Action — DIRECTIVE close
+  // ══════════════════════════════════════════════════════════════════════════════
   {
-    title: "Thank You",
-    type: "thankyou",
-    subtitle: "We look forward to partnering with the Federal Government of Nigeria",
+    type: 'thankyou',
+    title: 'Thank You',
+    subtitle: 'We await the Federal Government\'s approval to proceed with the MOU.',
     contactInfo: [
-      { label: "Institution", value: "Nigerian Institute of Chartered Arbitrators (NICArb)" },
-      { label: "Website", value: "www.nicarb.org" },
-      { label: "Invitation", value: "Questions & Discussion Welcome" }
-    ]
-  }
+      { label: 'Institution', value: 'Nigerian Institute of Chartered Arbitrators (NICArb)' },
+      { label: 'Website', value: 'www.nicarb.org' },
+      { label: 'Call to Action', value: 'Approval to draft the MOU' },
+    ],
+  },
 ];
