@@ -209,7 +209,7 @@ function TitleSlide({ slide }: { slide: Slide }) {
 
 function ContentSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number }) {
     const hasImage = slide.sideImage || slide.partnerLogos;
-    
+
     return (
         <div className="w-full h-full flex relative overflow-hidden">
             {/* Background accent */}
@@ -255,30 +255,30 @@ function ContentSlide({ slide, slideNumber }: { slide: Slide; slideNumber: numbe
                             </li>
                         ))}
                     </ul>
-                    
+
                     {/* Side image */}
                     {slide.sideImage && (
                         <div className="w-[40%] flex items-center justify-center">
                             <div className="relative w-full h-full max-h-[350px] rounded-2xl overflow-hidden shadow-xl border-4 border-white">
-                                <img 
-                                    src={slide.sideImage} 
-                                    alt="NICArb" 
+                                <img
+                                    src={slide.sideImage}
+                                    alt="NICArb"
                                     className="w-full h-full object-cover"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a472a]/30 to-transparent" />
                             </div>
                         </div>
                     )}
-                    
+
                     {/* Partner logos */}
                     {slide.partnerLogos && (
                         <div className="w-[35%] flex flex-col items-center justify-center gap-4 bg-white/80 rounded-2xl p-6 border border-gray-200">
                             <p className="text-xs text-gray-500 uppercase tracking-wider font-semibold">International Partners</p>
                             {slide.partnerLogos.map((logo, index) => (
-                                <img 
+                                <img
                                     key={index}
-                                    src={logo} 
-                                    alt="Partner" 
+                                    src={logo}
+                                    alt="Partner"
                                     className="h-14 w-auto object-contain grayscale hover:grayscale-0 transition-all"
                                 />
                             ))}
@@ -473,7 +473,7 @@ function AreasSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
 
 function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number }) {
     const hasImage = slide.sideImage;
-    
+
     return (
         <div className="w-full h-full flex relative overflow-hidden">
             {/* Background */}
@@ -512,14 +512,14 @@ function StatsSlide({ slide, slideNumber }: { slide: Slide; slideNumber: number 
                             </div>
                         ))}
                     </div>
-                    
+
                     {/* Side image - NICArb event photo */}
                     {hasImage && (
                         <div className="w-[35%] h-full flex items-center">
                             <div className="relative w-full h-[280px] rounded-2xl overflow-hidden shadow-xl border-4 border-white">
-                                <img 
-                                    src={slide.sideImage} 
-                                    alt="NICArb Conference" 
+                                <img
+                                    src={slide.sideImage}
+                                    alt="NICArb Conference"
                                     className="w-full h-full object-cover"
                                 />
                                 <div className="absolute inset-0 bg-gradient-to-t from-[#1a472a]/50 to-transparent" />
